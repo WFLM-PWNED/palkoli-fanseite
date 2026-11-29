@@ -520,4 +520,1001 @@
             border-radius: 4px;
             white-space: nowrap;
         }
-        .history-delta.positive { color: var(--success-green); background: rgba(39, 174, 96, 0.
+        .history-delta.positive { color: var(--success-green); background: rgba(39, 174, 96, 0.12); }
+        .history-delta.negative { color: var(--danger-red); background: rgba(231, 76, 60, 0.12); }
+        .history-delta.neutral { color: var(--ash); background: rgba(255, 255, 255, 0.04); }
+        /* ---- Season Challenges ---- */
+        .panel-box {
+            background: rgba(20, 26, 38, 0.55);
+            border: 1px solid rgba(200, 162, 75, 0.25);
+            border-left: 4px solid var(--rune-gold);
+            border-radius: 8px;
+            padding: 1.5rem 2rem;
+            margin-top: 1.2rem;
+        }
+        .challenges-summary {
+            display: flex;
+            align-items: baseline;
+            gap: 0.7rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.2rem;
+        }
+        .challenges-summary .challenges-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--ash);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .challenges-summary .challenges-level {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--rune-gold);
+        }
+        .challenges-summary .challenges-meta {
+            font-family: 'JetBrains Mono', monospace;
+            font-variant-numeric: tabular-nums;
+            font-size: 0.8rem;
+            color: var(--ash);
+        }
+        .challenge-badges {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+        .challenge-badge {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(200, 162, 75, 0.2);
+            border-radius: 6px;
+            padding: 0.55rem 1rem;
+            min-width: 150px;
+        }
+        .challenge-badge .badge-name {
+            font-size: 0.8rem;
+            color: var(--parchment);
+            font-weight: 600;
+        }
+        .challenge-badge .badge-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 0.3rem;
+        }
+        .challenge-badge .badge-level {
+            font-size: 0.65rem;
+            color: var(--rune-gold);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .challenge-badge .badge-value {
+            font-family: 'JetBrains Mono', monospace;
+            font-variant-numeric: tabular-nums;
+            font-size: 0.7rem;
+            color: var(--ash);
+        }
+        /* ========== MATCH-HISTORIE SECTION ========== */
+        .matches-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.1rem;
+        }
+        .match-card {
+            background: rgba(20, 26, 38, 0.55);
+            border: 1px solid rgba(200, 162, 75, 0.2);
+            border-left: 4px solid var(--ash);
+            border-radius: 8px;
+            padding: 1.3rem 1.6rem;
+        }
+        .match-card.win { border-left-color: var(--success-green); }
+        .match-card.loss { border-left-color: var(--danger-red); }
+        .match-top {
+            display: flex;
+            align-items: center;
+            gap: 1.3rem;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+        .match-champ-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 8px;
+            border: 2px solid var(--rune-gold);
+            flex-shrink: 0;
+        }
+        .match-result-col {
+            min-width: 150px;
+        }
+        .match-result {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--ash);
+        }
+        .match-card.win .match-result { color: var(--success-green); }
+        .match-card.loss .match-result { color: var(--danger-red); }
+        .match-meta {
+            font-size: 0.75rem;
+            color: var(--ash);
+            margin-top: 0.25rem;
+        }
+        .match-kda {
+            text-align: center;
+            min-width: 90px;
+        }
+        .kda-line {
+            font-family: 'JetBrains Mono', monospace;
+            font-variant-numeric: tabular-nums;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        .kda-line .kda-k { color: var(--success-green); }
+        .kda-line .kda-d { color: var(--danger-red); }
+        .kda-line .kda-a { color: var(--parchment); }
+        .kda-ratio {
+            font-size: 0.68rem;
+            color: var(--ash);
+            margin-top: 0.2rem;
+        }
+        .match-stats {
+            display: flex;
+            gap: 1.1rem;
+            flex-wrap: wrap;
+        }
+        .mstat {
+            text-align: center;
+            min-width: 54px;
+        }
+        .mstat span {
+            display: block;
+            font-family: 'JetBrains Mono', monospace;
+            font-variant-numeric: tabular-nums;
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--parchment);
+        }
+        .mstat label {
+            font-size: 0.62rem;
+            color: var(--ash);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+        .match-items {
+            display: flex;
+            gap: 3px;
+            margin-left: auto;
+        }
+        .match-items img {
+            width: 26px;
+            height: 26px;
+            border-radius: 4px;
+            border: 1px solid rgba(200, 162, 75, 0.3);
+        }
+        .match-team-compare {
+            margin: 0.9rem 0;
+            padding-top: 0.9rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .team-bar-row {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-variant-numeric: tabular-nums;
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+        .team-bar-row .mine { color: var(--hextech-blue-light); }
+        .team-bar-row .theirs { color: #E88A93; }
+        .team-bar {
+            flex: 1;
+            height: 6px;
+            border-radius: 3px;
+            background: rgba(140, 47, 58, 0.4);
+            overflow: hidden;
+        }
+        .team-bar .fill {
+            height: 100%;
+            background: rgba(44, 92, 143, 0.85);
+            transition: width 0.4s ease;
+        }
+        .team-gold-row {
+            font-size: 0.72rem;
+            color: var(--ash);
+            margin-top: 0.4rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-variant-numeric: tabular-nums;
+        }
+        .match-objectives {
+            display: flex;
+            gap: 1.6rem;
+            flex-wrap: wrap;
+        }
+        .obj-col {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        .obj-team-label {
+            font-size: 0.65rem;
+            color: var(--ash);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-right: 0.2rem;
+            white-space: nowrap;
+        }
+        .obj-badge {
+            font-size: 0.78rem;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(200, 162, 75, 0.15);
+            border-radius: 20px;
+            padding: 0.2rem 0.65rem;
+            color: var(--parchment);
+            white-space: nowrap;
+        }
+        .obj-badge.first {
+            color: var(--rune-gold);
+            border-color: var(--rune-gold);
+            font-weight: 600;
+        }
+        /* ========== TOOLS / POROFESSOR SECTION ========== */
+        .tool-panel {
+            display: flex;
+            align-items: center;
+            gap: 2.5rem;
+            flex-wrap: wrap;
+        }
+        .tool-panel .tool-copy {
+            flex: 1;
+            min-width: 260px;
+        }
+        .tool-copy p {
+            margin-bottom: 0.9rem;
+        }
+        .tool-copy .tool-highlight {
+            color: var(--rune-gold);
+            font-weight: 700;
+        }
+        .tool-benefits {
+            list-style: none;
+            margin: 0 0 1.2rem 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+        }
+        .tool-benefits li {
+            color: var(--ash);
+            padding-left: 1.4rem;
+            position: relative;
+            font-size: 0.95rem;
+        }
+        .tool-benefits li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--rune-gold);
+        }
+        .tool-note {
+            font-size: 0.85rem;
+            color: var(--ash);
+        }
+        .tool-cta {
+            flex-shrink: 0;
+            text-align: center;
+        }
+        .tool-cta .tool-cta-caption {
+            font-size: 0.68rem;
+            color: var(--ash);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 0.8rem;
+        }
+        /* ========== CLIPS SECTION ========== */
+        .clips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        .clip-card {
+            position: relative;
+            aspect-ratio: 9 / 16;
+            border-radius: 10px;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--hextech-blue), var(--noxus-crimson));
+            border: 1px solid rgba(200, 162, 75, 0.25);
+            cursor: pointer;
+            transition: transform 0.35s cubic-bezier(.2,.8,.2,1), box-shadow 0.35s ease, border-color 0.3s ease;
+        }
+        .clip-card:hover {
+            transform: translateY(-6px) scale(1.02);
+            box-shadow: 0 16px 32px rgba(0, 0, 0, 0.45);
+            border-color: var(--rune-gold);
+        }
+        .clip-thumbnail-img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 0.4s ease, transform 0.5s ease;
+        }
+        .clip-thumbnail-img.loaded {
+            opacity: 1;
+        }
+        .clip-card:hover .clip-thumbnail-img {
+            transform: scale(1.08);
+        }
+        .clip-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(11,14,20,0) 40%, rgba(11,14,20,0.55) 72%, rgba(11,14,20,0.94) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 0.9rem;
+        }
+        .clip-play-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.8);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(11, 14, 20, 0.55);
+            border: 1.5px solid rgba(237, 230, 214, 0.6);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+        .clip-play-btn svg {
+            width: 18px;
+            height: 18px;
+            fill: var(--parchment);
+            margin-left: 2px;
+        }
+        .clip-card:hover .clip-play-btn {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+        .clip-badge-source {
+            position: absolute;
+            top: 0.6rem;
+            left: 0.6rem;
+            padding: 0.22rem 0.55rem;
+            border-radius: 20px;
+            font-size: 0.62rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            backdrop-filter: blur(6px);
+            background: rgba(11, 14, 20, 0.55);
+            border: 1px solid rgba(237, 230, 214, 0.15);
+            color: var(--parchment);
+        }
+        .clip-badge-source.youtube { color: #ff6b6b; }
+        .clip-badge-source.twitch { color: #b394f5; }
+        .clip-badge-new {
+            position: absolute;
+            top: 0.6rem;
+            right: 0.6rem;
+            padding: 0.22rem 0.5rem;
+            border-radius: 20px;
+            font-size: 0.6rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            background: var(--rune-gold);
+            color: var(--void-ink);
+        }
+        .clip-title {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 600;
+            font-size: 0.85rem;
+            line-height: 1.35;
+            color: var(--parchment);
+            margin-bottom: 0.3rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-shadow: 0 1px 4px rgba(0,0,0,0.6);
+        }
+        .clip-date {
+            font-size: 0.68rem;
+            color: var(--ash);
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .skeleton-card {
+            aspect-ratio: 9 / 16;
+            border-radius: 10px;
+            border: 1px solid rgba(200, 162, 75, 0.15);
+            background: linear-gradient(100deg, rgba(255,255,255,0.03) 30%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0.03) 70%);
+            background-size: 200% 100%;
+            animation: shimmer 1.4s ease-in-out infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        .clips-empty {
+            grid-column: 1 / -1;
+            text-align: center;
+            color: var(--ash);
+            padding: 2rem;
+        }
+        /* ========== FOOTER ========== */
+        .footer {
+            background: rgba(11, 14, 20, 0.95);
+            border-top: 2px solid var(--rune-gold);
+            padding: 2rem;
+            margin-top: 4rem;
+            text-align: center;
+            color: var(--ash);
+        }
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+        .footer-links a {
+            color: var(--hextech-blue-light);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .footer-links a:hover {
+            color: var(--rune-gold);
+        }
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            .hero {
+                grid-template-columns: 1fr;
+            }
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            .nav-links {
+                gap: 1rem;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+            .profile-panel {
+                grid-template-columns: 1fr;
+                justify-items: center;
+                text-align: center;
+                gap: 1.5rem;
+            }
+            .tool-panel {
+                flex-direction: column;
+                text-align: center;
+            }
+            .tool-benefits li {
+                text-align: left;
+            }
+            .match-top {
+                justify-content: center;
+                text-align: center;
+            }
+            .match-items {
+                margin-left: 0;
+                justify-content: center;
+            }
+            .match-objectives {
+                justify-content: center;
+            }
+            .clips-grid {
+                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+                gap: 1rem;
+            }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .logo-badge, .status-badge.live, .clip-card, .clip-thumbnail-img,
+            .clip-play-btn, .skeleton-card, .btn-primary {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="#" class="logo">
+                <span class="logo-badge" id="statusBadge"></span>
+                WFLM PWNED
+            </a>
+            <ul class="nav-links">
+                <li><a href="#profile">Profil</a></li>
+                <li><a href="#tools">Tools</a></li>
+                <li><a href="#matches">Matches</a></li>
+                <li><a href="#clips">Clips</a></li>
+                <li><a href="#socials">Socials</a></li>
+            </ul>
+        </div>
+    </nav>
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>League of Legends Streamer</h1>
+            <p>Live auf Twitch & YouTube - Professionelles Gaming mit Style</p>
+            <div class="stream-status" id="streamStatus">
+                <div class="status-badge" id="statusBadgeText">OFFLINE</div>
+                <div class="stream-title" id="streamTitle">Stream offline</div>
+                <div class="stream-game" id="streamGame">Komm bald vorbei!</div>
+            </div>
+            <div class="btn-group">
+                <a href="https://twitch.tv/palkoli" target="_blank" class="btn btn-primary">
+                    → Auf Twitch schauen
+                </a>
+                <a href="https://youtube.com/@WFLMPwned" target="_blank" class="btn btn-secondary">
+                    → YouTube Channel
+                </a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="profile-card">
+                <div class="profile-avatar">
+                    <img src="https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Ashe_0.jpg" alt="Ashe">
+                </div>
+                <div class="profile-name">WFLM PWNED</div>
+                <div class="profile-desc">Bot Lane · ADC Main<br>League of Legends</div>
+                <div class="profile-main">🏹 Main: Ashe</div>
+                <div class="stream-status" style="background: rgba(44, 92, 143, 0.1); border-color: var(--hextech-blue); margin: 0;">
+                    <div style="font-size: 0.9rem; color: var(--ash);">Folge mir für Live-Benachrichtigungen!</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- SUMMONER PROFILE SECTION -->
+    <section class="section" id="profile">
+        <div class="section-header">
+            <div>
+                <h2 class="section-title">🛡️ Summoner Profil</h2>
+                <p class="section-subtitle">Aktuelle Season-Stats auf dem Rift</p>
+            </div>
+        </div>
+        <div class="live-match-banner" id="liveMatchBanner" hidden></div>
+        <div class="profile-panel" id="profilePanel">
+            <div class="profile-placeholder">Profil-Daten werden geladen…</div>
+        </div>
+        <div class="mastery-row" id="masteryRow"></div>
+        <div class="profile-panel history-panel" id="historyPanel" style="margin-top: 1.2rem;" hidden></div>
+        <div class="panel-box" id="challengesPanel" hidden></div>
+    </section>
+    <!-- TOOLS / POROFESSOR SECTION -->
+    <section class="section" id="tools">
+        <div class="section-header">
+            <div>
+                <h2 class="section-title">🔍 Mein Scouting-Tool</h2>
+                <p class="section-subtitle">Die App, mit der ich meine Gegner analysiere</p>
+            </div>
+        </div>
+        <div class="panel-box tool-panel">
+            <div class="tool-copy">
+                <p><span class="tool-highlight">Porofessor</span> ist eine kostenlose Begleit-App, die ich selbst beim Streamen nutze. Sie blendet automatisch Zusatzinfos ein, ohne dass ich alt-tabben muss:</p>
+                <ul class="tool-benefits">
+                    <li>Ban- und Konterpick-Vorschläge direkt in der Champion-Auswahl, inkl. Ein-Klick-Import von Build, Runen und Zaubern</li>
+                    <li>Live-Overlay im Spiel: Gegner-Stats, Dschungel- und Hemmwerk-Timer, Stärken & Schwächen der Gegner auf einen Blick</li>
+                    <li>Detaillierte Postgame-Analyse mit Charts zu Farm, Fights, Vision und Objectives</li>
+                    <li>Meta-Tier-Listen und Pro-Replays zum Lernen</li>
+                </ul>
+                <p class="tool-note">Mit meinem Link siehst du beim Zuschauen automatisch dieselben Live-Infos, die ich im Stream nutze – kostenlos und Riot-Games-konform.</p>
+            </div>
+            <div class="tool-cta">
+                <div class="tool-cta-caption">Kostenlos &amp; in Sekunden startklar</div>
+                <a href="https://auth.porofessor.gg/register?referrer=019c7f0c-1d2e-7043-9a46-ad5eaf6ec7a7" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                    → Porofessor holen
+                </a>
+            </div>
+        </div>
+    </section>
+    <!-- MATCH-HISTORIE SECTION -->
+    <section class="section" id="matches">
+        <div class="section-header">
+            <div>
+                <h2 class="section-title">⚔️ Letzte Spiele</h2>
+                <p class="section-subtitle">Die letzten 5 Ranked-Partien im Detail: KDA, Team-Vergleich & Objectives</p>
+            </div>
+        </div>
+        <div class="matches-list" id="matchesList">
+            <div class="profile-placeholder">Match-Daten werden geladen…</div>
+        </div>
+    </section>
+    <!-- CLIPS SECTION -->
+    <section class="section" id="clips">
+        <div class="section-header">
+            <div>
+                <h2 class="section-title">📹 Highlight Clips</h2>
+                <p class="section-subtitle">Automatisch aktualisiert aus meinen neuesten YouTube Shorts</p>
+            </div>
+            <a href="https://youtube.com/@WFLMPwned/shorts" target="_blank" class="section-link">Alle Shorts ansehen →</a>
+        </div>
+        <div class="clips-grid" id="clipsContainer"></div>
+    </section>
+    <!-- FOOTER -->
+    <footer class="footer" id="socials">
+        <div class="footer-links">
+            <a href="https://twitch.tv/palkoli" target="_blank">Twitch</a>
+            <a href="https://youtube.com/@WFLMPwned" target="_blank">YouTube</a>
+            <a href="datenschutz.html">Datenschutz</a>
+        </div>
+        <p>&copy; 2026 WFLM PWNED | Powered by League of Legends</p>
+    </footer>
+    <script>
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = str ?? '';
+            return div.innerHTML;
+        }
+        // ===== CLIPS =====
+        function renderClipSkeletons(count) {
+            const container = document.getElementById('clipsContainer');
+            container.innerHTML = Array.from({ length: count })
+                .map(() => '<div class="skeleton-card"></div>')
+                .join('');
+        }
+        async function loadClips() {
+            renderClipSkeletons(6);
+            try {
+                const response = await fetch('clips.json');
+                if (!response.ok) throw new Error('Clips nicht gefunden');
+                const data = await response.json();
+                renderClips(data.clips);
+            } catch (error) {
+                console.error('Error loading clips:', error);
+                document.getElementById('clipsContainer').innerHTML =
+                    '<p class="clips-empty">Fehler beim Laden der Clips</p>';
+            }
+        }
+        function isRecent(dateStr, days) {
+            const date = new Date(dateStr);
+            if (isNaN(date)) return false;
+            return (Date.now() - date.getTime()) < days * 24 * 60 * 60 * 1000;
+        }
+        function renderClips(clips) {
+            const container = document.getElementById('clipsContainer');
+            container.innerHTML = '';
+            if (!clips || clips.length === 0) {
+                container.innerHTML = '<p class="clips-empty">Noch keine Clips vorhanden</p>';
+                return;
+            }
+            clips.forEach(clip => {
+                const card = document.createElement('div');
+                card.className = 'clip-card';
+                card.onclick = () => window.open(clip.url, '_blank');
+                const sourceClass = (clip.source || '').toLowerCase();
+                const newBadge = isRecent(clip.date, 3) ? '<div class="clip-badge-new">NEU</div>' : '';
+                card.innerHTML = `
+                    <img src="${clip.thumbnail}" alt="${escapeHtml(clip.title)}" class="clip-thumbnail-img"
+                         loading="lazy" decoding="async"
+                         onload="this.classList.add('loaded')"
+                         onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src=this.src.replace('maxresdefault','hqdefault');}else{this.style.display='none';}">
+                    <div class="clip-badge-source ${sourceClass}">${escapeHtml(clip.source)}</div>
+                    ${newBadge}
+                    <div class="clip-play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+                    <div class="clip-overlay">
+                        <div class="clip-title">${escapeHtml(clip.title)}</div>
+                        <div class="clip-date">${escapeHtml(clip.date)}</div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+        // ===== STREAM STATUS =====
+        async function loadStreamStatus() {
+            try {
+                const response = await fetch('status.json');
+                if (!response.ok) throw new Error('Status nicht gefunden');
+                const data = await response.json();
+                updateStreamStatus(data);
+            } catch (error) {
+                console.error('Error loading status:', error);
+            }
+        }
+        function updateStreamStatus(data) {
+            const isLive = data.live === true;
+            const statusBadge = document.getElementById('statusBadge');
+            const statusBadgeText = document.getElementById('statusBadgeText');
+            const streamStatus = document.getElementById('streamStatus');
+            const streamTitle = document.getElementById('streamTitle');
+            const streamGame = document.getElementById('streamGame');
+            if (isLive) {
+                statusBadge.classList.remove('offline');
+                statusBadgeText.textContent = '🔴 LIVE';
+                statusBadgeText.className = 'status-badge live';
+                streamStatus.classList.add('live');
+                streamTitle.textContent = data.title || 'League of Legends';
+                streamGame.textContent = `Zuschauer: ${data.viewers || '?'} | Seit: ${data.uptime || 'gerade eben'}`;
+            } else {
+                statusBadge.classList.add('offline');
+                statusBadgeText.textContent = 'OFFLINE';
+                statusBadgeText.className = 'status-badge';
+            }
+        }
+        // ===== SUMMONER PROFILE =====
+        async function loadProfileStats() {
+            try {
+                const response = await fetch('profile.json');
+                if (!response.ok) throw new Error('Profil nicht gefunden');
+                const data = await response.json();
+                renderProfileStats(data);
+            } catch (error) {
+                console.error('Error loading profile:', error);
+                document.getElementById('profilePanel').innerHTML =
+                    '<div class="profile-placeholder">Profil-Daten folgen bald.</div>';
+            }
+        }
+        function renderProfileStats(data) {
+            const wins = Number(data.wins) || 0;
+            const losses = Number(data.losses) || 0;
+            const total = wins + losses;
+            const winratePct = total > 0 ? Math.round((wins / total) * 100) : null;
+            const form = Array.isArray(data.recentForm) ? data.recentForm : [];
+            const lpText = data.leaguePoints != null ? `· ${data.leaguePoints} LP` : '';
+            document.getElementById('profilePanel').innerHTML = `
+                <div class="rank-crest">
+                    <div class="tier">${escapeHtml(data.tier) || '–'}</div>
+                    <div class="lp">${escapeHtml(data.rank || '')} ${escapeHtml(lpText)}</div>
+                </div>
+                <div class="stat-row">
+                    <div class="stat-block">
+                        <div class="stat-value">${wins}</div>
+                        <div class="stat-label">Siege</div>
+                    </div>
+                    <div class="stat-block">
+                        <div class="stat-value">${losses}</div>
+                        <div class="stat-label">Niederl.</div>
+                    </div>
+                    <div class="stat-block">
+                        <div class="stat-value winrate">${winratePct !== null ? winratePct + '%' : '–'}</div>
+                        <div class="stat-label">Winrate</div>
+                    </div>
+                </div>
+                <div class="form-wrap">
+                    <div class="form-caption">Letzte ${form.length || 5} Spiele</div>
+                    <div class="form-pips">
+                        ${form.map(r => `<div class="pip ${r === 'W' ? 'win' : 'loss'}">${r}</div>`).join('')}
+                    </div>
+                </div>
+            `;
+            renderMastery(data.topChampions);
+            renderLiveMatch(data.liveGame);
+            renderChallenges(data.challenges);
+            renderMatches(data.matches);
+        }
+        // ===== MATCH-HISTORIE =====
+        const OBJ_ICONS = { dragon: '🐉', baron: '👑', riftHerald: '⚡', tower: '🏯', inhibitor: '💥' };
+        function formatK(n) {
+            n = Number(n) || 0;
+            return n >= 1000 ? (n / 1000).toFixed(1) + 'k' : String(n);
+        }
+        function formatDuration(sec) {
+            sec = Number(sec) || 0;
+            const m = Math.floor(sec / 60);
+            const s = Math.floor(sec % 60).toString().padStart(2, '0');
+            return `${m}:${s}`;
+        }
+        function formatRelativeTime(ms) {
+            if (!ms) return '';
+            const diffMin = Math.max(0, Math.floor((Date.now() - ms) / 60000));
+            if (diffMin < 60) return `vor ${diffMin} Min.`;
+            const diffH = Math.floor(diffMin / 60);
+            if (diffH < 24) return `vor ${diffH} Std.`;
+            return `vor ${Math.floor(diffH / 24)} Tg.`;
+        }
+        function renderObjectiveBadges(objectives) {
+            if (!objectives) return '';
+            const badges = Object.keys(OBJ_ICONS).map(key => {
+                const o = objectives[key];
+                if (!o || o.kills <= 0) return '';
+                return `<span class="obj-badge">${OBJ_ICONS[key]} ${o.kills}</span>`;
+            }).filter(Boolean);
+            if (objectives.firstBlood) badges.push('<span class="obj-badge first">⚔️ Erster Blutkill</span>');
+            if (objectives.tower && objectives.tower.first) badges.push('<span class="obj-badge first">🚩 Erster Turm</span>');
+            return badges.join('') || '<span class="obj-badge">–</span>';
+        }
+        function renderMatchCard(m) {
+            const resultClass = m.win ? 'win' : 'loss';
+            const resultText = m.win ? 'SIEG' : 'NIEDERLAGE';
+            const kdaRatio = m.deaths > 0 ? (((m.kills || 0) + (m.assists || 0)) / m.deaths).toFixed(2) : 'Perfect';
+            const itemsHtml = (m.items || []).map(src => `<img src="${src}" alt="" onerror="this.remove()">`).join('');
+            const teamKills = m.team?.kills ?? 0;
+            const enemyKills = m.enemyTeam?.kills ?? 0;
+            const totalKills = teamKills + enemyKills;
+            const fillPct = totalKills > 0 ? (teamKills / totalKills) * 100 : 50;
+            return `
+                <div class="match-card ${resultClass}">
+                    <div class="match-top">
+                        <img class="match-champ-icon" src="${m.championImage || ''}" alt="${escapeHtml(m.champion)}" onerror="this.style.visibility='hidden'">
+                        <div class="match-result-col">
+                            <div class="match-result">${resultText}</div>
+                            <div class="match-meta">${escapeHtml(m.queueName || '')} · ${formatDuration(m.gameDurationSeconds)} · ${formatRelativeTime(m.gameCreation)}</div>
+                        </div>
+                        <div class="match-kda">
+                            <div class="kda-line"><span class="kda-k">${m.kills ?? 0}</span>/<span class="kda-d">${m.deaths ?? 0}</span>/<span class="kda-a">${m.assists ?? 0}</span></div>
+                            <div class="kda-ratio">${kdaRatio} KDA</div>
+                        </div>
+                        <div class="match-stats">
+                            <div class="mstat"><span>${m.cs ?? '–'}</span><label>CS</label></div>
+                            <div class="mstat"><span>${formatK(m.goldEarned)}</span><label>Gold</label></div>
+                            <div class="mstat"><span>${formatK(m.damageDealt)}</span><label>Schaden</label></div>
+                            <div class="mstat"><span>${m.visionScore ?? '–'}</span><label>Vision</label></div>
+                        </div>
+                        <div class="match-items">${itemsHtml}</div>
+                    </div>
+                    <div class="match-team-compare">
+                        <div class="team-bar-row">
+                            <span class="mine">${teamKills} Kills</span>
+                            <div class="team-bar"><div class="fill" style="width: ${fillPct}%;"></div></div>
+                            <span class="theirs">${enemyKills} Kills</span>
+                        </div>
+                        <div class="team-gold-row">${formatK(m.team?.gold)} Gold vs. ${formatK(m.enemyTeam?.gold)} Gold (Gegner)</div>
+                    </div>
+                    <div class="match-objectives">
+                        <div class="obj-col">
+                            <span class="obj-team-label">Dein Team</span>
+                            ${renderObjectiveBadges(m.team?.objectives)}
+                        </div>
+                        <div class="obj-col">
+                            <span class="obj-team-label">Gegner</span>
+                            ${renderObjectiveBadges(m.enemyTeam?.objectives)}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+        function renderMatches(matches) {
+            const container = document.getElementById('matchesList');
+            if (!container) return;
+            if (!Array.isArray(matches) || matches.length === 0) {
+                container.innerHTML = '<div class="profile-placeholder">Noch keine Match-Daten vorhanden.</div>';
+                return;
+            }
+            container.innerHTML = matches.map(renderMatchCard).join('');
+        }
+        // ===== SEASON CHALLENGES =====
+        function renderChallenges(challenges) {
+            const panel = document.getElementById('challengesPanel');
+            if (!challenges || !challenges.totalLevel) {
+                panel.hidden = true;
+                panel.innerHTML = '';
+                return;
+            }
+            const metaParts = [];
+            if (challenges.totalPoints != null) {
+                metaParts.push(`${Number(challenges.totalPoints).toLocaleString('de-DE')} Punkte`);
+            }
+            if (challenges.percentile) {
+                metaParts.push(challenges.percentile);
+            }
+            const badges = (challenges.highlights || []).map(h => `
+                <div class="challenge-badge">
+                    <div class="badge-name">${escapeHtml(h.name)}</div>
+                    <div class="badge-meta">
+                        <span class="badge-level">${escapeHtml(h.level)}</span>
+                        ${h.value != null ? `<span class="badge-value">${Number(h.value).toLocaleString('de-DE')}</span>` : ''}
+                    </div>
+                </div>
+            `).join('');
+            panel.innerHTML = `
+                <div class="challenges-summary">
+                    <span class="challenges-title">🏆 Season Highlights</span>
+                    <span class="challenges-level">${escapeHtml(challenges.totalLevel)}</span>
+                    <span class="challenges-meta">${escapeHtml(metaParts.join(' · '))}</span>
+                </div>
+                ${badges ? `<div class="challenge-badges">${badges}</div>` : ''}
+            `;
+            panel.hidden = false;
+        }
+        // ===== CHAMPION MASTERY =====
+        function renderMastery(topChampions) {
+            const row = document.getElementById('masteryRow');
+            if (!Array.isArray(topChampions) || topChampions.length === 0) {
+                row.innerHTML = '';
+                return;
+            }
+            row.innerHTML = topChampions.map(champ => `
+                <div class="mastery-card">
+                    <img src="${champ.image}" alt="${escapeHtml(champ.name)}" loading="lazy">
+                    <div>
+                        <div class="mastery-name">${escapeHtml(champ.name)}</div>
+                        <div class="mastery-level">Level ${champ.level}</div>
+                        <div class="mastery-points">${Number(champ.points).toLocaleString('de-DE')} Punkte</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+        // ===== LIVE MATCH =====
+        function renderLiveMatch(liveGame) {
+            const banner = document.getElementById('liveMatchBanner');
+            if (!liveGame || !liveGame.inGame) {
+                banner.hidden = true;
+                banner.innerHTML = '';
+                return;
+            }
+            const champText = liveGame.championName ? ` auf ${escapeHtml(liveGame.championName)}` : '';
+            const timeText = liveGame.gameLengthMinutes != null ? ` · ${liveGame.gameLengthMinutes} Min.` : '';
+            banner.innerHTML = `
+                <span class="dot"></span>
+                <span class="live-label">Aktuell im Spiel</span>
+                <span class="live-detail">${champText}${timeText}</span>
+            `;
+            banner.hidden = false;
+        }
+        // ===== RANK HISTORY =====
+        async function loadRankHistory() {
+            try {
+                const response = await fetch('rank-history.json');
+                if (!response.ok) throw new Error('Rang-Verlauf nicht gefunden');
+                const data = await response.json();
+                renderRankHistory(data.history);
+            } catch (error) {
+                console.error('Error loading rank history:', error);
+                document.getElementById('historyPanel').hidden = true;
+            }
+        }
+        function renderRankHistory(history) {
+            const panel = document.getElementById('historyPanel');
+            if (!Array.isArray(history) || history.length < 2) {
+                panel.hidden = true;
+                return;
+            }
+            const points = history.map(h => Number(h.leaguePoints) || 0);
+            const min = Math.min(...points);
+            const max = Math.max(...points);
+            const range = max - min || 1;
+            const width = 300;
+            const height = 40;
+            const step = width / (points.length - 1);
+            const coords = points.map((p, i) => {
+                const x = i * step;
+                const y = height - ((p - min) / range) * (height - 6) - 3;
+                return `${x.toFixed(1)},${y.toFixed(1)}`;
+            });
+            const linePath = 'M' + coords.join(' L');
+            const areaPath = `${linePath} L${width},${height} L0,${height} Z`;
+            const lastCoord = coords[coords.length - 1].split(',');
+            const delta = points[points.length - 1] - points[0];
+            const deltaClass = delta > 0 ? 'positive' : delta < 0 ? 'negative' : 'neutral';
+            const deltaText = delta > 0 ? `+${delta} LP` : delta < 0 ? `${delta} LP` : '±0 LP';
+            panel.innerHTML = `
+                <div class="history-label">LP-Verlauf</div>
+                <div class="history-sparkline-wrap">
+                    <svg viewBox="0 0 ${width} ${height}" preserveAspectRatio="none" style="width:100%; height:${height}px; display:block;">
+                        <defs>
+                            <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#C8A24B" stop-opacity="0.35"/>
+                                <stop offset="100%" stop-color="#C8A24B" stop-opacity="0"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="${areaPath}" fill="url(#sparkFill)" stroke="none"/>
+                        <path d="${linePath}" fill="none" stroke="#C8A24B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="${lastCoord[0]}" cy="${lastCoord[1]}" r="3.5" fill="#C8A24B"/>
+                    </svg>
+                </div>
+                <div class="history-delta ${deltaClass}">${deltaText}</div>
+            `;
+            panel.hidden = false;
+        }
+        // Initialize
+        loadClips();
+        loadStreamStatus();
+        loadProfileStats();
+        loadRankHistory();
+        // Refresh status every 60 seconds
+        setInterval(loadStreamStatus, 60000);
+    </script>
+</body>
+</html>
