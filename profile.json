@@ -435,11 +435,6 @@
     "percentile": "Top 4%",
     "highlights": [
       {
-        "name": "Gets The Wurm",
-        "level": "Challenger",
-        "value": 312.0
-      },
-      {
         "name": "Level 1 Fiesta",
         "level": "Challenger",
         "value": 492.0
@@ -448,8 +443,13 @@
         "name": "Global Defense System",
         "level": "Challenger",
         "value": 811.0
+      },
+      {
+        "name": "Gets The Wurm",
+        "level": "Challenger",
+        "value": 312.0
       }
     ]
   },
-  "lastUpdate": "2026-11-30 10:19 UTC"
+  "lastUpdate": "2026-11-30 23:33 UTC"
 }
