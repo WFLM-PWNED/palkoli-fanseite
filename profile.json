@@ -2,16 +2,176 @@
   "tier": "Emerald",
   "rank": "4",
   "leaguePoints": 40,
-  "wins": 245,
-  "losses": 258,
+  "wins": 246,
+  "losses": 259,
   "recentForm": [
     "L",
-    "L",
-    "L",
     "W",
-    "W"
+    "W",
+    "W",
+    "L"
   ],
   "matches": [
+    {
+      "matchId": "EUW1_8063191957",
+      "champion": "Cho'Gath",
+      "championImage": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/champion/Chogath.png",
+      "win": false,
+      "queueId": 420,
+      "queueName": "Ranked Solo/Duo",
+      "gameDurationSeconds": 1819,
+      "gameCreation": 1796208903320,
+      "kills": 5,
+      "deaths": 6,
+      "assists": 4,
+      "cs": 202,
+      "goldEarned": 12040,
+      "damageDealt": 21034,
+      "visionScore": 25,
+      "items": [
+        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/3084.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/1033.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/1011.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/3742.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/3009.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/4401.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/3364.png"
+      ],
+      "team": {
+        "kills": 22,
+        "gold": 58524,
+        "objectives": {
+          "dragon": {
+            "kills": 0,
+            "first": false
+          },
+          "baron": {
+            "kills": 0,
+            "first": false
+          },
+          "riftHerald": {
+            "kills": 1,
+            "first": true
+          },
+          "tower": {
+            "kills": 3,
+            "first": true
+          },
+          "inhibitor": {
+            "kills": 0,
+            "first": false
+          },
+          "firstBlood": false
+        }
+      },
+      "enemyTeam": {
+        "kills": 36,
+        "gold": 65909,
+        "objectives": {
+          "dragon": {
+            "kills": 4,
+            "first": true
+          },
+          "baron": {
+            "kills": 1,
+            "first": true
+          },
+          "riftHerald": {
+            "kills": 0,
+            "first": false
+          },
+          "tower": {
+            "kills": 8,
+            "first": false
+          },
+          "inhibitor": {
+            "kills": 1,
+            "first": true
+          },
+          "firstBlood": true
+        }
+      }
+    },
+    {
+      "matchId": "EUW1_8063119299",
+      "champion": "Cho'Gath",
+      "championImage": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/champion/Chogath.png",
+      "win": true,
+      "queueId": 420,
+      "queueName": "Ranked Solo/Duo",
+      "gameDurationSeconds": 2361,
+      "gameCreation": 1796196483525,
+      "kills": 6,
+      "deaths": 8,
+      "assists": 20,
+      "cs": 256,
+      "goldEarned": 16988,
+      "damageDealt": 30359,
+      "visionScore": 56,
+      "items": [
+        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/3084.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/3075.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/2502.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/3110.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/3742.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/3009.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/3364.png"
+      ],
+      "team": {
+        "kills": 51,
+        "gold": 90625,
+        "objectives": {
+          "dragon": {
+            "kills": 5,
+            "first": true
+          },
+          "baron": {
+            "kills": 2,
+            "first": true
+          },
+          "riftHerald": {
+            "kills": 0,
+            "first": false
+          },
+          "tower": {
+            "kills": 12,
+            "first": true
+          },
+          "inhibitor": {
+            "kills": 4,
+            "first": false
+          },
+          "firstBlood": false
+        }
+      },
+      "enemyTeam": {
+        "kills": 53,
+        "gold": 80202,
+        "objectives": {
+          "dragon": {
+            "kills": 1,
+            "first": false
+          },
+          "baron": {
+            "kills": 0,
+            "first": false
+          },
+          "riftHerald": {
+            "kills": 1,
+            "first": true
+          },
+          "tower": {
+            "kills": 7,
+            "first": false
+          },
+          "inhibitor": {
+            "kills": 3,
+            "first": true
+          },
+          "firstBlood": true
+        }
+      }
+    },
     {
       "matchId": "EUW1_8060717108",
       "champion": "Cho'Gath",
@@ -248,162 +408,6 @@
           "firstBlood": false
         }
       }
-    },
-    {
-      "matchId": "EUW1_8057748210",
-      "champion": "Teemo",
-      "championImage": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/champion/Teemo.png",
-      "win": false,
-      "queueId": 420,
-      "queueName": "Ranked Solo/Duo",
-      "gameDurationSeconds": 3151,
-      "gameCreation": 1795708703622,
-      "kills": 9,
-      "deaths": 14,
-      "assists": 14,
-      "cs": 289,
-      "goldEarned": 20146,
-      "damageDealt": 61588,
-      "visionScore": 124,
-      "items": [
-        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/4645.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/3135.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/3020.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/3089.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/3118.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/6653.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/3340.png"
-      ],
-      "team": {
-        "kills": 46,
-        "gold": 105362,
-        "objectives": {
-          "dragon": {
-            "kills": 4,
-            "first": false
-          },
-          "baron": {
-            "kills": 1,
-            "first": true
-          },
-          "riftHerald": {
-            "kills": 1,
-            "first": true
-          },
-          "tower": {
-            "kills": 6,
-            "first": false
-          },
-          "inhibitor": {
-            "kills": 3,
-            "first": false
-          },
-          "firstBlood": false
-        }
-      },
-      "enemyTeam": {
-        "kills": 43,
-        "gold": 106266,
-        "objectives": {
-          "dragon": {
-            "kills": 4,
-            "first": true
-          },
-          "baron": {
-            "kills": 1,
-            "first": false
-          },
-          "riftHerald": {
-            "kills": 0,
-            "first": false
-          },
-          "tower": {
-            "kills": 11,
-            "first": true
-          },
-          "inhibitor": {
-            "kills": 5,
-            "first": true
-          },
-          "firstBlood": true
-        }
-      }
-    },
-    {
-      "matchId": "EUW1_8057743071",
-      "champion": "Teemo",
-      "championImage": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/champion/Teemo.png",
-      "win": false,
-      "queueId": 420,
-      "queueName": "Ranked Solo/Duo",
-      "gameDurationSeconds": 125,
-      "gameCreation": 1795708237135,
-      "kills": 0,
-      "deaths": 0,
-      "assists": 0,
-      "cs": 0,
-      "goldEarned": 624,
-      "damageDealt": 0,
-      "visionScore": 0,
-      "items": [
-        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/1101.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/2003.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/3340.png"
-      ],
-      "team": {
-        "kills": 0,
-        "gold": 3595,
-        "objectives": {
-          "dragon": {
-            "kills": 0,
-            "first": false
-          },
-          "baron": {
-            "kills": 0,
-            "first": false
-          },
-          "riftHerald": {
-            "kills": 0,
-            "first": false
-          },
-          "tower": {
-            "kills": 0,
-            "first": false
-          },
-          "inhibitor": {
-            "kills": 0,
-            "first": false
-          },
-          "firstBlood": false
-        }
-      },
-      "enemyTeam": {
-        "kills": 0,
-        "gold": 3909,
-        "objectives": {
-          "dragon": {
-            "kills": 0,
-            "first": false
-          },
-          "baron": {
-            "kills": 0,
-            "first": false
-          },
-          "riftHerald": {
-            "kills": 0,
-            "first": false
-          },
-          "tower": {
-            "kills": 0,
-            "first": false
-          },
-          "inhibitor": {
-            "kills": 0,
-            "first": false
-          },
-          "firstBlood": false
-        }
-      }
     }
   ],
   "topChampions": [
@@ -437,7 +441,7 @@
       {
         "name": "Gets The Wurm",
         "level": "Challenger",
-        "value": 312.0
+        "value": 313.0
       },
       {
         "name": "Level 1 Fiesta",
@@ -447,9 +451,9 @@
       {
         "name": "Global Defense System",
         "level": "Challenger",
-        "value": 811.0
+        "value": 812.0
       }
     ]
   },
-  "lastUpdate": "2026-12-01 14:43 UTC"
+  "lastUpdate": "2026-12-02 12:55 UTC"
 }
