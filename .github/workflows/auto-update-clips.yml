@@ -72,8 +72,9 @@ jobs:
           except (OSError, json.JSONDecodeError):
               data = {"clips": []}
 
+          existing_clips = data.get("clips", [])
           existing_ids = set()
-          for clip in data.get("clips", []):
+          for clip in existing_clips:
               url = clip.get("url", "")
               if "watch?v=" in url:
                   existing_ids.add(url.split("watch?v=")[1].split("&")[0])
@@ -112,15 +113,17 @@ jobs:
                   })
 
           if new_clips:
-              combined = new_clips + data.get("clips", [])
-              combined.sort(key=lambda c: c.get("date", ""), reverse=True)
-              data["clips"] = combined[:20]
+              pinned_clips = [c for c in existing_clips if c.get("pinned") is True]
+              regular_clips = [c for c in existing_clips if c.get("pinned") is not True] + new_clips
+              regular_clips.sort(key=lambda c: c.get("date", ""), reverse=True)
+              max_regular = max(0, 20 - len(pinned_clips))
+              data["clips"] = pinned_clips + regular_clips[:max_regular]
 
               with open("clips.json", "w", encoding="utf-8") as f:
                   json.dump(data, f, indent=2, ensure_ascii=False)
                   f.write("\n")
 
-              print(f"{len(new_clips)} neue Clips hinzugefuegt.")
+              print(f"{len(new_clips)} neue Clips hinzugefuegt ({len(pinned_clips)} angepinnt).")
           else:
               print("Keine neuen Shorts gefunden.")
           EOF
