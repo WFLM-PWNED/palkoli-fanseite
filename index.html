@@ -89,6 +89,14 @@
             color: inherit;
         }
 
+        a:focus-visible,
+        button:focus-visible,
+        summary:focus-visible {
+            outline: 2px solid var(--accent-gold);
+            outline-offset: 3px;
+            border-radius: 2px;
+        }
+
         .tabular {
             font-variant-numeric: tabular-nums;
         }
@@ -121,6 +129,10 @@
             gap: 2rem;
         }
 
+        .navbar-inner nav {
+            min-width: 0;
+        }
+
         .brand {
             font-family: var(--font-display);
             font-size: 1.55rem;
@@ -129,6 +141,7 @@
             color: var(--accent-gold);
             text-decoration: none;
             white-space: nowrap;
+            flex-shrink: 0;
         }
 
         .nav-links {
@@ -143,6 +156,7 @@
             font-weight: 500;
             color: var(--text-muted);
             text-decoration: none;
+            white-space: nowrap;
             transition: color 180ms var(--ease-out);
         }
 
@@ -269,6 +283,7 @@
             margin: 0 auto;
             padding: 4.5rem 2rem;
             border-bottom: 1px solid var(--border-subtle);
+            scroll-margin-top: 4.5rem;
         }
 
         .section:last-of-type {
@@ -1153,8 +1168,18 @@
             .navbar {
                 padding: 1rem 1.25rem;
             }
+            .navbar-inner {
+                gap: 1rem;
+            }
             .nav-links {
-                gap: 0.9rem;
+                gap: 1rem;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+                padding-bottom: 2px;
+            }
+            .nav-links::-webkit-scrollbar {
+                display: none;
             }
             .hero {
                 min-height: 68dvh;
@@ -1162,6 +1187,7 @@
             }
             .section {
                 padding: 3.25rem 1.25rem;
+                scroll-margin-top: 4rem;
             }
             .mastery-list {
                 grid-template-columns: 1fr;
@@ -1797,10 +1823,16 @@
         function formatObjectivesText(objectives) {
             if (!objectives) return 'Keine';
             const parts = [];
-            if (objectives.dragon?.kills) parts.push(`${objectives.dragon.kills} Drachen`);
+            if (objectives.dragon?.kills) {
+                const k = objectives.dragon.kills;
+                parts.push(k === 1 ? '1 Drache' : `${k} Drachen`);
+            }
             if (objectives.baron?.kills) parts.push(`${objectives.baron.kills} Baron`);
             if (objectives.riftHerald?.kills) parts.push(`${objectives.riftHerald.kills} Herold`);
-            if (objectives.tower?.kills) parts.push(`${objectives.tower.kills} Türme`);
+            if (objectives.tower?.kills) {
+                const k = objectives.tower.kills;
+                parts.push(k === 1 ? '1 Turm' : `${k} Türme`);
+            }
             return parts.join(', ') || 'Keine';
         }
 
