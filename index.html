@@ -787,9 +787,9 @@
             cursor: pointer;
             padding: 1.15rem 1.5rem;
             display: grid;
-            grid-template-columns: auto minmax(165px, 1.15fr) auto auto auto auto;
+            grid-template-columns: 46px minmax(190px, 1fr) 150px 280px 206px 16px;
             align-items: center;
-            gap: 1.25rem;
+            gap: 1rem;
         }
 
         .match-summary::-webkit-details-marker {
@@ -822,7 +822,7 @@
         }
 
         .match-kda {
-            min-width: 96px;
+            width: 150px;
         }
 
         .kda-numbers {
@@ -835,14 +835,14 @@
         }
 
         .match-metrics {
-            display: flex;
-            gap: 1.25rem;
+            display: grid;
+            grid-template-columns: 64px 58px 66px 56px;
+            gap: 0.75rem;
         }
 
         .metric {
             display: flex;
             flex-direction: column;
-            min-width: 56px;
         }
 
         .metric strong {
@@ -856,9 +856,11 @@
         }
 
         .match-items {
-            display: flex;
+            display: grid;
+            grid-template-columns: repeat(7, 26px);
             gap: 4px;
-            justify-self: end;
+            width: 206px;
+            justify-self: start;
         }
 
         .match-items img {
@@ -1277,6 +1279,30 @@
         }
 
         /* ========== RESPONSIVE ========== */
+        @media (max-width: 1080px) {
+            .match-summary {
+                grid-template-columns: 46px 1fr 16px;
+                gap: 1rem;
+            }
+            .match-kda,
+            .match-metrics,
+            .match-items {
+                grid-column: 1 / -1;
+                width: auto;
+                justify-self: start;
+            }
+            .match-metrics {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 1.25rem;
+            }
+            .match-items {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 4px;
+            }
+        }
+
         @media (max-width: 960px) {
             .profile-grid {
                 grid-template-columns: 1fr;
@@ -1288,16 +1314,6 @@
             .profile-subgrid {
                 grid-template-columns: 1fr;
                 gap: 2rem;
-            }
-            .match-summary {
-                grid-template-columns: auto 1fr auto;
-                gap: 1rem;
-            }
-            .match-kda,
-            .match-metrics,
-            .match-items {
-                grid-column: 1 / -1;
-                justify-self: start;
             }
             .creator-grid {
                 grid-template-columns: 1fr;
