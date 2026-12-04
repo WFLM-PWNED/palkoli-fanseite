@@ -3,1219 +3,1064 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WFLM PWNED - LoL Streamer</title>
+    <title>WFLM PWNED | League of Legends</title>
+    <meta name="description" content="Offizielle Fanseite von WFLM PWNED: Live-Status auf Twitch, aktuelle League of Legends Ranked-Statistiken, Match-Historie und YouTube Shorts.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --void-ink: #0B0E14;
-            --hextech-blue: #2C5C8F;
-            --hextech-blue-light: #3B7CB8;
-            --noxus-crimson: #8C2F3A;
-            --rune-gold: #C8A24B;
-            --gold-light: #E8C878;
-            --parchment: #EDE6D6;
-            --ash: #8A8F98;
-            --danger-red: #E74C3C;
-            --success-green: #27AE60;
+            --bg-void: #080B10;
+            --bg-surface: #10151F;
+            --bg-elevated: #161D2B;
+            --text-primary: #F0EAE0;
+            --text-muted: #9BA3B0;
+            --accent-gold: #C8A24B;
+            --accent-gold-hover: #E0BD6C;
+            --accent-blue: #4686C2;
+            --semantic-win: #2EAD6B;
+            --semantic-loss: #D9535F;
+            --border-subtle: rgba(240, 234, 224, 0.11);
+            --border-gold: rgba(200, 162, 75, 0.38);
+
+            --font-display: 'Oswald', sans-serif;
+            --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+
+            /* Strict 3-size body scale below hero */
+            --text-heading: clamp(1.5rem, 2.2vw, 2rem);
+            --text-body: 1rem;
+            --text-sm: 0.875rem;
+
+            --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+            --container: 1160px;
         }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
-        /* Garantiert, dass das hidden-Attribut IMMER greift, egal welche
-           display-Regel eine Komponente weiter unten sonst noch setzt. */
+
         [hidden] {
             display: none !important;
         }
+
         html {
             scroll-behavior: smooth;
+            background-color: var(--bg-void);
         }
+
         body {
-            background:
-                radial-gradient(ellipse 900px 500px at 15% 0%, rgba(44, 92, 143, 0.14), transparent 60%),
-                radial-gradient(ellipse 700px 500px at 100% 20%, rgba(140, 47, 58, 0.10), transparent 55%),
-                linear-gradient(135deg, var(--void-ink) 0%, #0f1419 100%);
-            background-attachment: fixed;
-            font-family: 'Inter', sans-serif;
-            color: var(--parchment);
+            background-color: var(--bg-void);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            font-size: var(--text-body);
             line-height: 1.6;
             min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
         }
+
         h1, h2, h3 {
+            font-family: var(--font-display);
             text-wrap: balance;
         }
-        /* ========== NAVBAR ========== */
-        .navbar {
-            background: rgba(11, 14, 20, 0.95);
-            border-bottom: 2px solid var(--rune-gold);
-            padding: 1.2rem 2rem;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            backdrop-filter: blur(10px);
+
+        a {
+            color: inherit;
         }
-        .navbar-container {
-            max-width: 1200px;
+
+        .tabular {
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* ========== NAVIGATION ========== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 100;
+            padding: 1.15rem 2rem;
+            border-bottom: 1px solid transparent;
+            background-color: transparent;
+            transition: background-color 200ms var(--ease-out), border-color 200ms var(--ease-out);
+        }
+
+        .navbar.scrolled {
+            background-color: rgba(8, 11, 16, 0.9);
+            border-bottom-color: var(--border-subtle);
+            backdrop-filter: blur(12px);
+        }
+
+        .navbar-inner {
+            max-width: var(--container);
             margin: 0 auto;
             display: flex;
+            align-items: center;
             justify-content: space-between;
-            align-items: center;
+            gap: 2rem;
         }
-        .logo {
-            font-family: 'Oswald', sans-serif;
-            font-size: 1.8rem;
+
+        .brand {
+            font-family: var(--font-display);
+            font-size: 1.55rem;
             font-weight: 700;
-            letter-spacing: 0.05em;
-            color: var(--rune-gold);
+            letter-spacing: -0.01em;
+            color: var(--accent-gold);
             text-decoration: none;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
+            white-space: nowrap;
         }
-        .logo-badge {
-            width: 12px;
-            height: 12px;
-            background: var(--success-green);
-            border-radius: 50%;
-            animation: pulse 2s ease-in-out infinite;
-        }
-        @keyframes pulse {
-            0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(39, 174, 96, 0.7); }
-            50% { opacity: 0.8; box-shadow: 0 0 0 6px rgba(39, 174, 96, 0); }
-        }
-        .logo-badge.offline {
-            background: var(--ash);
-            animation: none;
-            box-shadow: none;
-        }
+
         .nav-links {
             display: flex;
+            align-items: center;
             gap: 2rem;
             list-style: none;
         }
+
         .nav-links a {
-            color: var(--parchment);
-            text-decoration: none;
+            font-size: var(--text-sm);
             font-weight: 500;
-            transition: color 0.3s;
-            border-bottom: 2px solid transparent;
-            padding-bottom: 0.2rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 180ms var(--ease-out);
         }
-        .nav-links a:hover {
-            color: var(--gold-light);
-            border-color: var(--gold-light);
+
+        .nav-links a:hover,
+        .nav-links a:focus-visible {
+            color: var(--text-primary);
         }
-        /* ========== HERO SECTION ========== */
+
+        /* ========== HERO (FULL-BLEED, Y = 0) ========== */
         .hero {
-            max-width: 1200px;
-            margin: 3rem auto 2rem;
-            padding: 0 2rem;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 3rem;
-            align-items: center;
-        }
-        .hero-content h1 {
-            font-family: 'Oswald', sans-serif;
-            font-size: 3.5rem;
-            font-weight: 700;
-            letter-spacing: 0.02em;
-            margin-bottom: 1rem;
-            background: linear-gradient(135deg, var(--rune-gold) 0%, var(--hextech-blue) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        .hero-content p {
-            font-size: 1.1rem;
-            color: var(--ash);
-            margin-bottom: 2rem;
-        }
-        .stream-status {
-            background: rgba(44, 92, 143, 0.15);
-            border: 1px solid var(--hextech-blue);
-            border-radius: 6px;
-            padding: 1.5rem;
-            margin-bottom: 2rem;
-        }
-        .stream-status.live {
-            background: rgba(39, 174, 96, 0.1);
-            border-color: var(--success-green);
-        }
-        .status-badge {
-            display: inline-block;
-            padding: 0.5rem 1rem;
-            background: var(--hextech-blue);
-            color: white;
-            border-radius: 4px;
-            font-weight: 600;
-            font-size: 0.85rem;
-            margin-bottom: 0.8rem;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-        .status-badge.live {
-            background: var(--danger-red);
-            animation: blink 1s ease-in-out infinite;
-        }
-        @keyframes blink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.7; }
-        }
-        .stream-title {
-            font-family: 'Oswald', sans-serif;
-            font-size: 1.4rem;
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-            color: var(--parchment);
-        }
-        .stream-game {
-            color: var(--ash);
-            font-size: 0.95rem;
-        }
-        .btn-group {
+            position: relative;
+            min-height: 78dvh;
             display: flex;
-            gap: 1rem;
+            align-items: flex-end;
+            padding: 7.5rem 2rem 4.5rem;
+            overflow: hidden;
+            border-bottom: 1px solid var(--border-subtle);
+            background-color: var(--bg-void);
+        }
+
+        .hero-backdrop {
+            position: absolute;
+            inset: 0;
+            background-image: url('https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Ashe_0.jpg');
+            background-size: cover;
+            background-position: 72% 20%;
+            opacity: 0.28;
+            transform: scale(1.02);
+            pointer-events: none;
+        }
+
+        .hero-scrim {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 70% 80% at 78% 30%, rgba(70, 134, 194, 0.16), transparent 65%),
+                linear-gradient(90deg, var(--bg-void) 0%, rgba(8, 11, 16, 0.88) 46%, rgba(8, 11, 16, 0.35) 100%),
+                linear-gradient(180deg, rgba(8, 11, 16, 0.55) 0%, rgba(8, 11, 16, 0.15) 45%, var(--bg-void) 100%);
+            pointer-events: none;
+        }
+
+        .hero-inner {
+            position: relative;
+            z-index: 1;
+            max-width: var(--container);
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: clamp(3.6rem, 9.5vw, 7.25rem);
+            font-weight: 700;
+            line-height: 0.94;
+            letter-spacing: -0.025em;
+            color: var(--text-primary);
+            margin-bottom: 1.4rem;
+        }
+
+        .hero-copy {
+            font-size: var(--text-body);
+            color: var(--text-muted);
+            max-width: 46ch;
+            margin-bottom: 2rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
             flex-wrap: wrap;
         }
-        .btn {
-            padding: 0.9rem 1.8rem;
-            border: none;
-            border-radius: 4px;
-            font-family: 'Inter', sans-serif;
-            font-weight: 600;
-            font-size: 1rem;
-            cursor: pointer;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            transition: all 0.3s;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
+
         .btn-primary {
-            background: linear-gradient(135deg, var(--rune-gold) 0%, var(--gold-light) 100%);
-            color: var(--void-ink);
-        }
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(200, 162, 75, 0.4);
-        }
-        .btn-secondary {
-            background: rgba(60, 92, 143, 0.3);
-            border: 1px solid var(--hextech-blue);
-            color: var(--hextech-blue-light);
-        }
-        .btn-secondary:hover {
-            background: rgba(60, 92, 143, 0.5);
-            border-color: var(--gold-light);
-            color: var(--gold-light);
-        }
-        .hero-image {
-            text-align: center;
-        }
-        .profile-card {
-            background: rgba(11, 14, 20, 0.8);
-            border: 2px solid var(--rune-gold);
-            border-radius: 8px;
-            padding: 2rem;
-            text-align: center;
-        }
-        .profile-avatar {
-            width: 200px;
-            height: 200px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, var(--hextech-blue), var(--noxus-crimson));
-            margin: 0 auto 1.5rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 4rem;
-            overflow: hidden;
-            border: 2px solid rgba(200, 162, 75, 0.5);
-        }
-        .profile-avatar img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center 18%;
-        }
-        .profile-main {
             display: inline-flex;
             align-items: center;
-            gap: 0.4rem;
-            font-size: 0.85rem;
-            color: var(--hextech-blue-light);
-            background: rgba(44, 92, 143, 0.15);
-            border: 1px solid rgba(44, 92, 143, 0.4);
-            border-radius: 20px;
-            padding: 0.3rem 0.8rem;
-            margin-bottom: 1.5rem;
-            font-family: 'Oswald', sans-serif;
-            letter-spacing: 0.03em;
+            gap: 0.6rem;
+            padding: 0.85rem 1.75rem;
+            background-color: var(--accent-gold);
+            color: var(--bg-void);
+            font-family: var(--font-body);
+            font-size: var(--text-body);
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 3px;
+            transition: background-color 180ms var(--ease-out), transform 180ms var(--ease-out);
         }
-        .profile-name {
-            font-family: 'Oswald', sans-serif;
-            font-size: 1.8rem;
-            font-weight: 700;
-            color: var(--rune-gold);
-            margin-bottom: 0.5rem;
+
+        .btn-primary:hover,
+        .btn-primary:focus-visible {
+            background-color: var(--accent-gold-hover);
+            transform: translateY(-2px);
         }
-        .profile-desc {
-            color: var(--ash);
-            margin-bottom: 1.5rem;
-        }
-        /* ========== SHARED SECTION HEADER ========== */
-        .section {
-            max-width: 1200px;
-            margin: 4rem auto 2rem;
-            padding: 0 2rem;
-        }
-        .section-header {
+
+        .stream-status {
             display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: var(--text-sm);
+            color: var(--text-muted);
+        }
+
+        .stream-status.live {
+            color: var(--text-primary);
+        }
+
+        .stream-state {
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .stream-status.live .stream-state {
+            color: var(--semantic-win);
+        }
+
+        .stream-detail {
+            color: var(--text-muted);
+        }
+
+        /* ========== SECTIONS ========== */
+        .section {
+            max-width: var(--container);
+            margin: 0 auto;
+            padding: 4.5rem 2rem;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .section:last-of-type {
+            border-bottom: none;
+        }
+
+        .section-head {
+            display: flex;
+            align-items: baseline;
             justify-content: space-between;
-            align-items: flex-end;
             gap: 1.5rem;
             flex-wrap: wrap;
-            margin-bottom: 2rem;
-            padding-bottom: 0.8rem;
-            border-bottom: 2px solid var(--rune-gold);
+            margin-bottom: 2.25rem;
         }
-        .section-title {
-            font-family: 'Oswald', sans-serif;
-            font-size: 2.2rem;
-            font-weight: 700;
-            letter-spacing: 0.02em;
-            color: var(--parchment);
-        }
-        .section-subtitle {
-            font-size: 0.95rem;
-            color: var(--ash);
-            margin-top: 0.3rem;
-        }
-        .section-link {
-            font-family: 'Oswald', sans-serif;
-            font-size: 0.85rem;
+
+        .section-head h2 {
+            font-size: var(--text-heading);
             font-weight: 600;
-            letter-spacing: 0.04em;
-            text-transform: uppercase;
-            color: var(--hextech-blue-light);
+            letter-spacing: -0.015em;
+            color: var(--text-primary);
+        }
+
+        .section-meta {
+            font-size: var(--text-sm);
+            color: var(--text-muted);
             text-decoration: none;
-            white-space: nowrap;
-            padding-bottom: 0.9rem;
-            transition: color 0.3s;
+            transition: color 180ms var(--ease-out);
         }
-        .section-link:hover {
-            color: var(--gold-light);
+
+        a.section-meta:hover,
+        a.section-meta:focus-visible {
+            color: var(--accent-gold);
         }
-        /* ========== SUMMONER PROFILE SECTION ========== */
-        .profile-panel {
-            display: grid;
-            grid-template-columns: auto 1fr auto;
-            align-items: center;
-            gap: 2.5rem;
-            background: rgba(20, 26, 38, 0.55);
-            border: 1px solid rgba(200, 162, 75, 0.25);
-            border-left: 4px solid var(--rune-gold);
-            border-radius: 8px;
-            padding: 2rem 2.5rem;
-        }
-        .rank-crest {
-            flex-shrink: 0;
-            width: 100px;
-            height: 100px;
-            border-radius: 50%;
-            background: radial-gradient(circle at 50% 35%, rgba(200, 162, 75, 0.22), rgba(11, 14, 20, 0.4) 70%);
-            border: 2px solid var(--rune-gold);
-            box-shadow: 0 0 26px rgba(200, 162, 75, 0.15) inset;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 0.5rem;
-        }
-        .rank-crest .tier {
-            font-family: 'Oswald', sans-serif;
-            font-weight: 700;
-            font-size: 1rem;
-            letter-spacing: 0.03em;
-            color: var(--rune-gold);
-            text-transform: uppercase;
-        }
-        .rank-crest .lp {
-            font-family: 'JetBrains Mono', monospace;
-            font-variant-numeric: tabular-nums;
-            font-size: 0.7rem;
-            color: var(--ash);
-            margin-top: 3px;
-        }
-        .stat-row {
-            display: flex;
-            gap: 1.2rem;
-            flex-wrap: wrap;
-        }
-        .stat-block {
-            text-align: center;
-            padding: 0.7rem 1.3rem;
-            background: rgba(255, 255, 255, 0.03);
-            border-radius: 6px;
-            min-width: 80px;
-        }
-        .stat-value {
-            font-family: 'JetBrains Mono', monospace;
-            font-variant-numeric: tabular-nums;
-            font-weight: 700;
-            font-size: 1.75rem;
-            color: var(--parchment);
-        }
-        .stat-value.winrate {
-            color: var(--rune-gold);
-        }
-        .stat-label {
-            font-size: 0.68rem;
-            color: var(--ash);
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            margin-top: 0.25rem;
-        }
-        .form-wrap {
-            text-align: center;
-        }
-        .form-wrap .form-caption {
-            font-size: 0.68rem;
-            color: var(--ash);
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            margin-bottom: 0.6rem;
-        }
-        .form-pips {
-            display: flex;
-            gap: 0.4rem;
-            justify-content: center;
-        }
-        .pip {
-            width: 28px;
-            height: 28px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: 'Oswald', sans-serif;
-            font-weight: 700;
-            font-size: 0.72rem;
-            color: var(--parchment);
-        }
-        .pip.win { background: rgba(44, 92, 143, 0.55); border: 1px solid var(--hextech-blue); }
-        .pip.loss { background: rgba(140, 47, 58, 0.55); border: 1px solid var(--noxus-crimson); }
-        .profile-placeholder {
-            grid-column: 1 / -1;
-            text-align: center;
-            color: var(--ash);
-            padding: 1rem;
-        }
-        /* ---- Live Match Banner ---- */
+
+        /* ========== PROFILE & RANK HISTORY ========== */
         .live-match-banner {
             display: flex;
             align-items: center;
-            gap: 0.7rem;
-            background: rgba(39, 174, 96, 0.12);
-            border: 1px solid var(--success-green);
-            border-radius: 6px;
-            padding: 0.8rem 1.2rem;
-            margin-bottom: 1.2rem;
-            font-size: 0.88rem;
+            gap: 0.75rem;
+            padding: 0.85rem 1.25rem;
+            margin-bottom: 2rem;
+            background-color: rgba(46, 173, 107, 0.1);
+            border-left: 3px solid var(--semantic-win);
+            font-size: var(--text-sm);
         }
-        .live-match-banner .dot {
-            width: 9px;
-            height: 9px;
-            border-radius: 50%;
-            background: var(--success-green);
-            flex-shrink: 0;
-            animation: pulse 2s ease-in-out infinite;
-        }
-        .live-match-banner .live-label {
-            font-family: 'Oswald', sans-serif;
+
+        .live-match-banner strong {
+            color: var(--semantic-win);
             font-weight: 600;
-            letter-spacing: 0.03em;
-            text-transform: uppercase;
-            color: var(--success-green);
         }
-        .live-match-banner .live-detail {
-            color: var(--parchment);
-        }
-        /* ---- Champion Mastery ---- */
-        .mastery-row {
-            display: flex;
-            gap: 1rem;
-            flex-wrap: wrap;
-            margin-top: 1.5rem;
-        }
-        .mastery-card {
-            display: flex;
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 1fr 1fr;
+            gap: 2.5rem;
+            padding: 2rem 0;
+            border-top: 1px solid var(--border-subtle);
+            border-bottom: 1px solid var(--border-subtle);
             align-items: center;
-            gap: 0.8rem;
-            background: rgba(20, 26, 38, 0.55);
-            border: 1px solid rgba(200, 162, 75, 0.2);
-            border-radius: 8px;
-            padding: 0.7rem 1.1rem;
-            flex: 1;
-            min-width: 190px;
         }
-        .mastery-card img {
-            width: 46px;
-            height: 46px;
-            border-radius: 6px;
-            border: 1.5px solid var(--rune-gold);
-            flex-shrink: 0;
+
+        .rank-summary {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
         }
-        .mastery-name {
-            font-family: 'Oswald', sans-serif;
-            font-weight: 600;
-            font-size: 0.88rem;
-            color: var(--parchment);
-        }
-        .mastery-level {
-            font-size: 0.68rem;
-            color: var(--rune-gold);
+
+        .rank-tier {
+            font-family: var(--font-display);
+            font-size: var(--text-heading);
             font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-            margin-top: 0.15rem;
+            color: var(--accent-gold);
+            line-height: 1.1;
         }
-        .mastery-points {
-            font-family: 'JetBrains Mono', monospace;
-            font-variant-numeric: tabular-nums;
-            font-size: 0.7rem;
-            color: var(--ash);
-            margin-top: 0.1rem;
+
+        .rank-lp {
+            font-size: var(--text-sm);
+            color: var(--text-muted);
         }
-        /* ---- Rank History ---- */
-        .history-panel {
+
+        .stats-strip {
             display: flex;
-            align-items: center;
-            gap: 1.3rem;
+            gap: 2.25rem;
             flex-wrap: wrap;
         }
-        .history-label {
-            font-size: 0.68rem;
-            color: var(--ash);
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            white-space: nowrap;
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.15rem;
         }
+
+        .stat-value {
+            font-size: var(--text-body);
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .stat-value.accent {
+            color: var(--accent-gold);
+        }
+
+        .stat-label {
+            font-size: var(--text-sm);
+            color: var(--text-muted);
+        }
+
+        .form-block {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            justify-self: end;
+        }
+
+        .form-pips {
+            display: flex;
+            gap: 0.45rem;
+        }
+
+        .pip {
+            width: 28px;
+            height: 28px;
+            border-radius: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: var(--text-sm);
+            font-weight: 600;
+        }
+
+        .pip.win {
+            background-color: rgba(46, 173, 107, 0.18);
+            color: var(--semantic-win);
+        }
+
+        .pip.loss {
+            background-color: rgba(217, 83, 95, 0.18);
+            color: var(--semantic-loss);
+        }
+
+        /* LP History */
+        .history-row {
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            align-items: center;
+            gap: 2rem;
+            padding: 1.75rem 0;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .history-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 0.15rem;
+        }
+
+        .history-title {
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: var(--text-body);
+        }
+
+        .history-range {
+            font-size: var(--text-sm);
+            color: var(--text-muted);
+        }
+
         .history-sparkline-wrap {
-            flex: 1;
-            min-width: 180px;
+            width: 100%;
+            min-width: 160px;
         }
+
         .history-delta {
-            font-family: 'JetBrains Mono', monospace;
-            font-variant-numeric: tabular-nums;
             font-weight: 700;
-            font-size: 0.88rem;
-            padding: 0.25rem 0.7rem;
-            border-radius: 4px;
+            font-size: var(--text-body);
             white-space: nowrap;
         }
-        .history-delta.positive { color: var(--success-green); background: rgba(39, 174, 96, 0.12); }
-        .history-delta.negative { color: var(--danger-red); background: rgba(231, 76, 60, 0.12); }
-        .history-delta.neutral { color: var(--ash); background: rgba(255, 255, 255, 0.04); }
-        /* ---- Season Challenges ---- */
-        .panel-box {
-            background: rgba(20, 26, 38, 0.55);
-            border: 1px solid rgba(200, 162, 75, 0.25);
-            border-left: 4px solid var(--rune-gold);
-            border-radius: 8px;
-            padding: 1.5rem 2rem;
-            margin-top: 1.2rem;
+
+        .history-delta.positive { color: var(--semantic-win); }
+        .history-delta.negative { color: var(--semantic-loss); }
+        .history-delta.neutral { color: var(--text-muted); }
+
+        /* Mastery & Challenges */
+        .profile-subgrid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 3rem;
+            padding-top: 2.25rem;
         }
-        .challenges-summary {
+
+        .sub-heading {
+            font-family: var(--font-body);
+            font-size: var(--text-body);
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 1.15rem;
+        }
+
+        .mastery-list {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.25rem;
+        }
+
+        .mastery-item {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+        }
+
+        .mastery-item img {
+            width: 48px;
+            height: 48px;
+            border-radius: 4px;
+            border: 1px solid var(--border-gold);
+            flex-shrink: 0;
+        }
+
+        .mastery-name {
+            font-weight: 600;
+            font-size: var(--text-body);
+            color: var(--text-primary);
+        }
+
+        .mastery-meta {
+            font-size: var(--text-sm);
+            color: var(--text-muted);
+        }
+
+        .challenges-header {
             display: flex;
             align-items: baseline;
-            gap: 0.7rem;
+            gap: 0.75rem;
+            margin-bottom: 1.15rem;
             flex-wrap: wrap;
-            margin-bottom: 1.2rem;
         }
-        .challenges-summary .challenges-title {
-            font-family: 'Oswald', sans-serif;
-            font-size: 0.95rem;
+
+        .challenges-header .sub-heading {
+            margin-bottom: 0;
+        }
+
+        .challenges-tier {
+            font-size: var(--text-sm);
             font-weight: 600;
-            color: var(--ash);
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
+            color: var(--accent-gold);
         }
-        .challenges-summary .challenges-level {
-            font-family: 'Oswald', sans-serif;
-            font-size: 1.3rem;
-            font-weight: 700;
-            color: var(--rune-gold);
-        }
-        .challenges-summary .challenges-meta {
-            font-family: 'JetBrains Mono', monospace;
-            font-variant-numeric: tabular-nums;
-            font-size: 0.8rem;
-            color: var(--ash);
-        }
-        .challenge-badges {
+
+        .challenge-list {
             display: flex;
-            gap: 0.8rem;
-            flex-wrap: wrap;
+            flex-direction: column;
+            gap: 0.65rem;
         }
-        .challenge-badge {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(200, 162, 75, 0.2);
-            border-radius: 6px;
-            padding: 0.55rem 1rem;
-            min-width: 150px;
-        }
-        .challenge-badge .badge-name {
-            font-size: 0.8rem;
-            color: var(--parchment);
-            font-weight: 600;
-        }
-        .challenge-badge .badge-meta {
+
+        .challenge-row {
             display: flex;
             justify-content: space-between;
-            margin-top: 0.3rem;
+            align-items: baseline;
+            gap: 1rem;
+            padding-bottom: 0.65rem;
+            border-bottom: 1px solid var(--border-subtle);
+            font-size: var(--text-sm);
         }
-        .challenge-badge .badge-level {
-            font-size: 0.65rem;
-            color: var(--rune-gold);
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
+
+        .challenge-row:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
         }
-        .challenge-badge .badge-value {
-            font-family: 'JetBrains Mono', monospace;
-            font-variant-numeric: tabular-nums;
-            font-size: 0.7rem;
-            color: var(--ash);
+
+        .challenge-name {
+            color: var(--text-primary);
+            font-weight: 500;
         }
-        /* ========== MATCH-HISTORIE SECTION ========== */
+
+        .challenge-val {
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        /* ========== MATCH HISTORY ========== */
         .matches-list {
             display: flex;
             flex-direction: column;
-            gap: 1.1rem;
+            gap: 1rem;
         }
-        .match-card {
-            background: rgba(20, 26, 38, 0.55);
-            border: 1px solid rgba(200, 162, 75, 0.2);
-            border-left: 4px solid var(--ash);
-            border-radius: 8px;
-            padding: 1.3rem 1.6rem;
-        }
-        .match-card.win { border-left-color: var(--success-green); }
-        .match-card.loss { border-left-color: var(--danger-red); }
-        .match-top {
-            display: flex;
-            align-items: center;
-            gap: 1.3rem;
-            flex-wrap: wrap;
-            margin-bottom: 1rem;
-        }
-        .match-champ-icon {
-            width: 52px;
-            height: 52px;
-            border-radius: 8px;
-            border: 2px solid var(--rune-gold);
-            flex-shrink: 0;
-        }
-        .match-result-col {
-            min-width: 150px;
-        }
-        .match-result {
-            font-family: 'Oswald', sans-serif;
-            font-weight: 700;
-            font-size: 1rem;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-            color: var(--ash);
-        }
-        .match-card.win .match-result { color: var(--success-green); }
-        .match-card.loss .match-result { color: var(--danger-red); }
-        .match-meta {
-            font-size: 0.75rem;
-            color: var(--ash);
-            margin-top: 0.25rem;
-        }
-        .match-kda {
-            text-align: center;
-            min-width: 90px;
-        }
-        .kda-line {
-            font-family: 'JetBrains Mono', monospace;
-            font-variant-numeric: tabular-nums;
-            font-weight: 700;
-            font-size: 1.1rem;
-        }
-        .kda-line .kda-k { color: var(--success-green); }
-        .kda-line .kda-d { color: var(--danger-red); }
-        .kda-line .kda-a { color: var(--parchment); }
-        .kda-ratio {
-            font-size: 0.68rem;
-            color: var(--ash);
-            margin-top: 0.2rem;
-        }
-        .match-stats {
-            display: flex;
-            gap: 1.1rem;
-            flex-wrap: wrap;
-        }
-        .mstat {
-            text-align: center;
-            min-width: 54px;
-        }
-        .mstat span {
-            display: block;
-            font-family: 'JetBrains Mono', monospace;
-            font-variant-numeric: tabular-nums;
-            font-weight: 700;
-            font-size: 0.95rem;
-            color: var(--parchment);
-        }
-        .mstat label {
-            font-size: 0.62rem;
-            color: var(--ash);
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-        }
-        .match-items {
-            display: flex;
-            gap: 3px;
-            margin-left: auto;
-        }
-        .match-items img {
-            width: 26px;
-            height: 26px;
-            border-radius: 4px;
-            border: 1px solid rgba(200, 162, 75, 0.3);
-        }
-        .match-team-compare {
-            margin: 0.9rem 0;
-            padding-top: 0.9rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.06);
-        }
-        .team-bar-row {
-            display: flex;
-            align-items: center;
-            gap: 0.8rem;
-            font-family: 'JetBrains Mono', monospace;
-            font-variant-numeric: tabular-nums;
-            font-size: 0.82rem;
-            font-weight: 700;
-        }
-        .team-bar-row .mine { color: var(--hextech-blue-light); }
-        .team-bar-row .theirs { color: #E88A93; }
-        .team-bar {
-            flex: 1;
-            height: 6px;
-            border-radius: 3px;
-            background: rgba(140, 47, 58, 0.4);
-            overflow: hidden;
-        }
-        .team-bar .fill {
-            height: 100%;
-            background: rgba(44, 92, 143, 0.85);
-            transition: width 0.4s ease;
-        }
-        .team-gold-row {
-            font-size: 0.72rem;
-            color: var(--ash);
-            margin-top: 0.4rem;
-            font-family: 'JetBrains Mono', monospace;
-            font-variant-numeric: tabular-nums;
-        }
-        .match-objectives {
-            display: flex;
-            gap: 1.6rem;
-            flex-wrap: wrap;
-        }
-        .obj-col {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            flex-wrap: wrap;
-        }
-        .obj-team-label {
-            font-size: 0.65rem;
-            color: var(--ash);
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            margin-right: 0.2rem;
-            white-space: nowrap;
-        }
-        .obj-badge {
-            font-size: 0.78rem;
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(200, 162, 75, 0.15);
-            border-radius: 20px;
-            padding: 0.2rem 0.65rem;
-            color: var(--parchment);
-            white-space: nowrap;
-        }
-        .obj-badge.first {
-            color: var(--rune-gold);
-            border-color: var(--rune-gold);
-            font-weight: 600;
-        }
-        /* ========== TOOLS / POROFESSOR SECTION ========== */
-        .tool-panel {
-            display: flex;
-            align-items: center;
-            gap: 2.5rem;
-            flex-wrap: wrap;
-        }
-        .tool-panel .tool-copy {
-            flex: 1;
-            min-width: 260px;
-        }
-        .tool-copy p {
-            margin-bottom: 0.9rem;
-        }
-        .tool-copy .tool-highlight {
-            color: var(--rune-gold);
-            font-weight: 700;
-        }
-        .tool-benefits {
-            list-style: none;
-            margin: 0 0 1.2rem 0;
+
+        .match-row {
+            background-color: var(--bg-surface);
+            border-left: 3px solid var(--text-muted);
+            padding: 1.25rem 1.5rem;
             display: flex;
             flex-direction: column;
-            gap: 0.55rem;
+            gap: 1rem;
         }
-        .tool-benefits li {
-            color: var(--ash);
-            padding-left: 1.4rem;
+
+        .match-row.win { border-left-color: var(--semantic-win); }
+        .match-row.loss { border-left-color: var(--semantic-loss); }
+
+        .match-main {
+            display: grid;
+            grid-template-columns: auto minmax(150px, 1.1fr) auto auto auto;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .match-champ {
+            width: 48px;
+            height: 48px;
+            border-radius: 4px;
+            border: 1px solid var(--border-gold);
+            display: block;
+        }
+
+        .match-outcome {
+            font-weight: 700;
+            font-size: var(--text-body);
+        }
+
+        .match-row.win .match-outcome { color: var(--semantic-win); }
+        .match-row.loss .match-outcome { color: var(--semantic-loss); }
+
+        .match-sub {
+            font-size: var(--text-sm);
+            color: var(--text-muted);
+        }
+
+        .match-kda {
+            text-align: left;
+            min-width: 96px;
+        }
+
+        .kda-numbers {
+            font-weight: 700;
+            font-size: var(--text-body);
+            color: var(--text-primary);
+        }
+
+        .kda-deaths {
+            color: var(--semantic-loss);
+        }
+
+        .match-metrics {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .metric {
+            display: flex;
+            flex-direction: column;
+            min-width: 52px;
+        }
+
+        .metric strong {
+            font-size: var(--text-body);
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .metric span {
+            font-size: var(--text-sm);
+            color: var(--text-muted);
+        }
+
+        .match-items {
+            display: flex;
+            gap: 4px;
+            justify-self: end;
+        }
+
+        .match-items img {
+            width: 28px;
+            height: 28px;
+            border-radius: 3px;
+            border: 1px solid var(--border-subtle);
+            display: block;
+        }
+
+        .match-footer {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            align-items: center;
+            gap: 1.5rem;
+            padding-top: 0.85rem;
+            border-top: 1px solid var(--border-subtle);
+            font-size: var(--text-sm);
+            color: var(--text-muted);
+        }
+
+        .team-kills {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .team-bar {
+            flex: 1;
+            max-width: 240px;
+            height: 5px;
+            background-color: rgba(217, 83, 95, 0.45);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .team-bar-fill {
+            height: 100%;
+            background-color: var(--accent-blue);
+        }
+
+        .team-mine { color: var(--accent-blue); font-weight: 600; }
+        .team-theirs { color: var(--semantic-loss); font-weight: 600; }
+
+        .objectives-line {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .objectives-line strong {
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        /* ========== SCOUTING TOOL ========== */
+        .tool-layout {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .tool-copy p {
+            max-width: 62ch;
+            color: var(--text-primary);
+            margin-bottom: 1.25rem;
+        }
+
+        .tool-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+            max-width: 62ch;
+            margin-bottom: 1.25rem;
+        }
+
+        .tool-list li {
+            padding-left: 1.25rem;
             position: relative;
-            font-size: 0.95rem;
+            color: var(--text-muted);
         }
-        .tool-benefits li::before {
-            content: '▸';
+
+        .tool-list li::before {
+            content: '';
             position: absolute;
             left: 0;
-            color: var(--rune-gold);
+            top: 0.65rem;
+            width: 6px;
+            height: 2px;
+            background-color: var(--accent-gold);
         }
+
         .tool-note {
-            font-size: 0.85rem;
-            color: var(--ash);
+            font-size: var(--text-sm);
+            color: var(--text-muted);
+            max-width: 62ch;
         }
-        .tool-cta {
-            flex-shrink: 0;
-            text-align: center;
+
+        .tool-action {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.75rem;
+            padding-left: 2.5rem;
+            border-left: 1px solid var(--border-subtle);
         }
-        .tool-cta .tool-cta-caption {
-            font-size: 0.68rem;
-            color: var(--ash);
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            margin-bottom: 0.8rem;
+
+        .tool-action p {
+            font-size: var(--text-sm);
+            color: var(--text-muted);
         }
-        /* ========== CLIPS SECTION ========== */
+
+        /* ========== CLIPS ========== */
         .clips-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-            gap: 1.5rem;
-            margin-bottom: 1rem;
+            grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+            gap: 1.25rem;
         }
+
         .clip-card {
             position: relative;
+            display: block;
             aspect-ratio: 9 / 16;
-            border-radius: 10px;
+            border-radius: 6px;
             overflow: hidden;
-            background: linear-gradient(135deg, var(--hextech-blue), var(--noxus-crimson));
-            border: 1px solid rgba(200, 162, 75, 0.25);
-            cursor: pointer;
-            transition: transform 0.35s cubic-bezier(.2,.8,.2,1), box-shadow 0.35s ease, border-color 0.3s ease;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            text-decoration: none;
+            transition: transform 200ms var(--ease-out), border-color 200ms var(--ease-out);
         }
-        .clip-card:hover {
-            transform: translateY(-6px) scale(1.02);
-            box-shadow: 0 16px 32px rgba(0, 0, 0, 0.45);
-            border-color: var(--rune-gold);
+
+        .clip-card:hover,
+        .clip-card:focus-visible {
+            transform: translateY(-4px);
+            border-color: var(--accent-gold);
         }
-        .clip-thumbnail-img {
+
+        .clip-thumb {
             position: absolute;
             inset: 0;
             width: 100%;
             height: 100%;
             object-fit: cover;
             opacity: 0;
-            transition: opacity 0.4s ease, transform 0.5s ease;
+            transition: opacity 240ms var(--ease-out), transform 240ms var(--ease-out);
         }
-        .clip-thumbnail-img.loaded {
+
+        .clip-thumb.loaded {
             opacity: 1;
         }
-        .clip-card:hover .clip-thumbnail-img {
-            transform: scale(1.08);
+
+        .clip-card:hover .clip-thumb {
+            transform: scale(1.04);
         }
-        .clip-overlay {
+
+        .clip-scrim {
             position: absolute;
             inset: 0;
-            background: linear-gradient(180deg, rgba(11,14,20,0) 40%, rgba(11,14,20,0.55) 72%, rgba(11,14,20,0.94) 100%);
+            background: linear-gradient(180deg, rgba(8, 11, 16, 0) 45%, rgba(8, 11, 16, 0.72) 76%, rgba(8, 11, 16, 0.96) 100%);
             display: flex;
             flex-direction: column;
             justify-content: flex-end;
-            padding: 0.9rem;
+            padding: 1rem;
         }
-        .clip-play-btn {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%) scale(0.8);
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            background: rgba(11, 14, 20, 0.55);
-            border: 1.5px solid rgba(237, 230, 214, 0.6);
-            backdrop-filter: blur(4px);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            transition: opacity 0.3s ease, transform 0.3s ease;
-        }
-        .clip-play-btn svg {
-            width: 18px;
-            height: 18px;
-            fill: var(--parchment);
-            margin-left: 2px;
-        }
-        .clip-card:hover .clip-play-btn {
-            opacity: 1;
-            transform: translate(-50%, -50%) scale(1);
-        }
-        .clip-badge-source {
-            position: absolute;
-            top: 0.6rem;
-            left: 0.6rem;
-            padding: 0.22rem 0.55rem;
-            border-radius: 20px;
-            font-size: 0.62rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            backdrop-filter: blur(6px);
-            background: rgba(11, 14, 20, 0.55);
-            border: 1px solid rgba(237, 230, 214, 0.15);
-            color: var(--parchment);
-        }
-        .clip-badge-source.youtube { color: #ff6b6b; }
-        .clip-badge-source.twitch { color: #b394f5; }
-        .clip-badge-new {
-            position: absolute;
-            top: 0.6rem;
-            right: 0.6rem;
-            padding: 0.22rem 0.5rem;
-            border-radius: 20px;
-            font-size: 0.6rem;
-            font-weight: 700;
-            letter-spacing: 0.06em;
-            background: var(--rune-gold);
-            color: var(--void-ink);
-        }
+
         .clip-title {
-            font-family: 'Oswald', sans-serif;
+            font-family: var(--font-body);
+            font-size: var(--text-sm);
             font-weight: 600;
-            font-size: 0.85rem;
             line-height: 1.35;
-            color: var(--parchment);
-            margin-bottom: 0.3rem;
+            color: var(--text-primary);
+            margin-bottom: 0.35rem;
             display: -webkit-box;
             -webkit-line-clamp: 2;
             -webkit-box-orient: vertical;
             overflow: hidden;
-            text-shadow: 0 1px 4px rgba(0,0,0,0.6);
         }
-        .clip-date {
-            font-size: 0.68rem;
-            color: var(--ash);
-            font-family: 'JetBrains Mono', monospace;
+
+        .clip-meta {
+            font-size: var(--text-sm);
+            color: var(--text-muted);
+            display: flex;
+            justify-content: space-between;
+            gap: 0.5rem;
         }
+
+        .clip-new {
+            color: var(--accent-gold);
+            font-weight: 600;
+        }
+
         .skeleton-card {
             aspect-ratio: 9 / 16;
-            border-radius: 10px;
-            border: 1px solid rgba(200, 162, 75, 0.15);
-            background: linear-gradient(100deg, rgba(255,255,255,0.03) 30%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0.03) 70%);
-            background-size: 200% 100%;
-            animation: shimmer 1.4s ease-in-out infinite;
+            border-radius: 6px;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
         }
-        @keyframes shimmer {
-            0% { background-position: 200% 0; }
-            100% { background-position: -200% 0; }
+
+        .placeholder-text {
+            color: var(--text-muted);
+            font-size: var(--text-sm);
+            padding: 1rem 0;
         }
-        .clips-empty {
-            grid-column: 1 / -1;
-            text-align: center;
-            color: var(--ash);
-            padding: 2rem;
-        }
+
         /* ========== FOOTER ========== */
         .footer {
-            background: rgba(11, 14, 20, 0.95);
-            border-top: 2px solid var(--rune-gold);
-            padding: 2rem;
-            margin-top: 4rem;
-            text-align: center;
-            color: var(--ash);
+            max-width: var(--container);
+            margin: 0 auto;
+            padding: 2.5rem 2rem 3.5rem;
+            border-top: 1px solid var(--border-subtle);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            font-size: var(--text-sm);
+            color: var(--text-muted);
         }
+
         .footer-links {
             display: flex;
-            justify-content: center;
-            gap: 2rem;
-            margin-bottom: 1rem;
+            gap: 1.75rem;
             flex-wrap: wrap;
         }
+
         .footer-links a {
-            color: var(--hextech-blue-light);
+            color: var(--text-muted);
             text-decoration: none;
-            transition: color 0.3s;
+            transition: color 180ms var(--ease-out);
         }
-        .footer-links a:hover {
-            color: var(--rune-gold);
+
+        .footer-links a:hover,
+        .footer-links a:focus-visible {
+            color: var(--accent-gold);
         }
+
         /* ========== RESPONSIVE ========== */
-        @media (max-width: 768px) {
-            .hero {
+        @media (max-width: 960px) {
+            .profile-grid {
                 grid-template-columns: 1fr;
+                gap: 1.75rem;
             }
-            .hero-content h1 {
-                font-size: 2.5rem;
+            .form-block {
+                justify-self: start;
+            }
+            .profile-subgrid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .match-main {
+                grid-template-columns: auto 1fr;
+                gap: 1rem;
+            }
+            .match-kda,
+            .match-metrics,
+            .match-items {
+                grid-column: 1 / -1;
+                justify-self: start;
+            }
+            .match-footer {
+                grid-template-columns: 1fr;
+                gap: 0.75rem;
+            }
+            .tool-layout {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .tool-action {
+                padding-left: 0;
+                border-left: none;
+                padding-top: 1.5rem;
+                border-top: 1px solid var(--border-subtle);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .navbar {
+                padding: 1rem 1.25rem;
             }
             .nav-links {
                 gap: 1rem;
             }
-            .section-title {
-                font-size: 1.8rem;
+            .hero {
+                min-height: 68dvh;
+                padding: 6.5rem 1.25rem 3.25rem;
             }
-            .profile-panel {
+            .section {
+                padding: 3.25rem 1.25rem;
+            }
+            .history-row {
                 grid-template-columns: 1fr;
-                justify-items: center;
-                text-align: center;
-                gap: 1.5rem;
-            }
-            .tool-panel {
-                flex-direction: column;
-                text-align: center;
-            }
-            .tool-benefits li {
-                text-align: left;
-            }
-            .match-top {
-                justify-content: center;
-                text-align: center;
-            }
-            .match-items {
-                margin-left: 0;
-                justify-content: center;
-            }
-            .match-objectives {
-                justify-content: center;
-            }
-            .clips-grid {
-                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
                 gap: 1rem;
             }
+            .mastery-list {
+                grid-template-columns: 1fr;
+            }
+            .clips-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 0.85rem;
+            }
+            .footer {
+                padding: 2rem 1.25rem 2.75rem;
+            }
         }
+
         @media (prefers-reduced-motion: reduce) {
-            html { scroll-behavior: auto; }
-            .logo-badge, .status-badge.live, .clip-card, .clip-thumbnail-img,
-            .clip-play-btn, .skeleton-card, .btn-primary {
-                animation: none !important;
+            html {
+                scroll-behavior: auto;
+            }
+            .navbar,
+            .nav-links a,
+            .btn-primary,
+            .section-meta,
+            .clip-card,
+            .clip-thumb,
+            .footer-links a {
                 transition: none !important;
             }
         }
     </style>
 </head>
 <body>
-    <!-- NAVBAR -->
-    <nav class="navbar">
-        <div class="navbar-container">
-            <a href="#" class="logo">
-                <span class="logo-badge" id="statusBadge"></span>
-                WFLM PWNED
-            </a>
-            <ul class="nav-links">
-                <li><a href="#profile">Profil</a></li>
-                <li><a href="#tools">Tools</a></li>
-                <li><a href="#matches">Matches</a></li>
-                <li><a href="#clips">Clips</a></li>
-                <li><a href="#socials">Socials</a></li>
-            </ul>
-        </div>
-    </nav>
-    <!-- HERO SECTION -->
-    <section class="hero">
-        <div class="hero-content">
-            <h1>League of Legends Streamer</h1>
-            <p>Live auf Twitch & YouTube - Professionelles Gaming mit Style</p>
-            <div class="stream-status" id="streamStatus">
-                <div class="status-badge" id="statusBadgeText">OFFLINE</div>
-                <div class="stream-title" id="streamTitle">Stream offline</div>
-                <div class="stream-game" id="streamGame">Komm bald vorbei!</div>
-            </div>
-            <div class="btn-group">
-                <a href="https://twitch.tv/palkoli" target="_blank" class="btn btn-primary">
-                    → Auf Twitch schauen
-                </a>
-                <a href="https://youtube.com/@WFLMPwned" target="_blank" class="btn btn-secondary">
-                    → YouTube Channel
-                </a>
-            </div>
-        </div>
-        <div class="hero-image">
-            <div class="profile-card">
-                <div class="profile-avatar">
-                    <img src="https://ddragon.leagueoflegends.com/cdn/img/champion/loading/Ashe_0.jpg" alt="Ashe">
-                </div>
-                <div class="profile-name">WFLM PWNED</div>
-                <div class="profile-desc">Bot Lane · ADC Main<br>League of Legends</div>
-                <div class="profile-main">🏹 Main: Ashe</div>
-                <div class="stream-status" style="background: rgba(44, 92, 143, 0.1); border-color: var(--hextech-blue); margin: 0;">
-                    <div style="font-size: 0.9rem; color: var(--ash);">Folge mir für Live-Benachrichtigungen!</div>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- SUMMONER PROFILE SECTION -->
-    <section class="section" id="profile">
-        <div class="section-header">
-            <div>
-                <h2 class="section-title">🛡️ Summoner Profil</h2>
-                <p class="section-subtitle">Aktuelle Season-Stats auf dem Rift</p>
-            </div>
-        </div>
-        <div class="live-match-banner" id="liveMatchBanner" hidden></div>
-        <div class="profile-panel" id="profilePanel">
-            <div class="profile-placeholder">Profil-Daten werden geladen…</div>
-        </div>
-        <div class="mastery-row" id="masteryRow"></div>
-        <div class="profile-panel history-panel" id="historyPanel" style="margin-top: 1.2rem;" hidden></div>
-        <div class="panel-box" id="challengesPanel" hidden></div>
-    </section>
-    <!-- TOOLS / POROFESSOR SECTION -->
-    <section class="section" id="tools">
-        <div class="section-header">
-            <div>
-                <h2 class="section-title">🔍 Mein Scouting-Tool</h2>
-                <p class="section-subtitle">Die App, mit der ich meine Gegner analysiere</p>
-            </div>
-        </div>
-        <div class="panel-box tool-panel">
-            <div class="tool-copy">
-                <p><span class="tool-highlight">Porofessor</span> ist eine kostenlose Begleit-App, die ich selbst beim Streamen nutze. Sie blendet automatisch Zusatzinfos ein, ohne dass ich alt-tabben muss:</p>
-                <ul class="tool-benefits">
-                    <li>Ban- und Konterpick-Vorschläge direkt in der Champion-Auswahl, inkl. Ein-Klick-Import von Build, Runen und Zaubern</li>
-                    <li>Live-Overlay im Spiel: Gegner-Stats, Dschungel- und Hemmwerk-Timer, Stärken & Schwächen der Gegner auf einen Blick</li>
-                    <li>Detaillierte Postgame-Analyse mit Charts zu Farm, Fights, Vision und Objectives</li>
-                    <li>Meta-Tier-Listen und Pro-Replays zum Lernen</li>
+    <header class="navbar" id="navbar">
+        <div class="navbar-inner">
+            <a href="#" class="brand">WFLM PWNED</a>
+            <nav aria-label="Hauptnavigation">
+                <ul class="nav-links">
+                    <li><a href="#profile">Profil</a></li>
+                    <li><a href="#matches">Matches</a></li>
+                    <li><a href="#tools">Scouting</a></li>
+                    <li><a href="#clips">Clips</a></li>
                 </ul>
-                <p class="tool-note">Mit meinem Link siehst du beim Zuschauen automatisch dieselben Live-Infos, die ich im Stream nutze – kostenlos und Riot-Games-konform.</p>
-            </div>
-            <div class="tool-cta">
-                <div class="tool-cta-caption">Kostenlos &amp; in Sekunden startklar</div>
-                <a href="https://auth.porofessor.gg/register?referrer=019c7f0c-1d2e-7043-9a46-ad5eaf6ec7a7" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-                    → Porofessor holen
-                </a>
-            </div>
+            </nav>
         </div>
-    </section>
-    <!-- MATCH-HISTORIE SECTION -->
-    <section class="section" id="matches">
-        <div class="section-header">
-            <div>
-                <h2 class="section-title">⚔️ Letzte Spiele</h2>
-                <p class="section-subtitle">Die letzten 5 Ranked-Partien im Detail: KDA, Team-Vergleich & Objectives</p>
+    </header>
+
+    <main>
+        <section class="hero" aria-label="Startbereich">
+            <div class="hero-backdrop" aria-hidden="true"></div>
+            <div class="hero-scrim" aria-hidden="true"></div>
+            <div class="hero-inner">
+                <h1>WFLM PWNED</h1>
+                <p class="hero-copy">League of Legends auf Emerald-Niveau. Ranked-Grind live auf Twitch, ausgewählte Plays als Shorts auf YouTube.</p>
+                <div class="hero-actions">
+                    <a href="https://twitch.tv/palkoli" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                        Auf Twitch zuschauen
+                    </a>
+                    <div class="stream-status" id="streamStatus" aria-live="polite">
+                        <span class="stream-state" id="streamState">Offline</span>
+                        <span class="stream-detail" id="streamDetail">Aktuell kein Stream aktiv</span>
+                    </div>
+                </div>
             </div>
-        </div>
-        <div class="matches-list" id="matchesList">
-            <div class="profile-placeholder">Match-Daten werden geladen…</div>
-        </div>
-    </section>
-    <!-- CLIPS SECTION -->
-    <section class="section" id="clips">
-        <div class="section-header">
-            <div>
-                <h2 class="section-title">📹 Highlight Clips</h2>
-                <p class="section-subtitle">Automatisch aktualisiert aus meinen neuesten YouTube Shorts</p>
+        </section>
+
+        <section class="section" id="profile">
+            <div class="section-head">
+                <h2>Summoner Profil</h2>
+                <span class="section-meta tabular" id="profileUpdated">Daten werden geladen</span>
             </div>
-            <a href="https://youtube.com/@WFLMPwned/shorts" target="_blank" class="section-link">Alle Shorts ansehen →</a>
-        </div>
-        <div class="clips-grid" id="clipsContainer"></div>
-    </section>
-    <!-- FOOTER -->
+            <div class="live-match-banner" id="liveMatchBanner" hidden></div>
+            <div class="profile-grid" id="profilePanel">
+                <p class="placeholder-text">Profil-Daten werden geladen...</p>
+            </div>
+            <div class="history-row" id="historyPanel" hidden></div>
+            <div class="profile-subgrid">
+                <div>
+                    <h3 class="sub-heading">Meistgespielte Champions</h3>
+                    <div class="mastery-list" id="masteryRow">
+                        <p class="placeholder-text">Mastery-Daten werden geladen...</p>
+                    </div>
+                </div>
+                <div id="challengesPanel" hidden></div>
+            </div>
+        </section>
+
+        <section class="section" id="matches">
+            <div class="section-head">
+                <h2>Letzte Spiele</h2>
+                <span class="section-meta">Aktuelle Ranked Solo/Duo Partien mit Team-Vergleich und Objectives</span>
+            </div>
+            <div class="matches-list" id="matchesList">
+                <p class="placeholder-text">Match-Daten werden geladen...</p>
+            </div>
+        </section>
+
+        <section class="section" id="tools">
+            <div class="section-head">
+                <h2>Scouting im Spiel mit Porofessor</h2>
+                <span class="section-meta">Begleit-App aus dem Stream</span>
+            </div>
+            <div class="tool-layout">
+                <div class="tool-copy">
+                    <p>Porofessor läuft während meiner Streams als kostenloses Overlay direkt im Spiel und liefert relevante Informationen, ohne dass ich aus dem Client wechseln muss.</p>
+                    <ul class="tool-list">
+                        <li>Ban- und Konterpick-Vorschläge in der Champion-Auswahl inklusive Ein-Klick-Import von Runen, Builds und Zaubern</li>
+                        <li>Live-Overlay mit Gegner-Statistiken, Dschungel- sowie Inhibitor-Timern und klaren Stärken oder Schwächen im Matchup</li>
+                        <li>Ausführliche Postgame-Auswertung zu Farm, Schaden, Vision und Objective-Kontrolle</li>
+                    </ul>
+                    <p class="tool-note">Die App ist kostenlos und entspricht den Richtlinien von Riot Games. Über den Empfehlungslink unterstützt du den Kanal direkt.</p>
+                </div>
+                <div class="tool-action">
+                    <p>Kostenlos für Windows verfügbar</p>
+                    <a href="https://auth.porofessor.gg/register?referrer=019c7f0c-1d2e-7043-9a46-ad5eaf6ec7a7" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                        Porofessor holen
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="clips">
+            <div class="section-head">
+                <h2>Highlight Clips</h2>
+                <a href="https://youtube.com/@WFLMPwned/shorts" target="_blank" rel="noopener noreferrer" class="section-meta">Alle Shorts auf YouTube ansehen</a>
+            </div>
+            <div class="clips-grid" id="clipsContainer"></div>
+        </section>
+    </main>
+
     <footer class="footer" id="socials">
+        <p>&copy; 2026 WFLM PWNED</p>
         <div class="footer-links">
-            <a href="https://twitch.tv/palkoli" target="_blank">Twitch</a>
-            <a href="https://youtube.com/@WFLMPwned" target="_blank">YouTube</a>
+            <a href="https://twitch.tv/palkoli" target="_blank" rel="noopener noreferrer">Twitch</a>
+            <a href="https://youtube.com/@WFLMPwned" target="_blank" rel="noopener noreferrer">YouTube</a>
             <a href="datenschutz.html">Datenschutz</a>
         </div>
-        <p>&copy; 2026 WFLM PWNED | Powered by League of Legends</p>
     </footer>
+
     <script>
+        const navbar = document.getElementById('navbar');
+        function syncNavbar() {
+            navbar.classList.toggle('scrolled', window.scrollY > 24);
+        }
+        window.addEventListener('scroll', syncNavbar, { passive: true });
+        syncNavbar();
+
         function escapeHtml(str) {
             const div = document.createElement('div');
             div.textContent = str ?? '';
             return div.innerHTML;
         }
-        // ===== CLIPS =====
-        function renderClipSkeletons(count) {
-            const container = document.getElementById('clipsContainer');
-            container.innerHTML = Array.from({ length: count })
-                .map(() => '<div class="skeleton-card"></div>')
-                .join('');
-        }
-        async function loadClips() {
-            renderClipSkeletons(6);
-            try {
-                const response = await fetch('clips.json');
-                if (!response.ok) throw new Error('Clips nicht gefunden');
-                const data = await response.json();
-                renderClips(data.clips);
-            } catch (error) {
-                console.error('Error loading clips:', error);
-                document.getElementById('clipsContainer').innerHTML =
-                    '<p class="clips-empty">Fehler beim Laden der Clips</p>';
-            }
-        }
-        function isRecent(dateStr, days) {
-            const date = new Date(dateStr);
-            if (isNaN(date)) return false;
-            return (Date.now() - date.getTime()) < days * 24 * 60 * 60 * 1000;
-        }
-        function renderClips(clips) {
-            const container = document.getElementById('clipsContainer');
-            container.innerHTML = '';
-            if (!clips || clips.length === 0) {
-                container.innerHTML = '<p class="clips-empty">Noch keine Clips vorhanden</p>';
-                return;
-            }
-            clips.forEach(clip => {
-                const card = document.createElement('div');
-                card.className = 'clip-card';
-                card.onclick = () => window.open(clip.url, '_blank');
-                const sourceClass = (clip.source || '').toLowerCase();
-                const newBadge = isRecent(clip.date, 3) ? '<div class="clip-badge-new">NEU</div>' : '';
-                card.innerHTML = `
-                    <img src="${clip.thumbnail}" alt="${escapeHtml(clip.title)}" class="clip-thumbnail-img"
-                         loading="lazy" decoding="async"
-                         onload="this.classList.add('loaded')"
-                         onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src=this.src.replace('maxresdefault','hqdefault');}else{this.style.display='none';}">
-                    <div class="clip-badge-source ${sourceClass}">${escapeHtml(clip.source)}</div>
-                    ${newBadge}
-                    <div class="clip-play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
-                    <div class="clip-overlay">
-                        <div class="clip-title">${escapeHtml(clip.title)}</div>
-                        <div class="clip-date">${escapeHtml(clip.date)}</div>
-                    </div>
-                `;
-                container.appendChild(card);
-            });
-        }
+
         // ===== STREAM STATUS =====
         async function loadStreamStatus() {
             try {
-                const response = await fetch('status.json');
+                const response = await fetch('status.json', { cache: 'no-cache' });
                 if (!response.ok) throw new Error('Status nicht gefunden');
                 const data = await response.json();
                 updateStreamStatus(data);
@@ -1223,220 +1068,87 @@
                 console.error('Error loading status:', error);
             }
         }
+
         function updateStreamStatus(data) {
             const isLive = data.live === true;
-            const statusBadge = document.getElementById('statusBadge');
-            const statusBadgeText = document.getElementById('statusBadgeText');
             const streamStatus = document.getElementById('streamStatus');
-            const streamTitle = document.getElementById('streamTitle');
-            const streamGame = document.getElementById('streamGame');
+            const streamState = document.getElementById('streamState');
+            const streamDetail = document.getElementById('streamDetail');
+
             if (isLive) {
-                statusBadge.classList.remove('offline');
-                statusBadgeText.textContent = '🔴 LIVE';
-                statusBadgeText.className = 'status-badge live';
                 streamStatus.classList.add('live');
-                streamTitle.textContent = data.title || 'League of Legends';
-                streamGame.textContent = `Zuschauer: ${data.viewers || '?'} | Seit: ${data.uptime || 'gerade eben'}`;
+                streamState.textContent = 'Live auf Twitch';
+                const parts = [];
+                if (data.title) parts.push(data.title);
+                if (data.viewers != null) parts.push(`${data.viewers} Zuschauer`);
+                if (data.uptime) parts.push(`seit ${data.uptime}`);
+                streamDetail.textContent = parts.join(' · ') || 'League of Legends';
             } else {
-                statusBadge.classList.add('offline');
-                statusBadgeText.textContent = 'OFFLINE';
-                statusBadgeText.className = 'status-badge';
+                streamStatus.classList.remove('live');
+                streamState.textContent = 'Offline';
+                streamDetail.textContent = 'Aktuell kein Stream aktiv';
             }
         }
+
         // ===== SUMMONER PROFILE =====
         async function loadProfileStats() {
             try {
-                const response = await fetch('profile.json');
+                const response = await fetch('profile.json', { cache: 'no-cache' });
                 if (!response.ok) throw new Error('Profil nicht gefunden');
                 const data = await response.json();
                 renderProfileStats(data);
             } catch (error) {
                 console.error('Error loading profile:', error);
                 document.getElementById('profilePanel').innerHTML =
-                    '<div class="profile-placeholder">Profil-Daten folgen bald.</div>';
+                    '<p class="placeholder-text">Profil-Daten konnten nicht geladen werden.</p>';
             }
         }
+
         function renderProfileStats(data) {
             const wins = Number(data.wins) || 0;
             const losses = Number(data.losses) || 0;
             const total = wins + losses;
             const winratePct = total > 0 ? Math.round((wins / total) * 100) : null;
             const form = Array.isArray(data.recentForm) ? data.recentForm : [];
-            const lpText = data.leaguePoints != null ? `· ${data.leaguePoints} LP` : '';
+            const tierLabel = [data.tier, data.rank].filter(Boolean).join(' ') || 'Unranked';
+            const lpLabel = data.leaguePoints != null ? `${data.leaguePoints} LP · Ranked Solo/Duo` : 'Ranked Solo/Duo';
+
+            const updatedEl = document.getElementById('profileUpdated');
+            updatedEl.textContent = data.lastUpdate ? `Stand: ${data.lastUpdate}` : '';
+
             document.getElementById('profilePanel').innerHTML = `
-                <div class="rank-crest">
-                    <div class="tier">${escapeHtml(data.tier) || '–'}</div>
-                    <div class="lp">${escapeHtml(data.rank || '')} ${escapeHtml(lpText)}</div>
+                <div class="rank-summary">
+                    <div class="rank-tier">${escapeHtml(tierLabel)}</div>
+                    <div class="rank-lp tabular">${escapeHtml(lpLabel)}</div>
                 </div>
-                <div class="stat-row">
-                    <div class="stat-block">
-                        <div class="stat-value">${wins}</div>
-                        <div class="stat-label">Siege</div>
+                <div class="stats-strip tabular">
+                    <div class="stat-item">
+                        <span class="stat-value">${wins}</span>
+                        <span class="stat-label">Siege</span>
                     </div>
-                    <div class="stat-block">
-                        <div class="stat-value">${losses}</div>
-                        <div class="stat-label">Niederl.</div>
+                    <div class="stat-item">
+                        <span class="stat-value">${losses}</span>
+                        <span class="stat-label">Niederlagen</span>
                     </div>
-                    <div class="stat-block">
-                        <div class="stat-value winrate">${winratePct !== null ? winratePct + '%' : '–'}</div>
-                        <div class="stat-label">Winrate</div>
+                    <div class="stat-item">
+                        <span class="stat-value accent">${winratePct !== null ? winratePct + ' %' : 'k. A.'}</span>
+                        <span class="stat-label">Winrate</span>
                     </div>
                 </div>
-                <div class="form-wrap">
-                    <div class="form-caption">Letzte ${form.length || 5} Spiele</div>
+                <div class="form-block">
+                    <span class="stat-label">Letzte ${form.length || 5} Spiele</span>
                     <div class="form-pips">
-                        ${form.map(r => `<div class="pip ${r === 'W' ? 'win' : 'loss'}">${r}</div>`).join('')}
+                        ${form.map(r => `<span class="pip ${r === 'W' ? 'win' : 'loss'}" aria-label="${r === 'W' ? 'Sieg' : 'Niederlage'}">${escapeHtml(r)}</span>`).join('')}
                     </div>
                 </div>
             `;
+
             renderMastery(data.topChampions);
             renderLiveMatch(data.liveGame);
             renderChallenges(data.challenges);
             renderMatches(data.matches);
         }
-        // ===== MATCH-HISTORIE =====
-        const OBJ_ICONS = { dragon: '🐉', baron: '👑', riftHerald: '⚡', tower: '🏯', inhibitor: '💥' };
-        function formatK(n) {
-            n = Number(n) || 0;
-            return n >= 1000 ? (n / 1000).toFixed(1) + 'k' : String(n);
-        }
-        function formatDuration(sec) {
-            sec = Number(sec) || 0;
-            const m = Math.floor(sec / 60);
-            const s = Math.floor(sec % 60).toString().padStart(2, '0');
-            return `${m}:${s}`;
-        }
-        function formatRelativeTime(ms) {
-            if (!ms) return '';
-            const diffMin = Math.max(0, Math.floor((Date.now() - ms) / 60000));
-            if (diffMin < 60) return `vor ${diffMin} Min.`;
-            const diffH = Math.floor(diffMin / 60);
-            if (diffH < 24) return `vor ${diffH} Std.`;
-            return `vor ${Math.floor(diffH / 24)} Tg.`;
-        }
-        function renderObjectiveBadges(objectives) {
-            if (!objectives) return '';
-            const badges = Object.keys(OBJ_ICONS).map(key => {
-                const o = objectives[key];
-                if (!o || o.kills <= 0) return '';
-                return `<span class="obj-badge">${OBJ_ICONS[key]} ${o.kills}</span>`;
-            }).filter(Boolean);
-            if (objectives.firstBlood) badges.push('<span class="obj-badge first">⚔️ Erster Blutkill</span>');
-            if (objectives.tower && objectives.tower.first) badges.push('<span class="obj-badge first">🚩 Erster Turm</span>');
-            return badges.join('') || '<span class="obj-badge">–</span>';
-        }
-        function renderMatchCard(m) {
-            const resultClass = m.win ? 'win' : 'loss';
-            const resultText = m.win ? 'SIEG' : 'NIEDERLAGE';
-            const kdaRatio = m.deaths > 0 ? (((m.kills || 0) + (m.assists || 0)) / m.deaths).toFixed(2) : 'Perfect';
-            const itemsHtml = (m.items || []).map(src => `<img src="${src}" alt="" onerror="this.remove()">`).join('');
-            const teamKills = m.team?.kills ?? 0;
-            const enemyKills = m.enemyTeam?.kills ?? 0;
-            const totalKills = teamKills + enemyKills;
-            const fillPct = totalKills > 0 ? (teamKills / totalKills) * 100 : 50;
-            return `
-                <div class="match-card ${resultClass}">
-                    <div class="match-top">
-                        <img class="match-champ-icon" src="${m.championImage || ''}" alt="${escapeHtml(m.champion)}" onerror="this.style.visibility='hidden'">
-                        <div class="match-result-col">
-                            <div class="match-result">${resultText}</div>
-                            <div class="match-meta">${escapeHtml(m.queueName || '')} · ${formatDuration(m.gameDurationSeconds)} · ${formatRelativeTime(m.gameCreation)}</div>
-                        </div>
-                        <div class="match-kda">
-                            <div class="kda-line"><span class="kda-k">${m.kills ?? 0}</span>/<span class="kda-d">${m.deaths ?? 0}</span>/<span class="kda-a">${m.assists ?? 0}</span></div>
-                            <div class="kda-ratio">${kdaRatio} KDA</div>
-                        </div>
-                        <div class="match-stats">
-                            <div class="mstat"><span>${m.cs ?? '–'}</span><label>CS</label></div>
-                            <div class="mstat"><span>${formatK(m.goldEarned)}</span><label>Gold</label></div>
-                            <div class="mstat"><span>${formatK(m.damageDealt)}</span><label>Schaden</label></div>
-                            <div class="mstat"><span>${m.visionScore ?? '–'}</span><label>Vision</label></div>
-                        </div>
-                        <div class="match-items">${itemsHtml}</div>
-                    </div>
-                    <div class="match-team-compare">
-                        <div class="team-bar-row">
-                            <span class="mine">${teamKills} Kills</span>
-                            <div class="team-bar"><div class="fill" style="width: ${fillPct}%;"></div></div>
-                            <span class="theirs">${enemyKills} Kills</span>
-                        </div>
-                        <div class="team-gold-row">${formatK(m.team?.gold)} Gold vs. ${formatK(m.enemyTeam?.gold)} Gold (Gegner)</div>
-                    </div>
-                    <div class="match-objectives">
-                        <div class="obj-col">
-                            <span class="obj-team-label">Dein Team</span>
-                            ${renderObjectiveBadges(m.team?.objectives)}
-                        </div>
-                        <div class="obj-col">
-                            <span class="obj-team-label">Gegner</span>
-                            ${renderObjectiveBadges(m.enemyTeam?.objectives)}
-                        </div>
-                    </div>
-                </div>
-            `;
-        }
-        function renderMatches(matches) {
-            const container = document.getElementById('matchesList');
-            if (!container) return;
-            if (!Array.isArray(matches) || matches.length === 0) {
-                container.innerHTML = '<div class="profile-placeholder">Noch keine Match-Daten vorhanden.</div>';
-                return;
-            }
-            container.innerHTML = matches.map(renderMatchCard).join('');
-        }
-        // ===== SEASON CHALLENGES =====
-        function renderChallenges(challenges) {
-            const panel = document.getElementById('challengesPanel');
-            if (!challenges || !challenges.totalLevel) {
-                panel.hidden = true;
-                panel.innerHTML = '';
-                return;
-            }
-            const metaParts = [];
-            if (challenges.totalPoints != null) {
-                metaParts.push(`${Number(challenges.totalPoints).toLocaleString('de-DE')} Punkte`);
-            }
-            if (challenges.percentile) {
-                metaParts.push(challenges.percentile);
-            }
-            const badges = (challenges.highlights || []).map(h => `
-                <div class="challenge-badge">
-                    <div class="badge-name">${escapeHtml(h.name)}</div>
-                    <div class="badge-meta">
-                        <span class="badge-level">${escapeHtml(h.level)}</span>
-                        ${h.value != null ? `<span class="badge-value">${Number(h.value).toLocaleString('de-DE')}</span>` : ''}
-                    </div>
-                </div>
-            `).join('');
-            panel.innerHTML = `
-                <div class="challenges-summary">
-                    <span class="challenges-title">🏆 Season Highlights</span>
-                    <span class="challenges-level">${escapeHtml(challenges.totalLevel)}</span>
-                    <span class="challenges-meta">${escapeHtml(metaParts.join(' · '))}</span>
-                </div>
-                ${badges ? `<div class="challenge-badges">${badges}</div>` : ''}
-            `;
-            panel.hidden = false;
-        }
-        // ===== CHAMPION MASTERY =====
-        function renderMastery(topChampions) {
-            const row = document.getElementById('masteryRow');
-            if (!Array.isArray(topChampions) || topChampions.length === 0) {
-                row.innerHTML = '';
-                return;
-            }
-            row.innerHTML = topChampions.map(champ => `
-                <div class="mastery-card">
-                    <img src="${champ.image}" alt="${escapeHtml(champ.name)}" loading="lazy">
-                    <div>
-                        <div class="mastery-name">${escapeHtml(champ.name)}</div>
-                        <div class="mastery-level">Level ${champ.level}</div>
-                        <div class="mastery-points">${Number(champ.points).toLocaleString('de-DE')} Punkte</div>
-                    </div>
-                </div>
-            `).join('');
-        }
-        // ===== LIVE MATCH =====
+
         function renderLiveMatch(liveGame) {
             const banner = document.getElementById('liveMatchBanner');
             if (!liveGame || !liveGame.inGame) {
@@ -1444,19 +1156,100 @@
                 banner.innerHTML = '';
                 return;
             }
-            const champText = liveGame.championName ? ` auf ${escapeHtml(liveGame.championName)}` : '';
-            const timeText = liveGame.gameLengthMinutes != null ? ` · ${liveGame.gameLengthMinutes} Min.` : '';
-            banner.innerHTML = `
-                <span class="dot"></span>
-                <span class="live-label">Aktuell im Spiel</span>
-                <span class="live-detail">${champText}${timeText}</span>
-            `;
+            const champText = liveGame.championName ? ` mit ${escapeHtml(liveGame.championName)}` : '';
+            const timeText = liveGame.gameLengthMinutes != null ? ` (${liveGame.gameLengthMinutes} Min.)` : '';
+            banner.innerHTML = `<strong>Aktuell im Spiel</strong><span>${champText}${timeText}</span>`;
             banner.hidden = false;
         }
-        // ===== RANK HISTORY =====
+
+        function renderMastery(topChampions) {
+            const row = document.getElementById('masteryRow');
+            if (!Array.isArray(topChampions) || topChampions.length === 0) {
+                row.innerHTML = '<p class="placeholder-text">Keine Champion-Daten vorhanden.</p>';
+                return;
+            }
+            row.innerHTML = topChampions.map(champ => `
+                <div class="mastery-item">
+                    <img src="${escapeHtml(champ.image)}" alt="${escapeHtml(champ.name)}" loading="lazy">
+                    <div>
+                        <div class="mastery-name">${escapeHtml(champ.name)}</div>
+                        <div class="mastery-meta tabular">Stufe ${Number(champ.level) || 0} · ${Number(champ.points || 0).toLocaleString('de-DE')} Pkt.</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderChallenges(challenges) {
+            const panel = document.getElementById('challengesPanel');
+            if (!challenges || !challenges.totalLevel) {
+                panel.hidden = true;
+                panel.innerHTML = '';
+                return;
+            }
+            const summaryParts = [challenges.totalLevel];
+            if (challenges.totalPoints != null) {
+                summaryParts.push(`${Number(challenges.totalPoints).toLocaleString('de-DE')} Punkte`);
+            }
+            if (challenges.percentile) {
+                summaryParts.push(challenges.percentile);
+            }
+            const rows = (challenges.highlights || []).map(h => `
+                <div class="challenge-row">
+                    <span class="challenge-name">${escapeHtml(h.name)}</span>
+                    <span class="challenge-val tabular">${escapeHtml(h.level)}${h.value != null ? ' · ' + Number(h.value).toLocaleString('de-DE') : ''}</span>
+                </div>
+            `).join('');
+
+            panel.innerHTML = `
+                <div class="challenges-header">
+                    <h3 class="sub-heading">Season-Erfolge</h3>
+                    <span class="challenges-tier tabular">${escapeHtml(summaryParts.join(' · '))}</span>
+                </div>
+                ${rows ? `<div class="challenge-list">${rows}</div>` : ''}
+            `;
+            panel.hidden = false;
+        }
+
+        // ===== RANK HISTORY (TIER + RANK + LP CORRECTED) =====
+        const TIER_BASE_LP = {
+            iron: 0,
+            bronze: 400,
+            silver: 800,
+            gold: 1200,
+            platinum: 1600,
+            emerald: 2000,
+            diamond: 2400,
+            master: 2800,
+            grandmaster: 2800,
+            challenger: 2800
+        };
+
+        const RANK_OFFSET_LP = {
+            '4': 0, 'iv': 0,
+            '3': 100, 'iii': 100,
+            '2': 200, 'ii': 200,
+            '1': 300, 'i': 300,
+            '': 0
+        };
+
+        function entryToAbsoluteLp(entry) {
+            const tierKey = String(entry.tier || '').toLowerCase();
+            const rankKey = String(entry.rank || '').toLowerCase();
+            const base = TIER_BASE_LP[tierKey] ?? 0;
+            const offset = ['master', 'grandmaster', 'challenger'].includes(tierKey)
+                ? 0
+                : (RANK_OFFSET_LP[rankKey] ?? 0);
+            return base + offset + (Number(entry.leaguePoints) || 0);
+        }
+
+        function formatRankShort(entry) {
+            const tierRank = [entry.tier, entry.rank].filter(Boolean).join(' ');
+            return `${tierRank}, ${Number(entry.leaguePoints) || 0} LP`;
+        }
+
         async function loadRankHistory() {
             try {
-                const response = await fetch('rank-history.json');
+                const response = await fetch('rank-history.json', { cache: 'no-cache' });
                 if (!response.ok) throw new Error('Rang-Verlauf nicht gefunden');
                 const data = await response.json();
                 renderRankHistory(data.history);
@@ -1465,55 +1258,212 @@
                 document.getElementById('historyPanel').hidden = true;
             }
         }
+
         function renderRankHistory(history) {
             const panel = document.getElementById('historyPanel');
             if (!Array.isArray(history) || history.length < 2) {
                 panel.hidden = true;
                 return;
             }
-            const points = history.map(h => Number(h.leaguePoints) || 0);
+
+            const points = history.map(entryToAbsoluteLp);
             const min = Math.min(...points);
             const max = Math.max(...points);
             const range = max - min || 1;
-            const width = 300;
-            const height = 40;
+            const width = 420;
+            const height = 44;
             const step = width / (points.length - 1);
+
             const coords = points.map((p, i) => {
                 const x = i * step;
-                const y = height - ((p - min) / range) * (height - 6) - 3;
+                const y = height - ((p - min) / range) * (height - 8) - 4;
                 return `${x.toFixed(1)},${y.toFixed(1)}`;
             });
+
             const linePath = 'M' + coords.join(' L');
             const areaPath = `${linePath} L${width},${height} L0,${height} Z`;
             const lastCoord = coords[coords.length - 1].split(',');
             const delta = points[points.length - 1] - points[0];
             const deltaClass = delta > 0 ? 'positive' : delta < 0 ? 'negative' : 'neutral';
-            const deltaText = delta > 0 ? `+${delta} LP` : delta < 0 ? `${delta} LP` : '±0 LP';
+            const deltaText = delta > 0 ? `+${delta} LP` : delta < 0 ? `${delta} LP` : '0 LP';
+            const rangeText = `${formatRankShort(history[0])} bis ${formatRankShort(history[history.length - 1])}`;
+
             panel.innerHTML = `
-                <div class="history-label">LP-Verlauf</div>
+                <div class="history-meta">
+                    <span class="history-title">LP-Verlauf</span>
+                    <span class="history-range tabular">${escapeHtml(rangeText)}</span>
+                </div>
                 <div class="history-sparkline-wrap">
-                    <svg viewBox="0 0 ${width} ${height}" preserveAspectRatio="none" style="width:100%; height:${height}px; display:block;">
+                    <svg viewBox="0 0 ${width} ${height}" preserveAspectRatio="none" style="width:100%; height:${height}px; display:block;" role="img" aria-label="LP-Verlauf von ${escapeHtml(rangeText)}">
                         <defs>
                             <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0%" stop-color="#C8A24B" stop-opacity="0.35"/>
+                                <stop offset="0%" stop-color="#C8A24B" stop-opacity="0.28"/>
                                 <stop offset="100%" stop-color="#C8A24B" stop-opacity="0"/>
                             </linearGradient>
                         </defs>
-                        <path d="${areaPath}" fill="url(#sparkFill)" stroke="none"/>
+                        <path d="${areaPath}" fill="url(#sparkFill)"/>
                         <path d="${linePath}" fill="none" stroke="#C8A24B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                         <circle cx="${lastCoord[0]}" cy="${lastCoord[1]}" r="3.5" fill="#C8A24B"/>
                     </svg>
                 </div>
-                <div class="history-delta ${deltaClass}">${deltaText}</div>
+                <div class="history-delta tabular ${deltaClass}">${deltaText}</div>
             `;
             panel.hidden = false;
         }
-        // Initialize
+
+        // ===== MATCH HISTORY =====
+        function formatK(n) {
+            n = Number(n) || 0;
+            return n >= 1000 ? (n / 1000).toFixed(1) + 'k' : String(n);
+        }
+
+        function formatDuration(sec) {
+            sec = Number(sec) || 0;
+            const m = Math.floor(sec / 60);
+            const s = Math.floor(sec % 60).toString().padStart(2, '0');
+            return `${m}:${s}`;
+        }
+
+        function formatRelativeTime(ms) {
+            if (!ms) return '';
+            const diffMin = Math.max(0, Math.floor((Date.now() - ms) / 60000));
+            if (diffMin < 60) return `vor ${diffMin} Min.`;
+            const diffH = Math.floor(diffMin / 60);
+            if (diffH < 24) return `vor ${diffH} Std.`;
+            return `vor ${Math.floor(diffH / 24)} Tg.`;
+        }
+
+        function formatObjectivesText(objectives) {
+            if (!objectives) return 'Keine';
+            const parts = [];
+            if (objectives.dragon?.kills) parts.push(`${objectives.dragon.kills} Drachen`);
+            if (objectives.baron?.kills) parts.push(`${objectives.baron.kills} Baron`);
+            if (objectives.riftHerald?.kills) parts.push(`${objectives.riftHerald.kills} Herold`);
+            if (objectives.tower?.kills) parts.push(`${objectives.tower.kills} Türme`);
+            return parts.join(', ') || 'Keine';
+        }
+
+        function renderMatchCard(m) {
+            const resultClass = m.win ? 'win' : 'loss';
+            const resultText = m.win ? 'Sieg' : 'Niederlage';
+            const kdaRatio = m.deaths > 0 ? (((m.kills || 0) + (m.assists || 0)) / m.deaths).toFixed(2) : 'Perfekt';
+            const itemsHtml = (m.items || [])
+                .map(src => `<img src="${escapeHtml(src)}" alt="" loading="lazy" onerror="this.remove()">`)
+                .join('');
+            const teamKills = m.team?.kills ?? 0;
+            const enemyKills = m.enemyTeam?.kills ?? 0;
+            const totalKills = teamKills + enemyKills;
+            const fillPct = totalKills > 0 ? (teamKills / totalKills) * 100 : 50;
+
+            return `
+                <article class="match-row ${resultClass}">
+                    <div class="match-main">
+                        <img class="match-champ" src="${escapeHtml(m.championImage || '')}" alt="${escapeHtml(m.champion)}" loading="lazy" onerror="this.style.visibility='hidden'">
+                        <div>
+                            <div class="match-outcome">${resultText} · ${escapeHtml(m.champion || '')}</div>
+                            <div class="match-sub tabular">${escapeHtml(m.queueName || '')} · ${formatDuration(m.gameDurationSeconds)} · ${formatRelativeTime(m.gameCreation)}</div>
+                        </div>
+                        <div class="match-kda tabular">
+                            <div class="kda-numbers">${m.kills ?? 0} / <span class="kda-deaths">${m.deaths ?? 0}</span> / ${m.assists ?? 0}</div>
+                            <div class="match-sub">${kdaRatio} KDA</div>
+                        </div>
+                        <div class="match-metrics tabular">
+                            <div class="metric"><strong>${m.cs ?? '0'}</strong><span>CS</span></div>
+                            <div class="metric"><strong>${formatK(m.goldEarned)}</strong><span>Gold</span></div>
+                            <div class="metric"><strong>${formatK(m.damageDealt)}</strong><span>Schaden</span></div>
+                            <div class="metric"><strong>${m.visionScore ?? '0'}</strong><span>Vision</span></div>
+                        </div>
+                        <div class="match-items">${itemsHtml}</div>
+                    </div>
+                    <div class="match-footer tabular">
+                        <div class="team-kills">
+                            <span class="team-mine">${teamKills}</span>
+                            <div class="team-bar" aria-hidden="true"><div class="team-bar-fill" style="width: ${fillPct.toFixed(1)}%;"></div></div>
+                            <span class="team-theirs">${enemyKills}</span>
+                            <span>Team-Gold: ${formatK(m.team?.gold)} zu ${formatK(m.enemyTeam?.gold)}</span>
+                        </div>
+                        <div class="objectives-line">
+                            <span><strong>Team:</strong> ${escapeHtml(formatObjectivesText(m.team?.objectives))}</span>
+                            <span><strong>Gegner:</strong> ${escapeHtml(formatObjectivesText(m.enemyTeam?.objectives))}</span>
+                        </div>
+                    </div>
+                </article>
+            `;
+        }
+
+        function renderMatches(matches) {
+            const container = document.getElementById('matchesList');
+            if (!Array.isArray(matches) || matches.length === 0) {
+                container.innerHTML = '<p class="placeholder-text">Noch keine Match-Daten vorhanden.</p>';
+                return;
+            }
+            container.innerHTML = matches.map(renderMatchCard).join('');
+        }
+
+        // ===== CLIPS =====
+        function renderClipSkeletons(count) {
+            const container = document.getElementById('clipsContainer');
+            container.innerHTML = Array.from({ length: count })
+                .map(() => '<div class="skeleton-card" aria-hidden="true"></div>')
+                .join('');
+        }
+
+        function isRecent(dateStr, days) {
+            const date = new Date(dateStr);
+            if (isNaN(date)) return false;
+            return (Date.now() - date.getTime()) < days * 24 * 60 * 60 * 1000;
+        }
+
+        async function loadClips() {
+            renderClipSkeletons(5);
+            try {
+                const response = await fetch('clips.json', { cache: 'no-cache' });
+                if (!response.ok) throw new Error('Clips nicht gefunden');
+                const data = await response.json();
+                renderClips(data.clips);
+            } catch (error) {
+                console.error('Error loading clips:', error);
+                document.getElementById('clipsContainer').innerHTML =
+                    '<p class="placeholder-text">Clips konnten nicht geladen werden.</p>';
+            }
+        }
+
+        function renderClips(clips) {
+            const container = document.getElementById('clipsContainer');
+            container.innerHTML = '';
+            if (!Array.isArray(clips) || clips.length === 0) {
+                container.innerHTML = '<p class="placeholder-text">Noch keine Clips vorhanden.</p>';
+                return;
+            }
+            clips.forEach(clip => {
+                const link = document.createElement('a');
+                link.className = 'clip-card';
+                link.href = clip.url;
+                link.target = '_blank';
+                link.rel = 'noopener noreferrer';
+
+                const recentMarkup = isRecent(clip.date, 3) ? '<span class="clip-new">Neu</span>' : '';
+                link.innerHTML = `
+                    <img src="${escapeHtml(clip.thumbnail)}" alt="${escapeHtml(clip.title)}" class="clip-thumb"
+                         loading="lazy" decoding="async"
+                         onload="this.classList.add('loaded')"
+                         onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src=this.src.replace('maxresdefault','hqdefault');}else{this.style.display='none';}">
+                    <div class="clip-scrim">
+                        <div class="clip-title">${escapeHtml(clip.title)}</div>
+                        <div class="clip-meta tabular">
+                            <span>${escapeHtml(clip.date)}</span>
+                            ${recentMarkup}
+                        </div>
+                    </div>
+                `;
+                container.appendChild(link);
+            });
+        }
+
         loadClips();
         loadStreamStatus();
         loadProfileStats();
         loadRankHistory();
-        // Refresh status every 60 seconds
         setInterval(loadStreamStatus, 60000);
     </script>
 </body>
