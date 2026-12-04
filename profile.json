@@ -1,17 +1,268 @@
 {
   "tier": "Emerald",
   "rank": "4",
-  "leaguePoints": 61,
+  "leaguePoints": 21,
   "wins": 248,
-  "losses": 260,
+  "losses": 263,
   "recentForm": [
-    "W",
     "L",
     "W",
     "L",
-    "W"
+    "L",
+    "L"
   ],
   "matches": [
+    {
+      "matchId": "EUW1_8065393373",
+      "champion": "Cho'Gath",
+      "championImage": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/champion/Chogath.png",
+      "championSplash": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Chogath_0.jpg",
+      "role": "Jungle",
+      "win": false,
+      "queueId": 420,
+      "queueName": "Ranked Solo/Duo",
+      "gameDurationSeconds": 1869,
+      "gameCreation": 1796394185429,
+      "kills": 5,
+      "deaths": 5,
+      "assists": 7,
+      "cs": 233,
+      "csPerMin": 7.5,
+      "killParticipation": 39,
+      "goldEarned": 12894,
+      "damageDealt": 24670,
+      "visionScore": 45,
+      "items": [
+        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/3009.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/3075.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/3742.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/3084.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/1011.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/1031.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/3364.png"
+      ],
+      "team": {
+        "kills": 31,
+        "gold": 61874,
+        "objectives": {
+          "dragon": {
+            "kills": 3,
+            "first": false
+          },
+          "baron": {
+            "kills": 0,
+            "first": false
+          },
+          "riftHerald": {
+            "kills": 1,
+            "first": true
+          },
+          "tower": {
+            "kills": 4,
+            "first": false
+          },
+          "inhibitor": {
+            "kills": 0,
+            "first": false
+          },
+          "firstBlood": false
+        }
+      },
+      "enemyTeam": {
+        "kills": 33,
+        "gold": 67031,
+        "objectives": {
+          "dragon": {
+            "kills": 2,
+            "first": true
+          },
+          "baron": {
+            "kills": 0,
+            "first": false
+          },
+          "riftHerald": {
+            "kills": 0,
+            "first": false
+          },
+          "tower": {
+            "kills": 9,
+            "first": true
+          },
+          "inhibitor": {
+            "kills": 1,
+            "first": true
+          },
+          "firstBlood": true
+        }
+      }
+    },
+    {
+      "matchId": "EUW1_8065371685",
+      "champion": "Cho'Gath",
+      "championImage": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/champion/Chogath.png",
+      "championSplash": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Chogath_0.jpg",
+      "role": "Jungle",
+      "win": false,
+      "queueId": 420,
+      "queueName": "Ranked Solo/Duo",
+      "gameDurationSeconds": 1948,
+      "gameCreation": 1796391925167,
+      "kills": 7,
+      "deaths": 7,
+      "assists": 11,
+      "cs": 212,
+      "csPerMin": 6.5,
+      "killParticipation": 67,
+      "goldEarned": 14785,
+      "damageDealt": 29686,
+      "visionScore": 37,
+      "items": [
+        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/3742.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/6665.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/3009.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/4401.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/3084.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/3076.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/3364.png"
+      ],
+      "team": {
+        "kills": 27,
+        "gold": 63505,
+        "objectives": {
+          "dragon": {
+            "kills": 2,
+            "first": true
+          },
+          "baron": {
+            "kills": 0,
+            "first": false
+          },
+          "riftHerald": {
+            "kills": 1,
+            "first": true
+          },
+          "tower": {
+            "kills": 5,
+            "first": false
+          },
+          "inhibitor": {
+            "kills": 0,
+            "first": false
+          },
+          "firstBlood": true
+        }
+      },
+      "enemyTeam": {
+        "kills": 36,
+        "gold": 71451,
+        "objectives": {
+          "dragon": {
+            "kills": 2,
+            "first": false
+          },
+          "baron": {
+            "kills": 1,
+            "first": true
+          },
+          "riftHerald": {
+            "kills": 0,
+            "first": false
+          },
+          "tower": {
+            "kills": 9,
+            "first": true
+          },
+          "inhibitor": {
+            "kills": 2,
+            "first": true
+          },
+          "firstBlood": false
+        }
+      }
+    },
+    {
+      "matchId": "EUW1_8065334805",
+      "champion": "Cho'Gath",
+      "championImage": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/champion/Chogath.png",
+      "championSplash": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Chogath_0.jpg",
+      "role": "Jungle",
+      "win": false,
+      "queueId": 420,
+      "queueName": "Ranked Solo/Duo",
+      "gameDurationSeconds": 2065,
+      "gameCreation": 1796389342702,
+      "kills": 6,
+      "deaths": 8,
+      "assists": 9,
+      "cs": 217,
+      "csPerMin": 6.3,
+      "killParticipation": 43,
+      "goldEarned": 13154,
+      "damageDealt": 32684,
+      "visionScore": 46,
+      "items": [
+        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/3009.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/3075.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/6665.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/3084.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/3742.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/3364.png"
+      ],
+      "team": {
+        "kills": 35,
+        "gold": 69312,
+        "objectives": {
+          "dragon": {
+            "kills": 2,
+            "first": false
+          },
+          "baron": {
+            "kills": 0,
+            "first": false
+          },
+          "riftHerald": {
+            "kills": 0,
+            "first": false
+          },
+          "tower": {
+            "kills": 1,
+            "first": false
+          },
+          "inhibitor": {
+            "kills": 0,
+            "first": false
+          },
+          "firstBlood": false
+        }
+      },
+      "enemyTeam": {
+        "kills": 40,
+        "gold": 74759,
+        "objectives": {
+          "dragon": {
+            "kills": 3,
+            "first": true
+          },
+          "baron": {
+            "kills": 1,
+            "first": true
+          },
+          "riftHerald": {
+            "kills": 1,
+            "first": true
+          },
+          "tower": {
+            "kills": 11,
+            "first": true
+          },
+          "inhibitor": {
+            "kills": 4,
+            "first": true
+          },
+          "firstBlood": true
+        }
+      }
+    },
     {
       "matchId": "EUW1_8063351786",
       "champion": "Warwick",
@@ -177,258 +428,6 @@
           "firstBlood": false
         }
       }
-    },
-    {
-      "matchId": "EUW1_8063278150",
-      "champion": "Cho'Gath",
-      "championImage": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/champion/Chogath.png",
-      "championSplash": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Chogath_0.jpg",
-      "role": "Jungle",
-      "win": true,
-      "queueId": 420,
-      "queueName": "Ranked Solo/Duo",
-      "gameDurationSeconds": 2149,
-      "gameCreation": 1796218501078,
-      "kills": 10,
-      "deaths": 5,
-      "assists": 12,
-      "cs": 279,
-      "csPerMin": 7.8,
-      "killParticipation": 52,
-      "goldEarned": 17905,
-      "damageDealt": 38228,
-      "visionScore": 54,
-      "items": [
-        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/3742.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/3075.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/6665.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/3084.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/3009.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/2502.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/3364.png"
-      ],
-      "team": {
-        "kills": 42,
-        "gold": 80270,
-        "objectives": {
-          "dragon": {
-            "kills": 5,
-            "first": true
-          },
-          "baron": {
-            "kills": 3,
-            "first": true
-          },
-          "riftHerald": {
-            "kills": 1,
-            "first": true
-          },
-          "tower": {
-            "kills": 11,
-            "first": false
-          },
-          "inhibitor": {
-            "kills": 3,
-            "first": false
-          },
-          "firstBlood": false
-        }
-      },
-      "enemyTeam": {
-        "kills": 42,
-        "gold": 77449,
-        "objectives": {
-          "dragon": {
-            "kills": 0,
-            "first": false
-          },
-          "baron": {
-            "kills": 0,
-            "first": false
-          },
-          "riftHerald": {
-            "kills": 0,
-            "first": false
-          },
-          "tower": {
-            "kills": 7,
-            "first": true
-          },
-          "inhibitor": {
-            "kills": 1,
-            "first": true
-          },
-          "firstBlood": true
-        }
-      }
-    },
-    {
-      "matchId": "EUW1_8063191957",
-      "champion": "Cho'Gath",
-      "championImage": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/champion/Chogath.png",
-      "championSplash": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Chogath_0.jpg",
-      "role": "Jungle",
-      "win": false,
-      "queueId": 420,
-      "queueName": "Ranked Solo/Duo",
-      "gameDurationSeconds": 1819,
-      "gameCreation": 1796208903320,
-      "kills": 5,
-      "deaths": 6,
-      "assists": 4,
-      "cs": 202,
-      "csPerMin": 6.7,
-      "killParticipation": 41,
-      "goldEarned": 12040,
-      "damageDealt": 21034,
-      "visionScore": 25,
-      "items": [
-        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/3084.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/1033.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/1011.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/3742.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/3009.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/4401.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/3364.png"
-      ],
-      "team": {
-        "kills": 22,
-        "gold": 58524,
-        "objectives": {
-          "dragon": {
-            "kills": 0,
-            "first": false
-          },
-          "baron": {
-            "kills": 0,
-            "first": false
-          },
-          "riftHerald": {
-            "kills": 1,
-            "first": true
-          },
-          "tower": {
-            "kills": 3,
-            "first": true
-          },
-          "inhibitor": {
-            "kills": 0,
-            "first": false
-          },
-          "firstBlood": false
-        }
-      },
-      "enemyTeam": {
-        "kills": 36,
-        "gold": 65909,
-        "objectives": {
-          "dragon": {
-            "kills": 4,
-            "first": true
-          },
-          "baron": {
-            "kills": 1,
-            "first": true
-          },
-          "riftHerald": {
-            "kills": 0,
-            "first": false
-          },
-          "tower": {
-            "kills": 8,
-            "first": false
-          },
-          "inhibitor": {
-            "kills": 1,
-            "first": true
-          },
-          "firstBlood": true
-        }
-      }
-    },
-    {
-      "matchId": "EUW1_8063119299",
-      "champion": "Cho'Gath",
-      "championImage": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/champion/Chogath.png",
-      "championSplash": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Chogath_0.jpg",
-      "role": "Jungle",
-      "win": true,
-      "queueId": 420,
-      "queueName": "Ranked Solo/Duo",
-      "gameDurationSeconds": 2361,
-      "gameCreation": 1796196483525,
-      "kills": 6,
-      "deaths": 8,
-      "assists": 20,
-      "cs": 256,
-      "csPerMin": 6.5,
-      "killParticipation": 51,
-      "goldEarned": 16988,
-      "damageDealt": 30359,
-      "visionScore": 56,
-      "items": [
-        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/3084.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/3075.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/2502.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/3110.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/3742.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/3009.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/3364.png"
-      ],
-      "team": {
-        "kills": 51,
-        "gold": 90625,
-        "objectives": {
-          "dragon": {
-            "kills": 5,
-            "first": true
-          },
-          "baron": {
-            "kills": 2,
-            "first": true
-          },
-          "riftHerald": {
-            "kills": 0,
-            "first": false
-          },
-          "tower": {
-            "kills": 12,
-            "first": true
-          },
-          "inhibitor": {
-            "kills": 4,
-            "first": false
-          },
-          "firstBlood": false
-        }
-      },
-      "enemyTeam": {
-        "kills": 53,
-        "gold": 80202,
-        "objectives": {
-          "dragon": {
-            "kills": 1,
-            "first": false
-          },
-          "baron": {
-            "kills": 0,
-            "first": false
-          },
-          "riftHerald": {
-            "kills": 1,
-            "first": true
-          },
-          "tower": {
-            "kills": 7,
-            "first": false
-          },
-          "inhibitor": {
-            "kills": 3,
-            "first": true
-          },
-          "firstBlood": true
-        }
-      }
     }
   ],
   "topChampions": [
@@ -472,9 +471,9 @@
       {
         "name": "Global Defense System",
         "level": "Challenger",
-        "value": 815.0
+        "value": 818.0
       }
     ]
   },
-  "lastUpdate": "2026-12-04 11:24 UTC"
+  "lastUpdate": "2026-12-04 17:45 UTC"
 }
