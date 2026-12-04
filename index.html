@@ -6,6 +6,7 @@
     <title>WFLM PWNED | League of Legends Creator &amp; Streamer</title>
     <meta name="description" content="Offizielle Fanseite von WFLM PWNED: Live-Status auf Twitch, aktuelle League of Legends Ranked-Statistiken, Match-Historie, Setup und YouTube Shorts.">
     <meta name="theme-color" content="#080B10">
+    <link rel="canonical" href="https://wflm-pwned.github.io/palkoli-fanseite/">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
 
     <!-- Open Graph / Social Media Vorschau -->
@@ -24,6 +25,31 @@
     <meta name="twitter:title" content="WFLM PWNED | League of Legends">
     <meta name="twitter:description" content="Ranked-Grind auf Emerald-Niveau, Live-Stats, Match-Historie, Setup und Highlight-Shorts.">
     <meta name="twitter:image" content="https://wflm-pwned.github.io/palkoli-fanseite/og-image.png">
+
+    <!-- Strukturierte Daten (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfilePage",
+      "url": "https://wflm-pwned.github.io/palkoli-fanseite/",
+      "name": "WFLM PWNED | League of Legends Creator & Streamer",
+      "inLanguage": "de-AT",
+      "mainEntity": {
+        "@type": "Person",
+        "name": "WFLM PWNED",
+        "alternateName": "Oliver Palkowski",
+        "description": "League of Legends Content Creator und Streamer aus Österreich.",
+        "url": "https://wflm-pwned.github.io/palkoli-fanseite/",
+        "image": "https://wflm-pwned.github.io/palkoli-fanseite/og-image.png",
+        "sameAs": [
+          "https://twitch.tv/palkoli",
+          "https://www.youtube.com/@WFLMPwned",
+          "https://www.tiktok.com/@wflmpwned",
+          "https://www.instagram.com/wflm_pwned"
+        ]
+      }
+    }
+    </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -91,7 +117,9 @@
 
         a:focus-visible,
         button:focus-visible,
-        summary:focus-visible {
+        summary:focus-visible,
+        select:focus-visible,
+        input:focus-visible + label {
             outline: 2px solid var(--accent-gold);
             outline-offset: 3px;
             border-radius: 2px;
@@ -186,6 +214,7 @@
             opacity: 0.28;
             transform: scale(1.02);
             pointer-events: none;
+            transition: opacity 240ms var(--ease-out);
         }
 
         .hero-scrim {
@@ -277,7 +306,7 @@
             color: var(--text-muted);
         }
 
-        /* ========== SECTIONS ========== */
+        /* ========== SECTIONS & SHARED CONTROLS ========== */
         .section {
             max-width: var(--container);
             margin: 0 auto;
@@ -306,6 +335,13 @@
             color: var(--text-primary);
         }
 
+        .section-head-right {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            flex-wrap: wrap;
+        }
+
         .section-meta {
             font-size: var(--text-sm);
             color: var(--text-muted);
@@ -316,6 +352,68 @@
         a.section-meta:hover,
         a.section-meta:focus-visible {
             color: var(--accent-gold);
+        }
+
+        /* Connected segmented radio toggle (non-button selection control) */
+        .segmented {
+            display: inline-flex;
+            border: 1px solid var(--border-subtle);
+            border-radius: 3px;
+            background-color: var(--bg-surface);
+            overflow: hidden;
+        }
+
+        .segmented input {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .segmented label {
+            padding: 0.35rem 0.8rem;
+            font-size: var(--text-sm);
+            font-weight: 500;
+            color: var(--text-muted);
+            cursor: pointer;
+            border-right: 1px solid var(--border-subtle);
+            transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+            user-select: none;
+        }
+
+        .segmented label:last-of-type {
+            border-right: none;
+        }
+
+        .segmented label:hover {
+            color: var(--text-primary);
+        }
+
+        .segmented input:checked + label {
+            background-color: var(--bg-elevated);
+            color: var(--accent-gold);
+            font-weight: 600;
+        }
+
+        .select-control {
+            appearance: none;
+            background-color: var(--bg-surface);
+            color: var(--text-primary);
+            border: 1px solid var(--border-subtle);
+            border-radius: 3px;
+            padding: 0.38rem 2rem 0.38rem 0.75rem;
+            font-family: var(--font-body);
+            font-size: var(--text-sm);
+            cursor: pointer;
+            background-image: linear-gradient(45deg, transparent 50%, var(--text-muted) 50%),
+                              linear-gradient(135deg, var(--text-muted) 50%, transparent 50%);
+            background-position: calc(100% - 14px) 52%, calc(100% - 9px) 52%;
+            background-size: 5px 5px, 5px 5px;
+            background-repeat: no-repeat;
+            transition: border-color 160ms var(--ease-out);
+        }
+
+        .select-control:hover {
+            border-color: var(--border-gold);
         }
 
         /* ========== 2-KLICK TWITCH EMBED (LIVE ONLY) ========== */
@@ -516,8 +614,15 @@
         .history-top {
             display: flex;
             justify-content: space-between;
+            align-items: center;
+            gap: 1.25rem;
+            flex-wrap: wrap;
+        }
+
+        .history-left {
+            display: flex;
             align-items: baseline;
-            gap: 1.5rem;
+            gap: 1.25rem;
             flex-wrap: wrap;
         }
 
@@ -534,6 +639,13 @@
         .history-readout strong {
             color: var(--text-primary);
             font-weight: 600;
+        }
+
+        .history-right {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            flex-wrap: wrap;
         }
 
         .history-delta {
@@ -675,9 +787,9 @@
             cursor: pointer;
             padding: 1.15rem 1.5rem;
             display: grid;
-            grid-template-columns: auto minmax(150px, 1.1fr) auto auto auto auto;
+            grid-template-columns: auto minmax(165px, 1.15fr) auto auto auto auto;
             align-items: center;
-            gap: 1.35rem;
+            gap: 1.25rem;
         }
 
         .match-summary::-webkit-details-marker {
@@ -710,7 +822,7 @@
         }
 
         .match-kda {
-            min-width: 94px;
+            min-width: 96px;
         }
 
         .kda-numbers {
@@ -724,13 +836,13 @@
 
         .match-metrics {
             display: flex;
-            gap: 1.35rem;
+            gap: 1.25rem;
         }
 
         .metric {
             display: flex;
             flex-direction: column;
-            min-width: 50px;
+            min-width: 56px;
         }
 
         .metric strong {
@@ -772,12 +884,19 @@
         .match-details {
             padding: 0.95rem 1.5rem 1.25rem;
             border-top: 1px solid var(--border-subtle);
-            display: grid;
-            grid-template-columns: 1fr auto;
-            align-items: center;
-            gap: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
             font-size: var(--text-sm);
             color: var(--text-muted);
+        }
+
+        .match-details-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
         }
 
         .team-kills {
@@ -785,6 +904,7 @@
             align-items: center;
             gap: 0.75rem;
             flex-wrap: wrap;
+            flex: 1;
         }
 
         .team-bar {
@@ -816,7 +936,7 @@
             font-weight: 500;
         }
 
-        /* ========== CLIPS + SHOW MORE ========== */
+        /* ========== CLIPS + FILTER + SHOW MORE ========== */
         .clips-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
@@ -833,6 +953,10 @@
             border: 1px solid var(--border-subtle);
             text-decoration: none;
             transition: transform 200ms var(--ease-out), border-color 200ms var(--ease-out);
+        }
+
+        .clip-card.pinned {
+            border-color: var(--border-gold);
         }
 
         .clip-card:hover,
@@ -890,7 +1014,7 @@
             gap: 0.5rem;
         }
 
-        .clip-new {
+        .clip-flag {
             color: var(--accent-gold);
             font-weight: 600;
         }
@@ -1044,7 +1168,7 @@
             color: var(--text-muted);
         }
 
-        /* ========== CHANNELS / SOCIAL HUB ========== */
+        /* ========== CHANNELS / SOCIAL HUB & COOPERATION ========== */
         .channels-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -1084,6 +1208,40 @@
             font-size: var(--text-sm);
             color: var(--text-muted);
             margin-top: 0.2rem;
+        }
+
+        .coop-bar {
+            margin-top: 2.25rem;
+            padding-top: 1.75rem;
+            border-top: 1px solid var(--border-subtle);
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .coop-bar p {
+            color: var(--text-muted);
+            max-width: 58ch;
+        }
+
+        .coop-bar strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .coop-link {
+            font-weight: 600;
+            color: var(--accent-gold);
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            transition: color 180ms var(--ease-out);
+        }
+
+        .coop-link:hover,
+        .coop-link:focus-visible {
+            color: var(--accent-gold-hover);
         }
 
         /* ========== FOOTER ========== */
@@ -1140,10 +1298,6 @@
             .match-items {
                 grid-column: 1 / -1;
                 justify-self: start;
-            }
-            .match-details {
-                grid-template-columns: 1fr;
-                gap: 0.75rem;
             }
             .creator-grid {
                 grid-template-columns: 1fr;
@@ -1214,8 +1368,11 @@
             }
             .navbar,
             .nav-links a,
+            .hero-backdrop,
             .btn-primary,
             .section-meta,
+            .segmented label,
+            .select-control,
             .goal-fill,
             .match-row,
             .match-chevron,
@@ -1223,6 +1380,7 @@
             .clip-thumb,
             .clips-toggle,
             .channel-link,
+            .coop-link,
             .footer-links a {
                 transition: none !important;
             }
@@ -1247,7 +1405,7 @@
 
     <main>
         <section class="hero" aria-label="Startbereich">
-            <div class="hero-backdrop" aria-hidden="true"></div>
+            <div class="hero-backdrop" id="heroBackdrop" aria-hidden="true"></div>
             <div class="hero-scrim" aria-hidden="true"></div>
             <div class="hero-inner">
                 <h1>WFLM PWNED</h1>
@@ -1285,7 +1443,11 @@
         <section class="section" id="profile">
             <div class="section-head">
                 <h2>Summoner Profil</h2>
-                <span class="section-meta tabular" id="profileUpdated">Daten werden geladen</span>
+                <div class="section-head-right">
+                    <a href="https://www.op.gg/summoners/euw/WFLM%20PWNED-EUW" target="_blank" rel="noopener noreferrer" class="section-meta">OP.GG</a>
+                    <a href="https://www.leagueofgraphs.com/summoner/euw/WFLM+PWNED-EUW" target="_blank" rel="noopener noreferrer" class="section-meta">LeagueOfGraphs</a>
+                    <span class="section-meta tabular" id="profileUpdated">Daten werden geladen</span>
+                </div>
             </div>
             <div class="live-match-banner" id="liveMatchBanner" hidden></div>
             <div class="profile-grid" id="profilePanel">
@@ -1312,22 +1474,36 @@
             </div>
         </section>
 
-        <!-- AUFKLAPPBARE MATCH-HISTORIE -->
+        <!-- AUFKLAPPBARE MATCH-HISTORIE MIT FILTER -->
         <section class="section" id="matches">
             <div class="section-head">
                 <h2>Letzte Spiele</h2>
-                <span class="section-meta">Klicke auf eine Partie für Team-Vergleich und Objectives</span>
+                <div class="section-head-right">
+                    <div class="segmented" role="radiogroup" aria-label="Spiele filtern">
+                        <input type="radio" name="matchFilter" id="mfAll" value="all" checked>
+                        <label for="mfAll">Alle</label>
+                        <input type="radio" name="matchFilter" id="mfWin" value="win">
+                        <label for="mfWin">Siege</label>
+                        <input type="radio" name="matchFilter" id="mfLoss" value="loss">
+                        <label for="mfLoss">Niederlagen</label>
+                    </div>
+                </div>
             </div>
             <div class="matches-list" id="matchesList">
                 <p class="placeholder-text">Match-Daten werden geladen...</p>
             </div>
         </section>
 
-        <!-- HIGHLIGHT CLIPS MIT MEHR-ANZEIGEN -->
+        <!-- HIGHLIGHT CLIPS MIT CHAMPION-FILTER & MEHR-ANZEIGEN -->
         <section class="section" id="clips">
             <div class="section-head">
                 <h2>Highlight Clips</h2>
-                <a href="https://www.youtube.com/@WFLMPwned/shorts" target="_blank" rel="noopener noreferrer" class="section-meta">Alle Shorts auf YouTube ansehen</a>
+                <div class="section-head-right">
+                    <select id="clipFilterSelect" class="select-control" aria-label="Clips nach Champion filtern" hidden>
+                        <option value="all">Alle Clips</option>
+                    </select>
+                    <a href="https://www.youtube.com/@WFLMPwned/shorts" target="_blank" rel="noopener noreferrer" class="section-meta">Alle Shorts auf YouTube ansehen</a>
+                </div>
             </div>
             <div class="clips-grid" id="clipsContainer"></div>
             <div class="clips-footer" id="clipsFooter" hidden>
@@ -1392,7 +1568,7 @@
             </div>
         </section>
 
-        <!-- ALLE KANÄLE -->
+        <!-- ALLE KANÄLE & KOOPERATIONEN -->
         <section class="section" id="socials">
             <div class="section-head">
                 <h2>Kanäle &amp; Community</h2>
@@ -1419,6 +1595,10 @@
                     <span class="channel-handle">@wflm_pwned</span>
                     <span class="channel-role">Reels &amp; Updates</span>
                 </a>
+            </div>
+            <div class="coop-bar">
+                <p><strong>Geschäftliche Anfragen und Kooperationen:</strong> Für Partnerschaften, Sponsorings oder Turnier-Einladungen direkt per E-Mail erreichbar.</p>
+                <a href="mailto:oliverspamp@gmail.com?subject=Kooperationsanfrage%20WFLM%20PWNED" class="coop-link">oliverspamp@gmail.com</a>
             </div>
         </section>
     </main>
@@ -1447,6 +1627,32 @@
             const div = document.createElement('div');
             div.textContent = str ?? '';
             return div.innerHTML;
+        }
+
+        // ===== DYNAMISCHES HERO-SPLASH-ART =====
+        function deriveSplashUrl(profileData) {
+            if (profileData?.liveGame?.inGame && profileData.liveGame.championSplash) {
+                return profileData.liveGame.championSplash;
+            }
+            const firstMatch = Array.isArray(profileData?.matches) ? profileData.matches[0] : null;
+            if (firstMatch?.championSplash) return firstMatch.championSplash;
+            if (firstMatch?.championImage) {
+                const match = firstMatch.championImage.match(/\/champion\/([A-Za-z0-9]+)\.png$/);
+                if (match) {
+                    return `https://ddragon.leagueoflegends.com/cdn/img/champion/splash/${match[1]}_0.jpg`;
+                }
+            }
+            return null;
+        }
+
+        function updateHeroSplash(profileData) {
+            const splashUrl = deriveSplashUrl(profileData);
+            if (!splashUrl) return;
+            const preload = new Image();
+            preload.onload = () => {
+                document.getElementById('heroBackdrop').style.backgroundImage = `url('${splashUrl}')`;
+            };
+            preload.src = splashUrl;
         }
 
         // ===== STREAM STATUS + 2-KLICK TWITCH EMBED =====
@@ -1547,6 +1753,9 @@
         }
 
         // ===== SUMMONER PROFILE & SEASON GOAL =====
+        let cachedMatches = [];
+        let activeMatchFilter = 'all';
+
         async function loadProfileStats() {
             try {
                 const response = await fetch('profile.json', { cache: 'no-cache' });
@@ -1586,6 +1795,8 @@
         }
 
         function renderProfileStats(data) {
+            updateHeroSplash(data);
+
             const wins = Number(data.wins) || 0;
             const losses = Number(data.losses) || 0;
             const total = wins + losses;
@@ -1627,7 +1838,9 @@
             renderMastery(data.topChampions);
             renderLiveMatch(data.liveGame);
             renderChallenges(data.challenges);
-            renderMatches(data.matches);
+
+            cachedMatches = Array.isArray(data.matches) ? data.matches : [];
+            renderMatches();
         }
 
         function renderLiveMatch(liveGame) {
@@ -1691,7 +1904,10 @@
             panel.hidden = false;
         }
 
-        // ===== INTERACTIVE LP-SPARKLINE =====
+        // ===== INTERACTIVE LP-SPARKLINE MIT ZEITRAUM-UMSCHALTER =====
+        let fullRankHistory = [];
+        let activeHistoryRange = 'all';
+
         function formatHistoryDate(ts) {
             if (!ts) return '';
             const d = new Date(ts);
@@ -1704,20 +1920,32 @@
                 const response = await fetch('rank-history.json', { cache: 'no-cache' });
                 if (!response.ok) throw new Error('Rang-Verlauf nicht gefunden');
                 const data = await response.json();
-                renderRankHistory(data.history);
+                fullRankHistory = Array.isArray(data.history) ? data.history : [];
+                renderRankHistory();
             } catch (error) {
                 console.error('Error loading rank history:', error);
                 document.getElementById('historyPanel').hidden = true;
             }
         }
 
-        function renderRankHistory(history) {
+        function filterHistoryByRange(history, rangeKey) {
+            if (rangeKey === 'all' || history.length < 2) return history;
+            const days = Number(rangeKey);
+            const lastTs = new Date(history[history.length - 1].timestamp).getTime();
+            if (isNaN(lastTs)) return history;
+            const cutoff = lastTs - days * 24 * 60 * 60 * 1000;
+            const filtered = history.filter(h => new Date(h.timestamp).getTime() >= cutoff);
+            return filtered.length >= 2 ? filtered : history.slice(-2);
+        }
+
+        function renderRankHistory() {
             const panel = document.getElementById('historyPanel');
-            if (!Array.isArray(history) || history.length < 2) {
+            if (fullRankHistory.length < 2) {
                 panel.hidden = true;
                 return;
             }
 
+            const history = filterHistoryByRange(fullRankHistory, activeHistoryRange);
             const points = history.map(entryToAbsoluteLp);
             const min = Math.min(...points);
             const max = Math.max(...points);
@@ -1748,9 +1976,21 @@
 
             panel.innerHTML = `
                 <div class="history-top">
-                    <span class="history-title">LP-Verlauf (interaktiv)</span>
-                    <span class="history-readout tabular" id="sparkReadout">${defaultReadout(history.length - 1)}</span>
-                    <span class="history-delta tabular ${deltaClass}">${deltaText} gesamt</span>
+                    <div class="history-left">
+                        <span class="history-title">LP-Verlauf</span>
+                        <span class="history-readout tabular" id="sparkReadout">${defaultReadout(history.length - 1)}</span>
+                    </div>
+                    <div class="history-right">
+                        <span class="history-delta tabular ${deltaClass}">${deltaText}</span>
+                        <div class="segmented" role="radiogroup" aria-label="Zeitraum für LP-Verlauf">
+                            <input type="radio" name="lpRange" id="lp14" value="14" ${activeHistoryRange === '14' ? 'checked' : ''}>
+                            <label for="lp14">14 Tage</label>
+                            <input type="radio" name="lpRange" id="lp30" value="30" ${activeHistoryRange === '30' ? 'checked' : ''}>
+                            <label for="lp30">30 Tage</label>
+                            <input type="radio" name="lpRange" id="lpAll" value="all" ${activeHistoryRange === 'all' ? 'checked' : ''}>
+                            <label for="lpAll">Gesamt</label>
+                        </div>
+                    </div>
                 </div>
                 <div class="history-sparkline-wrap">
                     <svg class="history-svg" id="sparkSvg" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none" role="img" aria-label="Interaktiver LP-Verlauf">
@@ -1767,6 +2007,13 @@
                     </svg>
                 </div>
             `;
+
+            panel.querySelectorAll('input[name="lpRange"]').forEach(input => {
+                input.addEventListener('change', (e) => {
+                    activeHistoryRange = e.target.value;
+                    renderRankHistory();
+                });
+            });
 
             const svg = document.getElementById('sparkSvg');
             const readout = document.getElementById('sparkReadout');
@@ -1798,7 +2045,7 @@
             panel.hidden = false;
         }
 
-        // ===== EXPANDABLE MATCH HISTORY =====
+        // ===== EXPANDABLE MATCH HISTORY (CS/MIN, KP%, ROLE, OBJECTIVES + FILTER) =====
         function formatK(n) {
             n = Number(n) || 0;
             return n >= 1000 ? (n / 1000).toFixed(1) + 'k' : String(n);
@@ -1833,6 +2080,12 @@
                 const k = objectives.tower.kills;
                 parts.push(k === 1 ? '1 Turm' : `${k} Türme`);
             }
+            if (objectives.inhibitor?.kills) {
+                const k = objectives.inhibitor.kills;
+                parts.push(k === 1 ? '1 Inhibitor' : `${k} Inhibitoren`);
+            }
+            if (objectives.firstBlood) parts.push('First Blood');
+            if (objectives.tower?.first) parts.push('Erster Turm');
             return parts.join(', ') || 'Keine';
         }
 
@@ -1840,28 +2093,36 @@
             const resultClass = m.win ? 'win' : 'loss';
             const resultText = m.win ? 'Sieg' : 'Niederlage';
             const kdaRatio = m.deaths > 0 ? (((m.kills || 0) + (m.assists || 0)) / m.deaths).toFixed(2) : 'Perfekt';
+            const durationMin = (Number(m.gameDurationSeconds) || 0) / 60;
+            const csPerMin = m.csPerMin != null
+                ? Number(m.csPerMin).toFixed(1)
+                : (durationMin > 0 ? ((Number(m.cs) || 0) / durationMin).toFixed(1) : '0.0');
+            const teamKills = m.team?.kills ?? 0;
+            const enemyKills = m.enemyTeam?.kills ?? 0;
+            const kpPct = m.killParticipation != null
+                ? Math.round(Number(m.killParticipation))
+                : (teamKills > 0 ? Math.round((((m.kills || 0) + (m.assists || 0)) / teamKills) * 100) : 0);
+            const totalKills = teamKills + enemyKills;
+            const fillPct = totalKills > 0 ? (teamKills / totalKills) * 100 : 50;
+            const roleSuffix = m.role ? ` · ${escapeHtml(m.role)}` : '';
             const itemsHtml = (m.items || [])
                 .map(src => `<img src="${escapeHtml(src)}" alt="" loading="lazy" onerror="this.remove()">`)
                 .join('');
-            const teamKills = m.team?.kills ?? 0;
-            const enemyKills = m.enemyTeam?.kills ?? 0;
-            const totalKills = teamKills + enemyKills;
-            const fillPct = totalKills > 0 ? (teamKills / totalKills) * 100 : 50;
 
             return `
                 <details class="match-row ${resultClass}">
                     <summary class="match-summary">
                         <img class="match-champ" src="${escapeHtml(m.championImage || '')}" alt="${escapeHtml(m.champion)}" loading="lazy" onerror="this.style.visibility='hidden'">
                         <div>
-                            <div class="match-outcome">${resultText} · ${escapeHtml(m.champion || '')}</div>
+                            <div class="match-outcome">${resultText} · ${escapeHtml(m.champion || '')}${roleSuffix}</div>
                             <div class="match-sub tabular">${escapeHtml(m.queueName || '')} · ${formatDuration(m.gameDurationSeconds)} · ${formatRelativeTime(m.gameCreation)}</div>
                         </div>
                         <div class="match-kda tabular">
                             <div class="kda-numbers">${m.kills ?? 0} / <span class="kda-deaths">${m.deaths ?? 0}</span> / ${m.assists ?? 0}</div>
-                            <div class="match-sub">${kdaRatio} KDA</div>
+                            <div class="match-sub">${kdaRatio} KDA · ${kpPct} % KP</div>
                         </div>
                         <div class="match-metrics tabular">
-                            <div class="metric"><strong>${m.cs ?? '0'}</strong><span>CS</span></div>
+                            <div class="metric"><strong>${m.cs ?? '0'}</strong><span>${csPerMin}/Min</span></div>
                             <div class="metric"><strong>${formatK(m.goldEarned)}</strong><span>Gold</span></div>
                             <div class="metric"><strong>${formatK(m.damageDealt)}</strong><span>Schaden</span></div>
                             <div class="metric"><strong>${m.visionScore ?? '0'}</strong><span>Vision</span></div>
@@ -1870,11 +2131,13 @@
                         <span class="match-chevron" aria-hidden="true">▾</span>
                     </summary>
                     <div class="match-details tabular">
-                        <div class="team-kills">
-                            <span class="team-mine">${teamKills}</span>
-                            <div class="team-bar" aria-hidden="true"><div class="team-bar-fill" style="width: ${fillPct.toFixed(1)}%;"></div></div>
-                            <span class="team-theirs">${enemyKills}</span>
-                            <span>Team-Gold: ${formatK(m.team?.gold)} zu ${formatK(m.enemyTeam?.gold)}</span>
+                        <div class="match-details-row">
+                            <div class="team-kills">
+                                <span class="team-mine">${teamKills}</span>
+                                <div class="team-bar" aria-hidden="true"><div class="team-bar-fill" style="width: ${fillPct.toFixed(1)}%;"></div></div>
+                                <span class="team-theirs">${enemyKills}</span>
+                                <span>Team-Gold: ${formatK(m.team?.gold)} zu ${formatK(m.enemyTeam?.gold)}</span>
+                            </div>
                         </div>
                         <div class="objectives-line">
                             <span><strong>Team:</strong> ${escapeHtml(formatObjectivesText(m.team?.objectives))}</span>
@@ -1885,18 +2148,36 @@
             `;
         }
 
-        function renderMatches(matches) {
+        function renderMatches() {
             const container = document.getElementById('matchesList');
-            if (!Array.isArray(matches) || matches.length === 0) {
+            if (!cachedMatches.length) {
                 container.innerHTML = '<p class="placeholder-text">Noch keine Match-Daten vorhanden.</p>';
                 return;
             }
-            container.innerHTML = matches.map(renderMatchCard).join('');
+            const filtered = cachedMatches.filter(m => {
+                if (activeMatchFilter === 'win') return m.win === true;
+                if (activeMatchFilter === 'loss') return m.win === false;
+                return true;
+            });
+            if (!filtered.length) {
+                container.innerHTML = '<p class="placeholder-text">Keine Partien für diesen Filter vorhanden.</p>';
+                return;
+            }
+            container.innerHTML = filtered.map(renderMatchCard).join('');
         }
 
-        // ===== CLIPS WITH LIMIT + SHOW MORE =====
+        document.querySelectorAll('input[name="matchFilter"]').forEach(input => {
+            input.addEventListener('change', (e) => {
+                activeMatchFilter = e.target.value;
+                renderMatches();
+            });
+        });
+
+        // ===== CLIPS WITH PINNED SUPPORT, CHAMPION FILTER & SHOW MORE =====
         const INITIAL_CLIP_COUNT = 8;
+        const KNOWN_CHAMPIONS = ["Cho'Gath", "Thresh", "Teemo", "Ashe", "Warwick", "Sivir", "Jinx", "Veigar"];
         let allClips = [];
+        let activeClipFilter = 'all';
         let clipsExpanded = false;
 
         function renderClipSkeletons(count) {
@@ -1912,13 +2193,30 @@
             return (Date.now() - date.getTime()) < days * 24 * 60 * 60 * 1000;
         }
 
+        function populateClipFilterOptions(clips) {
+            const select = document.getElementById('clipFilterSelect');
+            const found = KNOWN_CHAMPIONS.filter(champ =>
+                clips.some(c => (c.title || '').toLowerCase().includes(champ.toLowerCase()))
+            );
+            if (!found.length) {
+                select.hidden = true;
+                return;
+            }
+            select.innerHTML = '<option value="all">Alle Clips</option>' +
+                found.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+            select.hidden = false;
+        }
+
         async function loadClips() {
             renderClipSkeletons(5);
             try {
                 const response = await fetch('clips.json', { cache: 'no-cache' });
                 if (!response.ok) throw new Error('Clips nicht gefunden');
                 const data = await response.json();
-                allClips = Array.isArray(data.clips) ? data.clips : [];
+                const raw = Array.isArray(data.clips) ? data.clips : [];
+                // Angepinnte Clips bleiben immer oben
+                allClips = [...raw].sort((a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned)));
+                populateClipFilterOptions(allClips);
                 renderClips();
             } catch (error) {
                 console.error('Error loading clips:', error);
@@ -1933,21 +2231,28 @@
             const toggleBtn = document.getElementById('clipsToggleBtn');
             container.innerHTML = '';
 
-            if (allClips.length === 0) {
-                container.innerHTML = '<p class="placeholder-text">Noch keine Clips vorhanden.</p>';
+            const filtered = activeClipFilter === 'all'
+                ? allClips
+                : allClips.filter(c => (c.title || '').toLowerCase().includes(activeClipFilter.toLowerCase()));
+
+            if (filtered.length === 0) {
+                container.innerHTML = '<p class="placeholder-text">Keine Clips für diesen Filter vorhanden.</p>';
                 footer.hidden = true;
                 return;
             }
 
-            const visibleClips = clipsExpanded ? allClips : allClips.slice(0, INITIAL_CLIP_COUNT);
+            const visibleClips = clipsExpanded ? filtered : filtered.slice(0, INITIAL_CLIP_COUNT);
             visibleClips.forEach(clip => {
                 const link = document.createElement('a');
-                link.className = 'clip-card';
+                link.className = clip.pinned ? 'clip-card pinned' : 'clip-card';
                 link.href = clip.url;
                 link.target = '_blank';
                 link.rel = 'noopener noreferrer';
 
-                const recentMarkup = isRecent(clip.date, 3) ? '<span class="clip-new">Neu</span>' : '';
+                const flagMarkup = clip.pinned
+                    ? '<span class="clip-flag">Angepinnt</span>'
+                    : (isRecent(clip.date, 3) ? '<span class="clip-flag">Neu</span>' : '');
+
                 link.innerHTML = `
                     <img src="${escapeHtml(clip.thumbnail)}" alt="${escapeHtml(clip.title)}" class="clip-thumb"
                          loading="lazy" decoding="async"
@@ -1957,22 +2262,28 @@
                         <div class="clip-title">${escapeHtml(clip.title)}</div>
                         <div class="clip-meta tabular">
                             <span>${escapeHtml(clip.date)}</span>
-                            ${recentMarkup}
+                            ${flagMarkup}
                         </div>
                     </div>
                 `;
                 container.appendChild(link);
             });
 
-            if (allClips.length > INITIAL_CLIP_COUNT) {
+            if (filtered.length > INITIAL_CLIP_COUNT) {
                 footer.hidden = false;
                 toggleBtn.textContent = clipsExpanded
                     ? 'Weniger Clips anzeigen'
-                    : `Alle ${allClips.length} Clips anzeigen`;
+                    : `Alle ${filtered.length} Clips anzeigen`;
             } else {
                 footer.hidden = true;
             }
         }
+
+        document.getElementById('clipFilterSelect').addEventListener('change', (e) => {
+            activeClipFilter = e.target.value;
+            clipsExpanded = false;
+            renderClips();
+        });
 
         document.getElementById('clipsToggleBtn').addEventListener('click', () => {
             clipsExpanded = !clipsExpanded;

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://wflm-pwned.github.io/palkoli-fanseite/sitemap.xml

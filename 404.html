@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seite nicht gefunden | WFLM PWNED</title>
+    <meta name="theme-color" content="#080B10">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-void: #080B10;
+            --text-primary: #F0EAE0;
+            --text-muted: #9BA3B0;
+            --accent-gold: #C8A24B;
+            --accent-gold-hover: #E0BD6C;
+            --border-subtle: rgba(240, 234, 224, 0.11);
+            --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-void);
+            color: var(--text-primary);
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            font-size: 1rem;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 2rem;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        main {
+            max-width: 640px;
+            width: 100%;
+            margin: 0 auto;
+            border-left: 3px solid var(--accent-gold);
+            padding-left: 2rem;
+        }
+
+        h1 {
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(3rem, 8vw, 5.5rem);
+            font-weight: 700;
+            line-height: 0.95;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+
+        p {
+            color: var(--text-muted);
+            max-width: 48ch;
+            margin-bottom: 2rem;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.85rem 1.75rem;
+            background-color: var(--accent-gold);
+            color: var(--bg-void);
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 3px;
+            transition: background-color 180ms var(--ease-out), transform 180ms var(--ease-out);
+        }
+
+        .btn-primary:hover,
+        .btn-primary:focus-visible {
+            background-color: var(--accent-gold-hover);
+            transform: translateY(-2px);
+        }
+
+        a:focus-visible {
+            outline: 2px solid var(--accent-gold);
+            outline-offset: 3px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .btn-primary { transition: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>404</h1>
+        <p>Diese Seite existiert auf der Fanseite von WFLM PWNED nicht oder wurde verschoben.</p>
+        <a href="/palkoli-fanseite/" class="btn-primary">Zurück zur Startseite</a>
+    </main>
+</body>
+</html>
