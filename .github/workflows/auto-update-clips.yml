@@ -2,8 +2,11 @@ name: Auto-Update YouTube Shorts to Clips
 
 on:
   schedule:
-    - cron: '0 12 * * *'  # Täglich um 12 Uhr UTC
+    - cron: '0 12 * * *'  # Taeglich um 12 Uhr UTC
   workflow_dispatch:  # Manuell triggern
+
+permissions:
+  contents: write
 
 jobs:
   update-clips:
@@ -11,31 +14,30 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
       - name: Set up Python
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v5
         with:
-          python-version: '3.10'
+          python-version: '3.12'
 
       - name: Install dependencies
         run: |
-          pip install google-auth-oauthlib google-auth-httplib2 google-api-python-client
+          pip install google-api-python-client
 
       - name: Fetch YouTube Shorts and Update clips.json
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: |
           python3 << 'EOF'
           import json
           import os
           import re
-          from datetime import datetime
           from googleapiclient.discovery import build
 
+          # Wandelt ISO 8601 Dauer (z.B. PT1M5S) in Sekunden um.
           def parse_duration_seconds(iso_duration):
-              """Wandelt ISO 8601 Dauer (z.B. PT1M5S) in Sekunden um."""
-              match = re.match(
-                  r'PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?', iso_duration
-              )
+              match = re.match(r"PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?", iso_duration or "")
               if not match:
                   return 0
               hours = int(match.group(1) or 0)
@@ -43,103 +45,93 @@ jobs:
               seconds = int(match.group(3) or 0)
               return hours * 3600 + minutes * 60 + seconds
 
-          # API Schlüssel und Channel Info
-          YOUTUBE_API_KEY = "${{ secrets.YOUTUBE_API_KEY }}"
-          YOUTUBE_CHANNEL_ID = "UCuZR93eRLuEQ7-DVKfBTsEQ"  # Deine YouTube Channel ID
+          YOUTUBE_API_KEY = os.environ["YOUTUBE_API_KEY"]
+          YOUTUBE_CHANNEL_ID = "UCuZR93eRLuEQ7-DVKfBTsEQ"
 
-          # YouTube API initialisieren
-          youtube = build('youtube', 'v3', developerKey=YOUTUBE_API_KEY)
+          youtube = build("youtube", "v3", developerKey=YOUTUBE_API_KEY)
 
-          # Schritt 1: Channel Info abrufen um die Uploads Playlist zu bekommen
-          channel_request = youtube.channels().list(
-              part='contentDetails',
-              id=YOUTUBE_CHANNEL_ID
-          )
-          channel_response = channel_request.execute()
+          channel_response = youtube.channels().list(
+              part="contentDetails",
+              id=YOUTUBE_CHANNEL_ID,
+          ).execute()
 
-          if not channel_response.get('items'):
-              print(f"❌ Channel {YOUTUBE_CHANNEL_ID} nicht gefunden!")
+          if not channel_response.get("items"):
+              print(f"Channel {YOUTUBE_CHANNEL_ID} nicht gefunden.")
               exit(1)
 
-          # Uploads Playlist ID abrufen
-          uploads_playlist_id = channel_response['items'][0]['contentDetails']['relatedPlaylists']['uploads']
+          uploads_playlist_id = channel_response["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
 
-          # Schritt 2: Videos aus der Uploads Playlist abrufen
-          playlist_request = youtube.playlistItems().list(
-              part='snippet',
+          playlist_response = youtube.playlistItems().list(
+              part="snippet",
               playlistId=uploads_playlist_id,
-              maxResults=20
-          )
-          playlist_response = playlist_request.execute()
+              maxResults=25,
+          ).execute()
 
-          # clips.json laden
           try:
-              with open('clips.json', 'r') as f:
+              with open("clips.json", "r", encoding="utf-8") as f:
                   data = json.load(f)
-          except:
+          except (OSError, json.JSONDecodeError):
               data = {"clips": []}
 
-          # Bestehende Video-IDs sammeln (um Duplikate zu vermeiden)
           existing_ids = set()
-          for clip in data['clips']:
-              if 'watch?v=' in clip['url']:
-                  vid_id = clip['url'].split('watch?v=')[1].split('&')[0]
-                  existing_ids.add(vid_id)
+          for clip in data.get("clips", []):
+              url = clip.get("url", "")
+              if "watch?v=" in url:
+                  existing_ids.add(url.split("watch?v=")[1].split("&")[0])
 
-          # Neue Videos hinzufügen
-          new_clips_added = 0
-          for item in playlist_response.get('items', []):
-              video_id = item['snippet']['resourceId']['videoId']
+          candidate_ids = []
+          for item in playlist_response.get("items", []):
+              video_id = item["snippet"]["resourceId"]["videoId"]
+              if video_id not in existing_ids:
+                  candidate_ids.append(video_id)
 
-              if video_id in existing_ids:
-                  continue
+          new_clips = []
+          if candidate_ids:
+              videos_response = youtube.videos().list(
+                  part="snippet,contentDetails",
+                  id=",".join(candidate_ids[:50]),
+              ).execute()
 
-              video_request = youtube.videos().list(
-                  part='snippet,contentDetails,statistics',
-                  id=video_id
-              )
-              video_response = video_request.execute()
+              for video_data in videos_response.get("items", []):
+                  video_id = video_data["id"]
+                  snippet = video_data.get("snippet", {})
+                  duration_seconds = parse_duration_seconds(
+                      video_data.get("contentDetails", {}).get("duration", "")
+                  )
+                  broadcast_state = snippet.get("liveBroadcastContent", "none")
 
-              if not video_response.get('items'):
-                  continue
+                  # Livestreams (Dauer 0s oder aktiv/geplant) und Videos > 180s ausschliessen
+                  if broadcast_state != "none" or duration_seconds == 0 or duration_seconds > 180:
+                      print(f"Uebersprungen ({duration_seconds}s, live={broadcast_state}): {snippet.get('title', '')}")
+                      continue
 
-              video_data = video_response['items'][0]
+                  new_clips.append({
+                      "title": snippet.get("title", ""),
+                      "url": f"https://www.youtube.com/watch?v={video_id}",
+                      "thumbnail": f"https://img.youtube.com/vi/{video_id}/maxresdefault.jpg",
+                      "source": "YouTube",
+                      "date": snippet.get("publishedAt", "")[:10],
+                  })
 
-              # NUR Shorts übernehmen (YouTube Shorts sind maximal 3 Minuten = 180 Sekunden)
-              duration_iso = video_data['contentDetails']['duration']
-              duration_seconds = parse_duration_seconds(duration_iso)
+          if new_clips:
+              combined = new_clips + data.get("clips", [])
+              combined.sort(key=lambda c: c.get("date", ""), reverse=True)
+              data["clips"] = combined[:20]
 
-              if duration_seconds > 180:
-                  print(f"⏭️  Übersprungen (kein Short, {duration_seconds}s): {video_data['snippet']['title']}")
-                  continue
+              with open("clips.json", "w", encoding="utf-8") as f:
+                  json.dump(data, f, indent=2, ensure_ascii=False)
+                  f.write("\n")
 
-              description = video_data['snippet'].get('description', '')
-              new_clip = {
-                  "title": video_data['snippet']['title'],
-                  "description": description[:100] if description else "Kein Text verfügbar",
-                  "url": f"https://www.youtube.com/watch?v={video_id}",
-                  "thumbnail": f"https://img.youtube.com/vi/{video_id}/maxresdefault.jpg",
-                  "source": "YouTube",
-                  "date": video_data['snippet']['publishedAt'][:10]
-              }
-
-              data['clips'].insert(0, new_clip)
-              new_clips_added += 1
-
-          data['clips'] = data['clips'][:20]
-
-          with open('clips.json', 'w') as f:
-              json.dump(data, f, indent=2, ensure_ascii=False)
-
-          print(f"✅ {new_clips_added} neue Clips hinzugefügt!")
-
+              print(f"{len(new_clips)} neue Clips hinzugefuegt.")
+          else:
+              print("Keine neuen Shorts gefunden.")
           EOF
 
       - name: Commit and Push
         run: |
-          git config user.name "github-actions"
-          git config user.email "github-actions@github.com"
+          git config --local user.name "github-actions[bot]"
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git add clips.json
-          git diff --quiet && git diff --staged --quiet || (git commit -m "🎬 Auto-update: YouTube Shorts added" && git pull --rebase origin main && git push)
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Auto-update: YouTube Shorts added" && git pull --rebase origin main && git push)
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
