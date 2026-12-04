@@ -35,7 +35,6 @@ jobs:
           import re
           from googleapiclient.discovery import build
 
-          # Wandelt ISO 8601 Dauer (z.B. PT1M5S) in Sekunden um.
           def parse_duration_seconds(iso_duration):
               match = re.match(r"PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?", iso_duration or "")
               if not match:
@@ -100,7 +99,6 @@ jobs:
                   )
                   broadcast_state = snippet.get("liveBroadcastContent", "none")
 
-                  # Livestreams (Dauer 0s oder aktiv/geplant) und Videos > 180s ausschliessen
                   if broadcast_state != "none" or duration_seconds == 0 or duration_seconds > 180:
                       print(f"Uebersprungen ({duration_seconds}s, live={broadcast_state}): {snippet.get('title', '')}")
                       continue

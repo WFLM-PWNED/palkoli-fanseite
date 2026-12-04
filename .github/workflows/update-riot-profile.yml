@@ -69,7 +69,6 @@ jobs:
               res.raise_for_status()
               return res.json()
 
-          # Schritt 1: Riot ID -> PUUID
           encoded_name = urllib.parse.quote(GAME_NAME)
           encoded_tag = urllib.parse.quote(TAG_LINE)
           account_url = f"https://{REGION}.api.riotgames.com/riot/account/v1/accounts/by-riot-id/{encoded_name}/{encoded_tag}"
@@ -82,7 +81,6 @@ jobs:
 
           puuid = account_data["puuid"]
 
-          # Schritt 2: Rang-Infos abrufen
           league_url = f"https://{PLATFORM}.api.riotgames.com/lol/league/v4/entries/by-puuid/{puuid}"
           league_entries = riot_get(league_url)
 
@@ -108,7 +106,6 @@ jobs:
                   "losses": 0,
               }
 
-          # Schritt 3: Data Dragon -> Champion-Namen & Bilder
           ddragon_versions = requests.get(
               "https://ddragon.leagueoflegends.com/api/versions.json", timeout=15
           ).json()
@@ -129,7 +126,6 @@ jobs:
                   return None
               return f"https://ddragon.leagueoflegends.com/cdn/{ddragon_version}/img/champion/{champ_info['id']}.png"
 
-          # Schritt 4: Letzte Matches
           matches_url = f"https://{REGION}.api.riotgames.com/lol/match/v5/matches/by-puuid/{puuid}/ids"
           match_ids = riot_get(matches_url, params={
               "queue": RANKED_QUEUE_ID,
@@ -223,7 +219,6 @@ jobs:
           profile["recentForm"] = recent_form
           profile["matches"] = matches
 
-          # Schritt 5: Top 3 Champion Mastery
           top_champions = []
           try:
               mastery_url = (
@@ -245,7 +240,6 @@ jobs:
 
           profile["topChampions"] = top_champions
 
-          # Schritt 6: Aktuell im Spiel (Spectator-V5)
           live_game = {"inGame": False}
           try:
               spectator_url = (
@@ -273,7 +267,6 @@ jobs:
 
           profile["liveGame"] = live_game
 
-          # Schritt 7: Season Challenges
           LEVEL_RANK = {
               "NONE": 0, "IRON": 1, "BRONZE": 2, "SILVER": 3, "GOLD": 4,
               "PLATINUM": 5, "EMERALD": 6, "DIAMOND": 7, "MASTER": 8,
@@ -323,7 +316,6 @@ jobs:
 
           profile["challenges"] = challenges_summary
 
-          # Nur schreiben, wenn sich Nutzdaten geaendert haben (verhindert 48 leere Commits pro Tag)
           try:
               with open("profile.json", "r", encoding="utf-8") as f:
                   old_profile = json.load(f)
@@ -341,7 +333,6 @@ jobs:
                   f.write("\n")
               print(f"profile.json aktualisiert: {profile['tier']} {profile['rank']} ({profile['leaguePoints']} LP)")
 
-          # Schritt 8: Rang-Verlauf fortschreiben
           MAX_HISTORY_ENTRIES = 200
           try:
               with open("rank-history.json", "r", encoding="utf-8") as f:
