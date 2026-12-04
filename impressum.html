@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Impressum | WFLM PWNED</title>
+    <meta name="theme-color" content="#080B10">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-void: #080B10;
+            --text-primary: #F0EAE0;
+            --text-muted: #9BA3B0;
+            --accent-gold: #C8A24B;
+            --accent-gold-hover: #E0BD6C;
+            --border-subtle: rgba(240, 234, 224, 0.11);
+
+            --font-display: 'Oswald', sans-serif;
+            --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+
+            --text-heading: clamp(1.35rem, 2vw, 1.65rem);
+            --text-body: 1rem;
+            --text-sm: 0.875rem;
+            --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-void);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            font-size: var(--text-body);
+            line-height: 1.7;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .navbar {
+            background-color: rgba(8, 11, 16, 0.92);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 1.15rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(12px);
+        }
+
+        .navbar-inner {
+            max-width: 820px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .brand {
+            font-family: var(--font-display);
+            font-size: 1.55rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            color: var(--accent-gold);
+            text-decoration: none;
+        }
+
+        .back-link {
+            font-size: var(--text-sm);
+            font-weight: 500;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 180ms var(--ease-out);
+        }
+
+        .back-link:hover, .back-link:focus-visible { color: var(--accent-gold); }
+
+        main {
+            max-width: 820px;
+            width: 100%;
+            margin: 3.5rem auto 4.5rem;
+            padding: 0 2rem;
+            flex: 1;
+        }
+
+        h1 {
+            font-family: var(--font-display);
+            font-size: clamp(2.25rem, 4.5vw, 3.25rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.05;
+            color: var(--text-primary);
+            margin-bottom: 0.65rem;
+        }
+
+        .stand {
+            font-size: var(--text-sm);
+            color: var(--text-muted);
+            padding-bottom: 1.75rem;
+            margin-bottom: 2.25rem;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        h2 {
+            font-family: var(--font-display);
+            font-size: var(--text-heading);
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            color: var(--accent-gold);
+            margin-top: 2.25rem;
+            margin-bottom: 0.75rem;
+        }
+
+        p { max-width: 65ch; margin-bottom: 1rem; color: var(--text-primary); }
+
+        a {
+            color: var(--accent-gold);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            transition: color 180ms var(--ease-out);
+        }
+
+        a:hover, a:focus-visible { color: var(--accent-gold-hover); }
+
+        .footer {
+            max-width: 820px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 2rem;
+            border-top: 1px solid var(--border-subtle);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            font-size: var(--text-sm);
+            color: var(--text-muted);
+        }
+
+        .footer-links { display: flex; gap: 1.5rem; }
+        .footer a { color: var(--text-muted); text-decoration: none; }
+        .footer a:hover { color: var(--accent-gold); }
+
+        @media (max-width: 600px) {
+            .navbar, main, .footer { padding-left: 1.25rem; padding-right: 1.25rem; }
+            main { margin-top: 2.5rem; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            a, .back-link { transition: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <div class="navbar-inner">
+            <a href="index.html" class="brand">WFLM PWNED</a>
+            <a href="index.html" class="back-link">Zurück zur Startseite</a>
+        </div>
+    </header>
+
+    <main>
+        <article>
+            <h1>Impressum</h1>
+            <p class="stand">Offenlegung gemäß § 25 Mediengesetz (MedienG) und Informationspflichten gemäß § 5 E-Commerce-Gesetz (ECG)</p>
+
+            <h2>Medieninhaber und Verantwortlicher</h2>
+            <p>
+                <strong>Oliver Palkowski</strong><br>
+                Neudorfer Straße 60-62<br>
+                2340 Mödling, Österreich<br>
+                E-Mail: <a href="mailto:oliverspamp@gmail.com">oliverspamp@gmail.com</a>
+            </p>
+
+            <h2>Unternehmensgegenstand und Blattlinie</h2>
+            <p>
+                Diese Website ist eine redaktionelle Fanseite und Informationsplattform rund um den Gaming- und
+                Content-Creator-Kanal „WFLM PWNED“ mit Fokus auf das Computerspiel League of Legends, Livestreams
+                auf Twitch sowie Kurzvideos auf YouTube, TikTok und Instagram.
+            </p>
+
+            <h2>Hinweis zu Empfehlungslinks</h2>
+            <p>
+                Diese Website enthält einen Empfehlungslink (Referral-Link) zum Anbieter Porofessor. Bei einer
+                Registrierung über diesen Link kann der Betreiber dieser Website eine Vergütung oder Gutschrift erhalten;
+                für Besucher entstehen dadurch keine Kosten.
+            </p>
+
+            <h2>Haftung für Inhalte und externe Links</h2>
+            <p>
+                Alle Inhalte dieser Website werden sorgfältig gepflegt und teilweise automatisiert über Schnittstellen
+                aktualisiert. Für die ständige Verfügbarkeit, Vollständigkeit oder Aktualität wird keine Gewähr übernommen.
+                Für Inhalte externer Websites, auf die direkt oder indirekt verlinkt wird, sind ausschließlich deren
+                jeweilige Betreiber verantwortlich.
+            </p>
+
+            <h2>Hinweis zu Riot Games</h2>
+            <p>
+                WFLM PWNED wird nicht von Riot Games unterstützt und spiegelt nicht die Ansichten oder Meinungen von
+                Riot Games oder von Personen wider, die offiziell an der Produktion oder Verwaltung von Riot-Games-Marken
+                beteiligt sind. Riot Games und League of Legends sind Marken oder eingetragene Marken von Riot Games, Inc.
+            </p>
+        </article>
+    </main>
+
+    <footer class="footer">
+        <span>&copy; 2026 WFLM PWNED</span>
+        <div class="footer-links">
+            <a href="index.html">Startseite</a>
+            <a href="datenschutz.html">Datenschutz</a>
+        </div>
+    </footer>
+</body>
+</html>

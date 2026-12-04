@@ -3,8 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WFLM PWNED | League of Legends</title>
-    <meta name="description" content="Offizielle Fanseite von WFLM PWNED: Live-Status auf Twitch, aktuelle League of Legends Ranked-Statistiken, Match-Historie und YouTube Shorts.">
+    <title>WFLM PWNED | League of Legends Creator &amp; Streamer</title>
+    <meta name="description" content="Offizielle Fanseite von WFLM PWNED: Live-Status auf Twitch, aktuelle League of Legends Ranked-Statistiken, Match-Historie, Setup und YouTube Shorts.">
+    <meta name="theme-color" content="#080B10">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+    <!-- Open Graph / Social Media Vorschau -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="de_AT">
+    <meta property="og:site_name" content="WFLM PWNED">
+    <meta property="og:title" content="WFLM PWNED | League of Legends">
+    <meta property="og:description" content="Ranked-Grind auf Emerald-Niveau, Live-Stats, Match-Historie, Setup und Highlight-Shorts auf YouTube, TikTok und Instagram.">
+    <meta property="og:url" content="https://wflm-pwned.github.io/palkoli-fanseite/">
+    <meta property="og:image" content="https://wflm-pwned.github.io/palkoli-fanseite/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="WFLM PWNED | League of Legends">
+    <meta name="twitter:description" content="Ranked-Grind auf Emerald-Niveau, Live-Stats, Match-Historie, Setup und Highlight-Shorts.">
+    <meta name="twitter:image" content="https://wflm-pwned.github.io/palkoli-fanseite/og-image.png">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
@@ -87,7 +107,7 @@
         }
 
         .navbar.scrolled {
-            background-color: rgba(8, 11, 16, 0.9);
+            background-color: rgba(8, 11, 16, 0.92);
             border-bottom-color: var(--border-subtle);
             backdrop-filter: blur(12px);
         }
@@ -114,7 +134,7 @@
         .nav-links {
             display: flex;
             align-items: center;
-            gap: 2rem;
+            gap: 1.75rem;
             list-style: none;
         }
 
@@ -134,10 +154,10 @@
         /* ========== HERO (FULL-BLEED, Y = 0) ========== */
         .hero {
             position: relative;
-            min-height: 78dvh;
+            min-height: 76dvh;
             display: flex;
             align-items: flex-end;
-            padding: 7.5rem 2rem 4.5rem;
+            padding: 7.5rem 2rem 4.25rem;
             overflow: hidden;
             border-bottom: 1px solid var(--border-subtle);
             background-color: var(--bg-void);
@@ -206,7 +226,9 @@
             font-size: var(--text-body);
             font-weight: 600;
             text-decoration: none;
+            border: none;
             border-radius: 3px;
+            cursor: pointer;
             transition: background-color 180ms var(--ease-out), transform 180ms var(--ease-out);
         }
 
@@ -281,7 +303,46 @@
             color: var(--accent-gold);
         }
 
-        /* ========== PROFILE & RANK HISTORY ========== */
+        /* ========== 2-KLICK TWITCH EMBED (LIVE ONLY) ========== */
+        .embed-gate {
+            background-color: var(--bg-surface);
+            border-left: 3px solid var(--semantic-win);
+            padding: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .embed-gate-copy p {
+            max-width: 60ch;
+            color: var(--text-muted);
+            margin-top: 0.35rem;
+        }
+
+        .embed-gate-copy strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .embed-frame-wrap {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .embed-frame-wrap iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* ========== PROFILE, SEASON GOAL & INTERACTIVE SPARKLINE ========== */
         .live-match-banner {
             display: flex;
             align-items: center;
@@ -387,47 +448,100 @@
             color: var(--semantic-loss);
         }
 
-        /* LP History */
-        .history-row {
-            display: grid;
-            grid-template-columns: auto 1fr auto;
-            align-items: center;
-            gap: 2rem;
+        /* Season Goal Bar */
+        .goal-block {
             padding: 1.75rem 0;
             border-bottom: 1px solid var(--border-subtle);
-        }
-
-        .history-meta {
             display: flex;
             flex-direction: column;
-            gap: 0.15rem;
+            gap: 0.65rem;
+        }
+
+        .goal-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .goal-title {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .goal-status {
+            font-size: var(--text-sm);
+            color: var(--text-muted);
+        }
+
+        .goal-track {
+            width: 100%;
+            height: 6px;
+            background-color: var(--bg-elevated);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .goal-fill {
+            height: 100%;
+            background-color: var(--accent-gold);
+            transition: width 240ms var(--ease-out);
+        }
+
+        /* Interactive LP History */
+        .history-block {
+            padding: 1.75rem 0;
+            border-bottom: 1px solid var(--border-subtle);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .history-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 1.5rem;
+            flex-wrap: wrap;
         }
 
         .history-title {
             font-weight: 600;
             color: var(--text-primary);
-            font-size: var(--text-body);
         }
 
-        .history-range {
+        .history-readout {
             font-size: var(--text-sm);
             color: var(--text-muted);
         }
 
-        .history-sparkline-wrap {
-            width: 100%;
-            min-width: 160px;
+        .history-readout strong {
+            color: var(--text-primary);
+            font-weight: 600;
         }
 
         .history-delta {
             font-weight: 700;
-            font-size: var(--text-body);
             white-space: nowrap;
         }
 
         .history-delta.positive { color: var(--semantic-win); }
         .history-delta.negative { color: var(--semantic-loss); }
         .history-delta.neutral { color: var(--text-muted); }
+
+        .history-sparkline-wrap {
+            width: 100%;
+            position: relative;
+        }
+
+        .history-svg {
+            width: 100%;
+            height: 76px;
+            display: block;
+            cursor: crosshair;
+            touch-action: pan-y;
+        }
 
         /* Mastery & Challenges */
         .profile-subgrid {
@@ -525,35 +639,43 @@
             white-space: nowrap;
         }
 
-        /* ========== MATCH HISTORY ========== */
+        /* ========== EXPANDABLE MATCH HISTORY ========== */
         .matches-list {
             display: flex;
             flex-direction: column;
-            gap: 1rem;
+            gap: 0.85rem;
         }
 
         .match-row {
             background-color: var(--bg-surface);
             border-left: 3px solid var(--text-muted);
-            padding: 1.25rem 1.5rem;
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
+            transition: background-color 180ms var(--ease-out);
         }
 
         .match-row.win { border-left-color: var(--semantic-win); }
         .match-row.loss { border-left-color: var(--semantic-loss); }
 
-        .match-main {
+        .match-summary {
+            list-style: none;
+            cursor: pointer;
+            padding: 1.15rem 1.5rem;
             display: grid;
-            grid-template-columns: auto minmax(150px, 1.1fr) auto auto auto;
+            grid-template-columns: auto minmax(150px, 1.1fr) auto auto auto auto;
             align-items: center;
-            gap: 1.5rem;
+            gap: 1.35rem;
+        }
+
+        .match-summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .match-summary:hover {
+            background-color: rgba(240, 234, 224, 0.025);
         }
 
         .match-champ {
-            width: 48px;
-            height: 48px;
+            width: 46px;
+            height: 46px;
             border-radius: 4px;
             border: 1px solid var(--border-gold);
             display: block;
@@ -573,13 +695,11 @@
         }
 
         .match-kda {
-            text-align: left;
-            min-width: 96px;
+            min-width: 94px;
         }
 
         .kda-numbers {
             font-weight: 700;
-            font-size: var(--text-body);
             color: var(--text-primary);
         }
 
@@ -589,17 +709,16 @@
 
         .match-metrics {
             display: flex;
-            gap: 1.5rem;
+            gap: 1.35rem;
         }
 
         .metric {
             display: flex;
             flex-direction: column;
-            min-width: 52px;
+            min-width: 50px;
         }
 
         .metric strong {
-            font-size: var(--text-body);
             font-weight: 600;
             color: var(--text-primary);
         }
@@ -616,20 +735,32 @@
         }
 
         .match-items img {
-            width: 28px;
-            height: 28px;
+            width: 26px;
+            height: 26px;
             border-radius: 3px;
             border: 1px solid var(--border-subtle);
             display: block;
         }
 
-        .match-footer {
+        .match-chevron {
+            font-size: var(--text-sm);
+            color: var(--text-muted);
+            transition: transform 180ms var(--ease-out), color 180ms var(--ease-out);
+            user-select: none;
+        }
+
+        .match-row[open] .match-chevron {
+            transform: rotate(180deg);
+            color: var(--accent-gold);
+        }
+
+        .match-details {
+            padding: 0.95rem 1.5rem 1.25rem;
+            border-top: 1px solid var(--border-subtle);
             display: grid;
             grid-template-columns: 1fr auto;
             align-items: center;
             gap: 1.5rem;
-            padding-top: 0.85rem;
-            border-top: 1px solid var(--border-subtle);
             font-size: var(--text-sm);
             color: var(--text-muted);
         }
@@ -638,11 +769,13 @@
             display: flex;
             align-items: center;
             gap: 0.75rem;
+            flex-wrap: wrap;
         }
 
         .team-bar {
             flex: 1;
-            max-width: 240px;
+            min-width: 110px;
+            max-width: 220px;
             height: 5px;
             background-color: rgba(217, 83, 95, 0.45);
             border-radius: 2px;
@@ -668,66 +801,7 @@
             font-weight: 500;
         }
 
-        /* ========== SCOUTING TOOL ========== */
-        .tool-layout {
-            display: grid;
-            grid-template-columns: 1.5fr 1fr;
-            gap: 3rem;
-            align-items: center;
-        }
-
-        .tool-copy p {
-            max-width: 62ch;
-            color: var(--text-primary);
-            margin-bottom: 1.25rem;
-        }
-
-        .tool-list {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 0.65rem;
-            max-width: 62ch;
-            margin-bottom: 1.25rem;
-        }
-
-        .tool-list li {
-            padding-left: 1.25rem;
-            position: relative;
-            color: var(--text-muted);
-        }
-
-        .tool-list li::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 0.65rem;
-            width: 6px;
-            height: 2px;
-            background-color: var(--accent-gold);
-        }
-
-        .tool-note {
-            font-size: var(--text-sm);
-            color: var(--text-muted);
-            max-width: 62ch;
-        }
-
-        .tool-action {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            gap: 0.75rem;
-            padding-left: 2.5rem;
-            border-left: 1px solid var(--border-subtle);
-        }
-
-        .tool-action p {
-            font-size: var(--text-sm);
-            color: var(--text-muted);
-        }
-
-        /* ========== CLIPS ========== */
+        /* ========== CLIPS + SHOW MORE ========== */
         .clips-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
@@ -806,6 +880,31 @@
             font-weight: 600;
         }
 
+        .clips-footer {
+            margin-top: 1.75rem;
+            display: flex;
+            justify-content: center;
+        }
+
+        .clips-toggle {
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid var(--border-gold);
+            color: var(--accent-gold);
+            font-family: var(--font-body);
+            font-size: var(--text-body);
+            font-weight: 600;
+            padding: 0.35rem 0.15rem;
+            cursor: pointer;
+            transition: color 180ms var(--ease-out), border-color 180ms var(--ease-out);
+        }
+
+        .clips-toggle:hover,
+        .clips-toggle:focus-visible {
+            color: var(--accent-gold-hover);
+            border-bottom-color: var(--accent-gold-hover);
+        }
+
         .skeleton-card {
             aspect-ratio: 9 / 16;
             border-radius: 6px;
@@ -817,6 +916,159 @@
             color: var(--text-muted);
             font-size: var(--text-sm);
             padding: 1rem 0;
+        }
+
+        /* ========== CREATOR PROFILE & SETUP ========== */
+        .creator-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.35fr;
+            gap: 3.5rem;
+            align-items: start;
+        }
+
+        .creator-bio p {
+            max-width: 58ch;
+            color: var(--text-primary);
+            margin-bottom: 1.1rem;
+        }
+
+        .creator-bio p:last-child {
+            margin-bottom: 0;
+            color: var(--text-muted);
+        }
+
+        .setup-list {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .setup-row {
+            display: grid;
+            grid-template-columns: 140px 1fr;
+            gap: 1.25rem;
+            padding: 0.9rem 0;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .setup-row:first-child {
+            padding-top: 0;
+        }
+
+        .setup-row:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .setup-label {
+            font-size: var(--text-sm);
+            font-weight: 600;
+            color: var(--accent-gold);
+        }
+
+        .setup-value {
+            font-size: var(--text-body);
+            color: var(--text-primary);
+        }
+
+        /* ========== SCOUTING TOOL ========== */
+        .tool-layout {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .tool-copy p {
+            max-width: 62ch;
+            color: var(--text-primary);
+            margin-bottom: 1.25rem;
+        }
+
+        .tool-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+            max-width: 62ch;
+            margin-bottom: 1.25rem;
+        }
+
+        .tool-list li {
+            padding-left: 1.25rem;
+            position: relative;
+            color: var(--text-muted);
+        }
+
+        .tool-list li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.65rem;
+            width: 6px;
+            height: 2px;
+            background-color: var(--accent-gold);
+        }
+
+        .tool-note {
+            font-size: var(--text-sm);
+            color: var(--text-muted);
+            max-width: 62ch;
+        }
+
+        .tool-action {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.75rem;
+            padding-left: 2.5rem;
+            border-left: 1px solid var(--border-subtle);
+        }
+
+        .tool-action p {
+            font-size: var(--text-sm);
+            color: var(--text-muted);
+        }
+
+        /* ========== CHANNELS / SOCIAL HUB ========== */
+        .channels-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.25rem;
+        }
+
+        .channel-link {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+            padding: 1.4rem 1.5rem;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            text-decoration: none;
+            transition: border-color 180ms var(--ease-out), transform 180ms var(--ease-out);
+        }
+
+        .channel-link:hover,
+        .channel-link:focus-visible {
+            border-color: var(--accent-gold);
+            transform: translateY(-3px);
+        }
+
+        .channel-name {
+            font-family: var(--font-display);
+            font-size: var(--text-body);
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .channel-handle {
+            font-size: var(--text-sm);
+            color: var(--accent-gold);
+        }
+
+        .channel-role {
+            font-size: var(--text-sm);
+            color: var(--text-muted);
+            margin-top: 0.2rem;
         }
 
         /* ========== FOOTER ========== */
@@ -864,8 +1116,8 @@
                 grid-template-columns: 1fr;
                 gap: 2rem;
             }
-            .match-main {
-                grid-template-columns: auto 1fr;
+            .match-summary {
+                grid-template-columns: auto 1fr auto;
                 gap: 1rem;
             }
             .match-kda,
@@ -874,9 +1126,13 @@
                 grid-column: 1 / -1;
                 justify-self: start;
             }
-            .match-footer {
+            .match-details {
                 grid-template-columns: 1fr;
                 gap: 0.75rem;
+            }
+            .creator-grid {
+                grid-template-columns: 1fr;
+                gap: 2.25rem;
             }
             .tool-layout {
                 grid-template-columns: 1fr;
@@ -888,6 +1144,9 @@
                 padding-top: 1.5rem;
                 border-top: 1px solid var(--border-subtle);
             }
+            .channels-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
         }
 
         @media (max-width: 640px) {
@@ -895,7 +1154,7 @@
                 padding: 1rem 1.25rem;
             }
             .nav-links {
-                gap: 1rem;
+                gap: 0.9rem;
             }
             .hero {
                 min-height: 68dvh;
@@ -904,16 +1163,19 @@
             .section {
                 padding: 3.25rem 1.25rem;
             }
-            .history-row {
-                grid-template-columns: 1fr;
-                gap: 1rem;
-            }
             .mastery-list {
                 grid-template-columns: 1fr;
+            }
+            .setup-row {
+                grid-template-columns: 1fr;
+                gap: 0.25rem;
             }
             .clips-grid {
                 grid-template-columns: repeat(2, 1fr);
                 gap: 0.85rem;
+            }
+            .channels-grid {
+                grid-template-columns: 1fr;
             }
             .footer {
                 padding: 2rem 1.25rem 2.75rem;
@@ -928,8 +1190,13 @@
             .nav-links a,
             .btn-primary,
             .section-meta,
+            .goal-fill,
+            .match-row,
+            .match-chevron,
             .clip-card,
             .clip-thumb,
+            .clips-toggle,
+            .channel-link,
             .footer-links a {
                 transition: none !important;
             }
@@ -944,8 +1211,9 @@
                 <ul class="nav-links">
                     <li><a href="#profile">Profil</a></li>
                     <li><a href="#matches">Matches</a></li>
-                    <li><a href="#tools">Scouting</a></li>
                     <li><a href="#clips">Clips</a></li>
+                    <li><a href="#setup">Setup</a></li>
+                    <li><a href="#socials">Kanäle</a></li>
                 </ul>
             </nav>
         </div>
@@ -957,7 +1225,7 @@
             <div class="hero-scrim" aria-hidden="true"></div>
             <div class="hero-inner">
                 <h1>WFLM PWNED</h1>
-                <p class="hero-copy">League of Legends auf Emerald-Niveau. Ranked-Grind live auf Twitch, ausgewählte Plays als Shorts auf YouTube.</p>
+                <p class="hero-copy">League of Legends auf Emerald-Niveau. Ranked-Grind live auf Twitch, ausgewählte Plays als Shorts auf YouTube, TikTok und Instagram.</p>
                 <div class="hero-actions">
                     <a href="https://twitch.tv/palkoli" target="_blank" rel="noopener noreferrer" class="btn-primary">
                         Auf Twitch zuschauen
@@ -970,6 +1238,24 @@
             </div>
         </section>
 
+        <!-- 2-KLICK TWITCH EMBED (NUR SICHTBAR WENN LIVE) -->
+        <section class="section" id="liveEmbedSection" hidden>
+            <div class="section-head">
+                <h2>Livestream direkt ansehen</h2>
+                <span class="section-meta" id="liveEmbedMeta">Twitch-Übertragung aktiv</span>
+            </div>
+            <div id="liveEmbedContainer">
+                <div class="embed-gate">
+                    <div class="embed-gate-copy">
+                        <strong>Datenschutzhinweis zum Twitch-Player</strong>
+                        <p>Beim Laden des Players wird eine direkte Verbindung zu Servern von Twitch Interactive, Inc. hergestellt. Dabei werden deine IP-Adresse sowie technische Nutzungsdaten übertragen.</p>
+                    </div>
+                    <button type="button" class="btn-primary" id="loadTwitchBtn">Twitch-Player laden</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SUMMONER PROFIL, SEASON-ZIEL & INTERAKTIVER LP-VERLAUF -->
         <section class="section" id="profile">
             <div class="section-head">
                 <h2>Summoner Profil</h2>
@@ -979,7 +1265,16 @@
             <div class="profile-grid" id="profilePanel">
                 <p class="placeholder-text">Profil-Daten werden geladen...</p>
             </div>
-            <div class="history-row" id="historyPanel" hidden></div>
+            <div class="goal-block" id="seasonGoalBlock" hidden>
+                <div class="goal-head">
+                    <span class="goal-title">Season-Ziel: Diamond 4</span>
+                    <span class="goal-status tabular" id="seasonGoalText"></span>
+                </div>
+                <div class="goal-track" role="progressbar" aria-label="Fortschritt zum Season-Ziel Diamond 4" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="seasonGoalBar">
+                    <div class="goal-fill" id="seasonGoalFill" style="width: 0%;"></div>
+                </div>
+            </div>
+            <div class="history-block" id="historyPanel" hidden></div>
             <div class="profile-subgrid">
                 <div>
                     <h3 class="sub-heading">Meistgespielte Champions</h3>
@@ -991,16 +1286,62 @@
             </div>
         </section>
 
+        <!-- AUFKLAPPBARE MATCH-HISTORIE -->
         <section class="section" id="matches">
             <div class="section-head">
                 <h2>Letzte Spiele</h2>
-                <span class="section-meta">Aktuelle Ranked Solo/Duo Partien mit Team-Vergleich und Objectives</span>
+                <span class="section-meta">Klicke auf eine Partie für Team-Vergleich und Objectives</span>
             </div>
             <div class="matches-list" id="matchesList">
                 <p class="placeholder-text">Match-Daten werden geladen...</p>
             </div>
         </section>
 
+        <!-- HIGHLIGHT CLIPS MIT MEHR-ANZEIGEN -->
+        <section class="section" id="clips">
+            <div class="section-head">
+                <h2>Highlight Clips</h2>
+                <a href="https://www.youtube.com/@WFLMPwned/shorts" target="_blank" rel="noopener noreferrer" class="section-meta">Alle Shorts auf YouTube ansehen</a>
+            </div>
+            <div class="clips-grid" id="clipsContainer"></div>
+            <div class="clips-footer" id="clipsFooter" hidden>
+                <button type="button" class="clips-toggle" id="clipsToggleBtn"></button>
+            </div>
+        </section>
+
+        <!-- CREATOR-PROFIL & SETUP -->
+        <section class="section" id="setup">
+            <div class="section-head">
+                <h2>Über WFLM PWNED &amp; Setup</h2>
+                <span class="section-meta">Rollen, Spielstil und verwendete Hardware</span>
+            </div>
+            <div class="creator-grid">
+                <div class="creator-bio">
+                    <p>Hinter WFLM PWNED steckt Oliver aus Österreich. Auf EUW liegt der Fokus auf Ranked Solo/Duo im Emerald-Bereich, hauptsächlich in den Rollen ADC und Jungle mit Champions wie Ashe, Cho'Gath, Teemo, Warwick und Thresh.</p>
+                    <p>Im Stream stehen sauberes Macro-Play, ruhige Analyse einzelner Fights und direkte Interaktion mit dem Chat im Mittelpunkt. Die besten Szenen aus den Ranked-Sessions erscheinen kurz darauf als vertikale Clips auf YouTube Shorts, TikTok und Instagram.</p>
+                </div>
+                <dl class="setup-list">
+                    <div class="setup-row">
+                        <dt class="setup-label">Gaming-PC</dt>
+                        <dd class="setup-value">AMD Ryzen 5 7500F, PowerColor Radeon RX 7700 XT, GIGABYTE B650 Eagle AX, 32 GB DDR5-6000, Lian Li LANCOOL 216X</dd>
+                    </div>
+                    <div class="setup-row">
+                        <dt class="setup-label">Display</dt>
+                        <dd class="setup-value">Lenovo Legion 27Q-10 (27 Zoll, WQHD, 240 Hz) im Triple-Monitor-Setup</dd>
+                    </div>
+                    <div class="setup-row">
+                        <dt class="setup-label">Audio &amp; Kamera</dt>
+                        <dd class="setup-value">Elgato Wave:3 über Wave Link, Beyerdynamic DT 990 Pro (250 Ohm) am FiiO K11 DAC/Amp, Razer Kiyo</dd>
+                    </div>
+                    <div class="setup-row">
+                        <dt class="setup-label">Software</dt>
+                        <dd class="setup-value">OBS Studio, DaVinci Resolve und Porofessor</dd>
+                    </div>
+                </dl>
+            </div>
+        </section>
+
+        <!-- SCOUTING TOOL -->
         <section class="section" id="tools">
             <div class="section-head">
                 <h2>Scouting im Spiel mit Porofessor</h2>
@@ -1025,20 +1366,45 @@
             </div>
         </section>
 
-        <section class="section" id="clips">
+        <!-- ALLE KANÄLE -->
+        <section class="section" id="socials">
             <div class="section-head">
-                <h2>Highlight Clips</h2>
-                <a href="https://youtube.com/@WFLMPwned/shorts" target="_blank" rel="noopener noreferrer" class="section-meta">Alle Shorts auf YouTube ansehen</a>
+                <h2>Kanäle &amp; Community</h2>
+                <span class="section-meta">Alle Plattformen von WFLM PWNED</span>
             </div>
-            <div class="clips-grid" id="clipsContainer"></div>
+            <div class="channels-grid">
+                <a href="https://twitch.tv/palkoli" target="_blank" rel="noopener noreferrer" class="channel-link">
+                    <span class="channel-name">Twitch</span>
+                    <span class="channel-handle">twitch.tv/palkoli</span>
+                    <span class="channel-role">Ranked-Livestreams</span>
+                </a>
+                <a href="https://www.youtube.com/@WFLMPwned" target="_blank" rel="noopener noreferrer" class="channel-link">
+                    <span class="channel-name">YouTube</span>
+                    <span class="channel-handle">@WFLMPwned</span>
+                    <span class="channel-role">Shorts &amp; Gameplay</span>
+                </a>
+                <a href="https://www.tiktok.com/@wflmpwned" target="_blank" rel="noopener noreferrer" class="channel-link">
+                    <span class="channel-name">TikTok</span>
+                    <span class="channel-handle">@wflmpwned</span>
+                    <span class="channel-role">Kurze Highlights</span>
+                </a>
+                <a href="https://www.instagram.com/wflm_pwned" target="_blank" rel="noopener noreferrer" class="channel-link">
+                    <span class="channel-name">Instagram</span>
+                    <span class="channel-handle">@wflm_pwned</span>
+                    <span class="channel-role">Reels &amp; Updates</span>
+                </a>
+            </div>
         </section>
     </main>
 
-    <footer class="footer" id="socials">
+    <footer class="footer">
         <p>&copy; 2026 WFLM PWNED</p>
         <div class="footer-links">
             <a href="https://twitch.tv/palkoli" target="_blank" rel="noopener noreferrer">Twitch</a>
-            <a href="https://youtube.com/@WFLMPwned" target="_blank" rel="noopener noreferrer">YouTube</a>
+            <a href="https://www.youtube.com/@WFLMPwned" target="_blank" rel="noopener noreferrer">YouTube</a>
+            <a href="https://www.tiktok.com/@wflmpwned" target="_blank" rel="noopener noreferrer">TikTok</a>
+            <a href="https://www.instagram.com/wflm_pwned" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="impressum.html">Impressum</a>
             <a href="datenschutz.html">Datenschutz</a>
         </div>
     </footer>
@@ -1057,7 +1423,9 @@
             return div.innerHTML;
         }
 
-        // ===== STREAM STATUS =====
+        // ===== STREAM STATUS + 2-KLICK TWITCH EMBED =====
+        let twitchPlayerLoaded = false;
+
         async function loadStreamStatus() {
             try {
                 const response = await fetch('status.json', { cache: 'no-cache' });
@@ -1074,6 +1442,8 @@
             const streamStatus = document.getElementById('streamStatus');
             const streamState = document.getElementById('streamState');
             const streamDetail = document.getElementById('streamDetail');
+            const embedSection = document.getElementById('liveEmbedSection');
+            const embedMeta = document.getElementById('liveEmbedMeta');
 
             if (isLive) {
                 streamStatus.classList.add('live');
@@ -1082,15 +1452,75 @@
                 if (data.title) parts.push(data.title);
                 if (data.viewers != null) parts.push(`${data.viewers} Zuschauer`);
                 if (data.uptime) parts.push(`seit ${data.uptime}`);
-                streamDetail.textContent = parts.join(' · ') || 'League of Legends';
+                const summary = parts.join(' · ') || 'League of Legends';
+                streamDetail.textContent = summary;
+                embedMeta.textContent = summary;
+                embedSection.hidden = false;
             } else {
                 streamStatus.classList.remove('live');
                 streamState.textContent = 'Offline';
                 streamDetail.textContent = 'Aktuell kein Stream aktiv';
+                embedSection.hidden = true;
             }
         }
 
-        // ===== SUMMONER PROFILE =====
+        document.getElementById('loadTwitchBtn').addEventListener('click', () => {
+            if (twitchPlayerLoaded) return;
+            twitchPlayerLoaded = true;
+            const host = window.location.hostname || 'wflm-pwned.github.io';
+            const parents = Array.from(new Set([host, 'wflm-pwned.github.io']))
+                .map(p => `parent=${encodeURIComponent(p)}`)
+                .join('&');
+            const container = document.getElementById('liveEmbedContainer');
+            container.innerHTML = `
+                <div class="embed-frame-wrap">
+                    <iframe
+                        src="https://player.twitch.tv/?channel=palkoli&${parents}&muted=false"
+                        title="Twitch Livestream von WFLM PWNED"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            `;
+        });
+
+        // ===== RANK MATH (TIER + RANK + LP) =====
+        const TIER_BASE_LP = {
+            iron: 0,
+            bronze: 400,
+            silver: 800,
+            gold: 1200,
+            platinum: 1600,
+            emerald: 2000,
+            diamond: 2400,
+            master: 2800,
+            grandmaster: 2800,
+            challenger: 2800
+        };
+
+        const RANK_OFFSET_LP = {
+            '4': 0, 'iv': 0,
+            '3': 100, 'iii': 100,
+            '2': 200, 'ii': 200,
+            '1': 300, 'i': 300,
+            '': 0
+        };
+
+        function entryToAbsoluteLp(entry) {
+            const tierKey = String(entry.tier || '').toLowerCase();
+            const rankKey = String(entry.rank || '').toLowerCase();
+            const base = TIER_BASE_LP[tierKey] ?? 0;
+            const offset = ['master', 'grandmaster', 'challenger'].includes(tierKey)
+                ? 0
+                : (RANK_OFFSET_LP[rankKey] ?? 0);
+            return base + offset + (Number(entry.leaguePoints) || 0);
+        }
+
+        function formatRankShort(entry) {
+            const tierRank = [entry.tier, entry.rank].filter(Boolean).join(' ');
+            return `${tierRank}, ${Number(entry.leaguePoints) || 0} LP`;
+        }
+
+        // ===== SUMMONER PROFILE & SEASON GOAL =====
         async function loadProfileStats() {
             try {
                 const response = await fetch('profile.json', { cache: 'no-cache' });
@@ -1104,6 +1534,31 @@
             }
         }
 
+        function renderSeasonGoal(data) {
+            const block = document.getElementById('seasonGoalBlock');
+            const textEl = document.getElementById('seasonGoalText');
+            const barEl = document.getElementById('seasonGoalBar');
+            const fillEl = document.getElementById('seasonGoalFill');
+
+            if (!data.tier || String(data.tier).toLowerCase() === 'unranked') {
+                block.hidden = true;
+                return;
+            }
+
+            const startLp = 2000;  // Emerald 4, 0 LP
+            const targetLp = 2400; // Diamond 4, 0 LP
+            const currentLp = entryToAbsoluteLp(data);
+            const remaining = Math.max(0, targetLp - currentLp);
+            const pct = Math.max(0, Math.min(100, Math.round(((currentLp - startLp) / (targetLp - startLp)) * 100)));
+
+            textEl.textContent = remaining === 0
+                ? 'Ziel erreicht'
+                : `Noch ${remaining} LP bis Diamond 4 (${pct} % ab Emerald 4)`;
+            barEl.setAttribute('aria-valuenow', String(pct));
+            fillEl.style.width = `${pct}%`;
+            block.hidden = false;
+        }
+
         function renderProfileStats(data) {
             const wins = Number(data.wins) || 0;
             const losses = Number(data.losses) || 0;
@@ -1113,8 +1568,7 @@
             const tierLabel = [data.tier, data.rank].filter(Boolean).join(' ') || 'Unranked';
             const lpLabel = data.leaguePoints != null ? `${data.leaguePoints} LP · Ranked Solo/Duo` : 'Ranked Solo/Duo';
 
-            const updatedEl = document.getElementById('profileUpdated');
-            updatedEl.textContent = data.lastUpdate ? `Stand: ${data.lastUpdate}` : '';
+            document.getElementById('profileUpdated').textContent = data.lastUpdate ? `Stand: ${data.lastUpdate}` : '';
 
             document.getElementById('profilePanel').innerHTML = `
                 <div class="rank-summary">
@@ -1143,6 +1597,7 @@
                 </div>
             `;
 
+            renderSeasonGoal(data);
             renderMastery(data.topChampions);
             renderLiveMatch(data.liveGame);
             renderChallenges(data.challenges);
@@ -1210,41 +1665,12 @@
             panel.hidden = false;
         }
 
-        // ===== RANK HISTORY (TIER + RANK + LP CORRECTED) =====
-        const TIER_BASE_LP = {
-            iron: 0,
-            bronze: 400,
-            silver: 800,
-            gold: 1200,
-            platinum: 1600,
-            emerald: 2000,
-            diamond: 2400,
-            master: 2800,
-            grandmaster: 2800,
-            challenger: 2800
-        };
-
-        const RANK_OFFSET_LP = {
-            '4': 0, 'iv': 0,
-            '3': 100, 'iii': 100,
-            '2': 200, 'ii': 200,
-            '1': 300, 'i': 300,
-            '': 0
-        };
-
-        function entryToAbsoluteLp(entry) {
-            const tierKey = String(entry.tier || '').toLowerCase();
-            const rankKey = String(entry.rank || '').toLowerCase();
-            const base = TIER_BASE_LP[tierKey] ?? 0;
-            const offset = ['master', 'grandmaster', 'challenger'].includes(tierKey)
-                ? 0
-                : (RANK_OFFSET_LP[rankKey] ?? 0);
-            return base + offset + (Number(entry.leaguePoints) || 0);
-        }
-
-        function formatRankShort(entry) {
-            const tierRank = [entry.tier, entry.rank].filter(Boolean).join(' ');
-            return `${tierRank}, ${Number(entry.leaguePoints) || 0} LP`;
+        // ===== INTERACTIVE LP-SPARKLINE =====
+        function formatHistoryDate(ts) {
+            if (!ts) return '';
+            const d = new Date(ts);
+            if (isNaN(d)) return ts;
+            return d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
         }
 
         async function loadRankHistory() {
@@ -1270,31 +1696,38 @@
             const min = Math.min(...points);
             const max = Math.max(...points);
             const range = max - min || 1;
-            const width = 420;
-            const height = 44;
+            const width = 900;
+            const height = 76;
+            const padY = 10;
             const step = width / (points.length - 1);
 
-            const coords = points.map((p, i) => {
-                const x = i * step;
-                const y = height - ((p - min) / range) * (height - 8) - 4;
-                return `${x.toFixed(1)},${y.toFixed(1)}`;
-            });
+            const coords = points.map((p, i) => ({
+                x: Number((i * step).toFixed(1)),
+                y: Number((height - ((p - min) / range) * (height - padY * 2) - padY).toFixed(1))
+            }));
 
-            const linePath = 'M' + coords.join(' L');
+            const linePath = 'M' + coords.map(c => `${c.x},${c.y}`).join(' L');
             const areaPath = `${linePath} L${width},${height} L0,${height} Z`;
-            const lastCoord = coords[coords.length - 1].split(',');
+            const last = coords[coords.length - 1];
             const delta = points[points.length - 1] - points[0];
             const deltaClass = delta > 0 ? 'positive' : delta < 0 ? 'negative' : 'neutral';
             const deltaText = delta > 0 ? `+${delta} LP` : delta < 0 ? `${delta} LP` : '0 LP';
-            const rangeText = `${formatRankShort(history[0])} bis ${formatRankShort(history[history.length - 1])}`;
+
+            const defaultReadout = (idx) => {
+                const entry = history[idx];
+                const dateStr = formatHistoryDate(entry.timestamp);
+                const wlStr = entry.wins != null && entry.losses != null ? ` · ${entry.wins}W / ${entry.losses}L` : '';
+                return `<strong>${escapeHtml(formatRankShort(entry))}</strong> · ${escapeHtml(dateStr)}${escapeHtml(wlStr)}`;
+            };
 
             panel.innerHTML = `
-                <div class="history-meta">
-                    <span class="history-title">LP-Verlauf</span>
-                    <span class="history-range tabular">${escapeHtml(rangeText)}</span>
+                <div class="history-top">
+                    <span class="history-title">LP-Verlauf (interaktiv)</span>
+                    <span class="history-readout tabular" id="sparkReadout">${defaultReadout(history.length - 1)}</span>
+                    <span class="history-delta tabular ${deltaClass}">${deltaText} gesamt</span>
                 </div>
                 <div class="history-sparkline-wrap">
-                    <svg viewBox="0 0 ${width} ${height}" preserveAspectRatio="none" style="width:100%; height:${height}px; display:block;" role="img" aria-label="LP-Verlauf von ${escapeHtml(rangeText)}">
+                    <svg class="history-svg" id="sparkSvg" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none" role="img" aria-label="Interaktiver LP-Verlauf">
                         <defs>
                             <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
                                 <stop offset="0%" stop-color="#C8A24B" stop-opacity="0.28"/>
@@ -1302,16 +1735,44 @@
                             </linearGradient>
                         </defs>
                         <path d="${areaPath}" fill="url(#sparkFill)"/>
-                        <path d="${linePath}" fill="none" stroke="#C8A24B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        <circle cx="${lastCoord[0]}" cy="${lastCoord[1]}" r="3.5" fill="#C8A24B"/>
+                        <path d="${linePath}" fill="none" stroke="#C8A24B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <line id="sparkGuide" x1="${last.x}" y1="0" x2="${last.x}" y2="${height}" stroke="rgba(240,234,224,0.22)" stroke-width="1" stroke-dasharray="3 3"/>
+                        <circle id="sparkDot" cx="${last.x}" cy="${last.y}" r="4.5" fill="#C8A24B" stroke="#080B10" stroke-width="2"/>
                     </svg>
                 </div>
-                <div class="history-delta tabular ${deltaClass}">${deltaText}</div>
             `;
+
+            const svg = document.getElementById('sparkSvg');
+            const readout = document.getElementById('sparkReadout');
+            const guide = document.getElementById('sparkGuide');
+            const dot = document.getElementById('sparkDot');
+
+            function selectIndex(idx) {
+                const clamped = Math.max(0, Math.min(history.length - 1, idx));
+                const pt = coords[clamped];
+                guide.setAttribute('x1', pt.x);
+                guide.setAttribute('x2', pt.x);
+                dot.setAttribute('cx', pt.x);
+                dot.setAttribute('cy', pt.y);
+                readout.innerHTML = defaultReadout(clamped);
+            }
+
+            function handlePointer(evt) {
+                const rect = svg.getBoundingClientRect();
+                if (!rect.width) return;
+                const relX = Math.max(0, Math.min(1, (evt.clientX - rect.left) / rect.width));
+                const idx = Math.round(relX * (history.length - 1));
+                selectIndex(idx);
+            }
+
+            svg.addEventListener('pointermove', handlePointer);
+            svg.addEventListener('pointerdown', handlePointer);
+            svg.addEventListener('pointerleave', () => selectIndex(history.length - 1));
+
             panel.hidden = false;
         }
 
-        // ===== MATCH HISTORY =====
+        // ===== EXPANDABLE MATCH HISTORY =====
         function formatK(n) {
             n = Number(n) || 0;
             return n >= 1000 ? (n / 1000).toFixed(1) + 'k' : String(n);
@@ -1356,8 +1817,8 @@
             const fillPct = totalKills > 0 ? (teamKills / totalKills) * 100 : 50;
 
             return `
-                <article class="match-row ${resultClass}">
-                    <div class="match-main">
+                <details class="match-row ${resultClass}">
+                    <summary class="match-summary">
                         <img class="match-champ" src="${escapeHtml(m.championImage || '')}" alt="${escapeHtml(m.champion)}" loading="lazy" onerror="this.style.visibility='hidden'">
                         <div>
                             <div class="match-outcome">${resultText} · ${escapeHtml(m.champion || '')}</div>
@@ -1374,8 +1835,9 @@
                             <div class="metric"><strong>${m.visionScore ?? '0'}</strong><span>Vision</span></div>
                         </div>
                         <div class="match-items">${itemsHtml}</div>
-                    </div>
-                    <div class="match-footer tabular">
+                        <span class="match-chevron" aria-hidden="true">▾</span>
+                    </summary>
+                    <div class="match-details tabular">
                         <div class="team-kills">
                             <span class="team-mine">${teamKills}</span>
                             <div class="team-bar" aria-hidden="true"><div class="team-bar-fill" style="width: ${fillPct.toFixed(1)}%;"></div></div>
@@ -1387,7 +1849,7 @@
                             <span><strong>Gegner:</strong> ${escapeHtml(formatObjectivesText(m.enemyTeam?.objectives))}</span>
                         </div>
                     </div>
-                </article>
+                </details>
             `;
         }
 
@@ -1400,7 +1862,11 @@
             container.innerHTML = matches.map(renderMatchCard).join('');
         }
 
-        // ===== CLIPS =====
+        // ===== CLIPS WITH LIMIT + SHOW MORE =====
+        const INITIAL_CLIP_COUNT = 8;
+        let allClips = [];
+        let clipsExpanded = false;
+
         function renderClipSkeletons(count) {
             const container = document.getElementById('clipsContainer');
             container.innerHTML = Array.from({ length: count })
@@ -1420,7 +1886,8 @@
                 const response = await fetch('clips.json', { cache: 'no-cache' });
                 if (!response.ok) throw new Error('Clips nicht gefunden');
                 const data = await response.json();
-                renderClips(data.clips);
+                allClips = Array.isArray(data.clips) ? data.clips : [];
+                renderClips();
             } catch (error) {
                 console.error('Error loading clips:', error);
                 document.getElementById('clipsContainer').innerHTML =
@@ -1428,14 +1895,20 @@
             }
         }
 
-        function renderClips(clips) {
+        function renderClips() {
             const container = document.getElementById('clipsContainer');
+            const footer = document.getElementById('clipsFooter');
+            const toggleBtn = document.getElementById('clipsToggleBtn');
             container.innerHTML = '';
-            if (!Array.isArray(clips) || clips.length === 0) {
+
+            if (allClips.length === 0) {
                 container.innerHTML = '<p class="placeholder-text">Noch keine Clips vorhanden.</p>';
+                footer.hidden = true;
                 return;
             }
-            clips.forEach(clip => {
+
+            const visibleClips = clipsExpanded ? allClips : allClips.slice(0, INITIAL_CLIP_COUNT);
+            visibleClips.forEach(clip => {
                 const link = document.createElement('a');
                 link.className = 'clip-card';
                 link.href = clip.url;
@@ -1458,7 +1931,21 @@
                 `;
                 container.appendChild(link);
             });
+
+            if (allClips.length > INITIAL_CLIP_COUNT) {
+                footer.hidden = false;
+                toggleBtn.textContent = clipsExpanded
+                    ? 'Weniger Clips anzeigen'
+                    : `Alle ${allClips.length} Clips anzeigen`;
+            } else {
+                footer.hidden = true;
+            }
         }
+
+        document.getElementById('clipsToggleBtn').addEventListener('click', () => {
+            clipsExpanded = !clipsExpanded;
+            renderClips();
+        });
 
         loadClips();
         loadStreamStatus();

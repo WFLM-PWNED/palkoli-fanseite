@@ -4,13 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Datenschutzerklärung | WFLM PWNED</title>
+    <meta name="theme-color" content="#080B10">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg-void: #080B10;
-            --bg-surface: #10151F;
             --text-primary: #F0EAE0;
             --text-muted: #9BA3B0;
             --accent-gold: #C8A24B;
@@ -26,11 +27,7 @@
             --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             background-color: var(--bg-void);
@@ -80,10 +77,7 @@
             transition: color 180ms var(--ease-out);
         }
 
-        .back-link:hover,
-        .back-link:focus-visible {
-            color: var(--accent-gold);
-        }
+        .back-link:hover, .back-link:focus-visible { color: var(--accent-gold); }
 
         main {
             max-width: 820px;
@@ -121,21 +115,9 @@
             margin-bottom: 0.75rem;
         }
 
-        p {
-            max-width: 65ch;
-            margin-bottom: 1rem;
-            color: var(--text-primary);
-        }
-
-        ul {
-            max-width: 65ch;
-            margin: 0.5rem 0 1.25rem 1.35rem;
-            color: var(--text-primary);
-        }
-
-        li {
-            margin-bottom: 0.45rem;
-        }
+        p { max-width: 65ch; margin-bottom: 1rem; color: var(--text-primary); }
+        ul { max-width: 65ch; margin: 0.5rem 0 1.25rem 1.35rem; color: var(--text-primary); }
+        li { margin-bottom: 0.45rem; }
 
         a {
             color: var(--accent-gold);
@@ -144,15 +126,8 @@
             transition: color 180ms var(--ease-out);
         }
 
-        a:hover,
-        a:focus-visible {
-            color: var(--accent-gold-hover);
-        }
-
-        code {
-            font-size: var(--text-sm);
-            color: var(--text-muted);
-        }
+        a:hover, a:focus-visible { color: var(--accent-gold-hover); }
+        code { font-size: var(--text-sm); color: var(--text-muted); }
 
         .footer {
             max-width: 820px;
@@ -163,36 +138,23 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            flex-wrap: wrap;
             gap: 1rem;
             font-size: var(--text-sm);
             color: var(--text-muted);
         }
 
-        .footer a {
-            color: var(--text-muted);
-            text-decoration: none;
-        }
-
-        .footer a:hover {
-            color: var(--accent-gold);
-        }
+        .footer-links { display: flex; gap: 1.5rem; }
+        .footer a { color: var(--text-muted); text-decoration: none; }
+        .footer a:hover { color: var(--accent-gold); }
 
         @media (max-width: 600px) {
-            .navbar,
-            main,
-            .footer {
-                padding-left: 1.25rem;
-                padding-right: 1.25rem;
-            }
-            main {
-                margin-top: 2.5rem;
-            }
+            .navbar, main, .footer { padding-left: 1.25rem; padding-right: 1.25rem; }
+            main { margin-top: 2.5rem; }
         }
 
         @media (prefers-reduced-motion: reduce) {
-            a, .back-link {
-                transition: none !important;
-            }
+            a, .back-link { transition: none !important; }
         }
     </style>
 </head>
@@ -223,7 +185,7 @@
                 Der Schutz deiner persönlichen Daten ist uns ein wichtiges Anliegen. Diese Website ist eine rein
                 informatorische Fanseite ohne Benutzerkonten, Kontaktformulare, Kommentarfunktionen, eigene Cookies
                 oder Analyse- bzw. Tracking-Tools. Personenbezogene Daten werden nur verarbeitet, soweit dies zur technischen
-                Bereitstellung dieser Website erforderlich ist.
+                Bereitstellung dieser Website erforderlich ist oder du eine optionale Funktion aktiv auslöst.
             </p>
 
             <h2>3. Hosting über GitHub Pages</h2>
@@ -277,15 +239,26 @@
                 Website ausgeliefert. Dein Browser stellt hierfür keine direkte Verbindung zu den APIs von Riot Games oder Twitch her.
             </p>
 
-            <h2>5. Externe Links und Empfehlungslinks (Affiliate/Referral)</h2>
+            <h2>5. Optionaler Twitch-Player (2-Klick-Lösung)</h2>
             <p>
-                Diese Website enthält Links zu externen Plattformen wie <strong>Twitch</strong> und <strong>YouTube</strong>
-                sowie einen Empfehlungslink zu <strong>Porofessor</strong> (inkl. Referrer-Kennung). Erst wenn du einen
-                dieser Links aktiv anklickst, verlässt du diese Website und es gelten die Datenschutzbestimmungen des
-                jeweiligen Anbieters.
+                Wenn ein Livestream aktiv ist, bietet die Startseite die Möglichkeit, den eingebetteten Videoplayer von
+                <strong>Twitch</strong> (Twitch Interactive, Inc., 350 Bush Street, 2nd Floor, San Francisco, CA 94104, USA)
+                zu laden. Der Player wird erst nach deinem ausdrücklichen Klick auf „Twitch-Player laden“ aktiviert
+                (Rechtsgrundlage: <strong>Art. 6 Abs. 1 lit. a DSGVO</strong>, Einwilligung). Erst ab diesem Zeitpunkt baut
+                dein Browser eine Verbindung zu Twitch auf, wobei deine IP-Adresse und technische Nutzungsdaten übertragen
+                sowie Cookies durch Twitch gesetzt werden können
+                (<a href="https://www.twitch.tv/p/de-de/legal/privacy-notice/" target="_blank" rel="noopener noreferrer">Datenschutzhinweis Twitch</a>).
             </p>
 
-            <h2>6. Interne Nutzung der YouTube Data API</h2>
+            <h2>6. Externe Links und Empfehlungslinks (Affiliate/Referral)</h2>
+            <p>
+                Diese Website enthält Links zu externen Plattformen wie <strong>Twitch</strong>, <strong>YouTube</strong>,
+                <strong>TikTok</strong> und <strong>Instagram</strong> sowie einen Empfehlungslink zu <strong>Porofessor</strong>
+                (inkl. Referrer-Kennung). Erst wenn du einen dieser Links aktiv anklickst, verlässt du diese Website und es gelten
+                die Datenschutzbestimmungen des jeweiligen Anbieters.
+            </p>
+
+            <h2>7. Interne Nutzung der YouTube Data API</h2>
             <p>
                 Der Betreiber dieser Website nutzt für die eigene Kanalverwaltung ein privates Upload-Skript
                 („LOL YouTube Shorts“), das über die YouTube Data API v3 ausschließlich eigene Gameplay-Videos auf den
@@ -295,7 +268,7 @@
                 sowie die <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google-Datenschutzerklärung</a>.
             </p>
 
-            <h2>7. Deine Rechte (Betroffenenrechte)</h2>
+            <h2>8. Deine Rechte (Betroffenenrechte)</h2>
             <p>Dir stehen gemäß DSGVO grundsätzlich folgende Rechte zu:</p>
             <ul>
                 <li>Recht auf Auskunft (Art. 15 DSGVO)</li>
@@ -315,7 +288,10 @@
 
     <footer class="footer">
         <span>&copy; 2026 WFLM PWNED</span>
-        <a href="index.html">Startseite</a>
+        <div class="footer-links">
+            <a href="index.html">Startseite</a>
+            <a href="impressum.html">Impressum</a>
+        </div>
     </footer>
 </body>
 </html>
