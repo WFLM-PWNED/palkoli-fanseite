@@ -15,7 +15,7 @@
     {
       "matchId": "EUW1_8068762153",
       "champion": "Sion",
-      "championImage": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/champion/Sion.png",
+      "championImage": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Sion.png",
       "championSplash": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Sion_0.jpg",
       "role": "Jungle",
       "win": false,
@@ -33,13 +33,13 @@
       "damageDealt": 61224,
       "visionScore": 64,
       "items": [
-        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/3068.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/2502.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/4401.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/3111.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/6665.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/3075.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/3364.png"
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3068.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/2502.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/4401.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3111.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6665.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3075.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3364.png"
       ],
       "team": {
         "kills": 79,
@@ -99,7 +99,7 @@
     {
       "matchId": "EUW1_8068741910",
       "champion": "Sion",
-      "championImage": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/champion/Sion.png",
+      "championImage": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Sion.png",
       "championSplash": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Sion_0.jpg",
       "role": "Jungle",
       "win": true,
@@ -117,12 +117,12 @@
       "damageDealt": 20270,
       "visionScore": 44,
       "items": [
-        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/3068.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/3047.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/3075.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/2502.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/3084.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/3364.png"
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3068.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3047.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3075.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/2502.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3084.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3364.png"
       ],
       "team": {
         "kills": 34,
@@ -182,7 +182,7 @@
     {
       "matchId": "EUW1_8068695715",
       "champion": "Teemo",
-      "championImage": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/champion/Teemo.png",
+      "championImage": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Teemo.png",
       "championSplash": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Teemo_0.jpg",
       "role": "Jungle",
       "win": false,
@@ -200,12 +200,12 @@
       "damageDealt": 34218,
       "visionScore": 59,
       "items": [
-        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/1082.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/3118.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/6653.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/3145.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/3020.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/3364.png"
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/1082.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3118.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6653.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3145.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3020.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3364.png"
       ],
       "team": {
         "kills": 14,
@@ -265,7 +265,7 @@
     {
       "matchId": "EUW1_8067420083",
       "champion": "Teemo",
-      "championImage": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/champion/Teemo.png",
+      "championImage": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Teemo.png",
       "championSplash": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Teemo_0.jpg",
       "role": "Jungle",
       "win": false,
@@ -283,12 +283,12 @@
       "damageDealt": 6068,
       "visionScore": 16,
       "items": [
-        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/2031.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/6653.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/1082.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/3020.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/1052.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/3340.png"
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/2031.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6653.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/1082.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3020.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/1052.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3340.png"
       ],
       "team": {
         "kills": 8,
@@ -348,7 +348,7 @@
     {
       "matchId": "EUW1_8065393373",
       "champion": "Cho'Gath",
-      "championImage": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/champion/Chogath.png",
+      "championImage": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Chogath.png",
       "championSplash": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Chogath_0.jpg",
       "role": "Jungle",
       "win": false,
@@ -366,13 +366,13 @@
       "damageDealt": 24670,
       "visionScore": 45,
       "items": [
-        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/3009.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/3075.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/3742.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/3084.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/1011.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/1031.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/item/3364.png"
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3009.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3075.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3742.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3084.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/1011.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/1031.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3364.png"
       ],
       "team": {
         "kills": 31,
@@ -433,19 +433,19 @@
   "topChampions": [
     {
       "name": "Teemo",
-      "image": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/champion/Teemo.png",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Teemo.png",
       "level": 68,
       "points": 716118
     },
     {
       "name": "Ashe",
-      "image": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/champion/Ashe.png",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Ashe.png",
       "level": 53,
       "points": 557566
     },
     {
       "name": "Thresh",
-      "image": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/champion/Thresh.png",
+      "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Thresh.png",
       "level": 28,
       "points": 281901
     }
@@ -459,6 +459,11 @@
     "percentile": "Top 4%",
     "highlights": [
       {
+        "name": "Gets The Wurm",
+        "level": "Challenger",
+        "value": 314.0
+      },
+      {
         "name": "Level 1 Fiesta",
         "level": "Challenger",
         "value": 492.0
@@ -467,13 +472,8 @@
         "name": "Global Defense System",
         "level": "Challenger",
         "value": 822.0
-      },
-      {
-        "name": "Gets The Wurm",
-        "level": "Challenger",
-        "value": 314.0
       }
     ]
   },
-  "lastUpdate": "2026-12-08 16:19 UTC"
+  "lastUpdate": "2026-12-09 02:00 UTC"
 }
