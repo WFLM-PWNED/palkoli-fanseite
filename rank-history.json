@@ -559,6 +559,14 @@
       "leaguePoints": 0,
       "wins": 249,
       "losses": 266
+    },
+    {
+      "timestamp": "2026-12-13T12:57:59Z",
+      "tier": "Emerald",
+      "rank": "4",
+      "leaguePoints": 19,
+      "wins": 250,
+      "losses": 266
     }
   ]
 }

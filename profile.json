@@ -1,17 +1,101 @@
 {
   "tier": "Emerald",
   "rank": "4",
-  "leaguePoints": 0,
-  "wins": 249,
+  "leaguePoints": 19,
+  "wins": 250,
   "losses": 266,
   "recentForm": [
     "L",
     "L",
-    "L",
     "W",
-    "L"
+    "L",
+    "W"
   ],
   "matches": [
+    {
+      "matchId": "EUW1_8075163588",
+      "champion": "Nocturne",
+      "championImage": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Nocturne.png",
+      "championSplash": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Nocturne_0.jpg",
+      "role": "Jungle",
+      "win": true,
+      "queueId": 420,
+      "queueName": "Ranked Solo/Duo",
+      "gameDurationSeconds": 1544,
+      "gameCreation": 1797164690743,
+      "kills": 1,
+      "deaths": 4,
+      "assists": 7,
+      "cs": 165,
+      "csPerMin": 6.4,
+      "killParticipation": 24,
+      "goldEarned": 9106,
+      "damageDealt": 10140,
+      "visionScore": 32,
+      "items": [
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3008.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6631.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/1036.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3073.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/1029.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/2055.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3364.png"
+      ],
+      "team": {
+        "kills": 34,
+        "gold": 56390,
+        "objectives": {
+          "dragon": {
+            "kills": 4,
+            "first": true
+          },
+          "baron": {
+            "kills": 1,
+            "first": true
+          },
+          "riftHerald": {
+            "kills": 0,
+            "first": false
+          },
+          "tower": {
+            "kills": 8,
+            "first": true
+          },
+          "inhibitor": {
+            "kills": 1,
+            "first": true
+          },
+          "firstBlood": false
+        }
+      },
+      "enemyTeam": {
+        "kills": 19,
+        "gold": 47116,
+        "objectives": {
+          "dragon": {
+            "kills": 0,
+            "first": false
+          },
+          "baron": {
+            "kills": 0,
+            "first": false
+          },
+          "riftHerald": {
+            "kills": 1,
+            "first": true
+          },
+          "tower": {
+            "kills": 2,
+            "first": false
+          },
+          "inhibitor": {
+            "kills": 0,
+            "first": false
+          },
+          "firstBlood": true
+        }
+      }
+    },
     {
       "matchId": "EUW1_8068762153",
       "champion": "Sion",
@@ -344,90 +428,6 @@
           "firstBlood": true
         }
       }
-    },
-    {
-      "matchId": "EUW1_8065393373",
-      "champion": "Cho'Gath",
-      "championImage": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Chogath.png",
-      "championSplash": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Chogath_0.jpg",
-      "role": "Jungle",
-      "win": false,
-      "queueId": 420,
-      "queueName": "Ranked Solo/Duo",
-      "gameDurationSeconds": 1869,
-      "gameCreation": 1796394185429,
-      "kills": 5,
-      "deaths": 5,
-      "assists": 7,
-      "cs": 233,
-      "csPerMin": 7.5,
-      "killParticipation": 39,
-      "goldEarned": 12894,
-      "damageDealt": 24670,
-      "visionScore": 45,
-      "items": [
-        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3009.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3075.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3742.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3084.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/1011.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/1031.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3364.png"
-      ],
-      "team": {
-        "kills": 31,
-        "gold": 61874,
-        "objectives": {
-          "dragon": {
-            "kills": 3,
-            "first": false
-          },
-          "baron": {
-            "kills": 0,
-            "first": false
-          },
-          "riftHerald": {
-            "kills": 1,
-            "first": true
-          },
-          "tower": {
-            "kills": 4,
-            "first": false
-          },
-          "inhibitor": {
-            "kills": 0,
-            "first": false
-          },
-          "firstBlood": false
-        }
-      },
-      "enemyTeam": {
-        "kills": 33,
-        "gold": 67031,
-        "objectives": {
-          "dragon": {
-            "kills": 2,
-            "first": true
-          },
-          "baron": {
-            "kills": 0,
-            "first": false
-          },
-          "riftHerald": {
-            "kills": 0,
-            "first": false
-          },
-          "tower": {
-            "kills": 9,
-            "first": true
-          },
-          "inhibitor": {
-            "kills": 1,
-            "first": true
-          },
-          "firstBlood": true
-        }
-      }
     }
   ],
   "topChampions": [
@@ -451,22 +451,13 @@
     }
   ],
   "liveGame": {
-    "inGame": true,
-    "gameMode": "KIWI",
-    "gameLengthMinutes": 20,
-    "championName": "Kayle",
-    "championSplash": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Kayle_0.jpg"
+    "inGame": false
   },
   "challenges": {
     "totalLevel": "Diamond",
     "totalPoints": 17755,
     "percentile": "Top 4%",
     "highlights": [
-      {
-        "name": "Gets The Wurm",
-        "level": "Challenger",
-        "value": 314.0
-      },
       {
         "name": "Level 1 Fiesta",
         "level": "Challenger",
@@ -476,8 +467,13 @@
         "name": "Global Defense System",
         "level": "Challenger",
         "value": 822.0
+      },
+      {
+        "name": "Gets The Wurm",
+        "level": "Challenger",
+        "value": 315.0
       }
     ]
   },
-  "lastUpdate": "2026-12-13 09:01 UTC"
+  "lastUpdate": "2026-12-13 12:57 UTC"
 }
