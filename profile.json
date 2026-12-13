@@ -451,7 +451,11 @@
     }
   ],
   "liveGame": {
-    "inGame": false
+    "inGame": true,
+    "gameMode": "KIWI",
+    "gameLengthMinutes": 20,
+    "championName": "Kayle",
+    "championSplash": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Kayle_0.jpg"
   },
   "challenges": {
     "totalLevel": "Diamond",
@@ -475,5 +479,5 @@
       }
     ]
   },
-  "lastUpdate": "2026-12-12 20:57 UTC"
+  "lastUpdate": "2026-12-13 09:01 UTC"
 }
