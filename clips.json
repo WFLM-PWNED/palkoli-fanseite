@@ -1,6 +1,13 @@
 {
   "clips": [
     {
+      "title": "Cho'Gath rasiert komplett im River-Fight!",
+      "url": "https://www.youtube.com/watch?v=1CxfYHzq_0M",
+      "thumbnail": "https://img.youtube.com/vi/1CxfYHzq_0M/maxresdefault.jpg",
+      "source": "YouTube",
+      "date": "2026-12-13"
+    },
+    {
       "title": "Cho'Gath sichert clutch den Drachenfight!",
       "url": "https://www.youtube.com/watch?v=NycHXvvQg8Y",
       "thumbnail": "https://img.youtube.com/vi/NycHXvvQg8Y/maxresdefault.jpg",
@@ -132,13 +139,6 @@
       "thumbnail": "https://img.youtube.com/vi/YjqErzJ9Rbk/maxresdefault.jpg",
       "source": "YouTube",
       "date": "2026-11-29"
-    },
-    {
-      "title": "Teemo gets what he deserves #shorts",
-      "url": "https://www.youtube.com/watch?v=tLZaWYABpRA",
-      "thumbnail": "https://img.youtube.com/vi/tLZaWYABpRA/maxresdefault.jpg",
-      "source": "YouTube",
-      "date": "2026-09-05"
     }
   ]
 }
