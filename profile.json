@@ -1,17 +1,269 @@
 {
   "tier": "Emerald",
   "rank": "4",
-  "leaguePoints": 92,
-  "wins": 254,
-  "losses": 266,
+  "leaguePoints": 72,
+  "wins": 255,
+  "losses": 268,
   "recentForm": [
     "W",
     "W",
-    "W",
-    "W",
+    "L",
+    "L",
     "W"
   ],
   "matches": [
+    {
+      "matchId": "EUW1_8075782352",
+      "champion": "Cho'Gath",
+      "championImage": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Chogath.png",
+      "championSplash": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Chogath_0.jpg",
+      "role": "Jungle",
+      "win": true,
+      "queueId": 420,
+      "queueName": "Ranked Solo/Duo",
+      "gameDurationSeconds": 1276,
+      "gameCreation": 1797193920817,
+      "kills": 8,
+      "deaths": 0,
+      "assists": 4,
+      "cs": 190,
+      "csPerMin": 8.9,
+      "killParticipation": 36,
+      "goldEarned": 10455,
+      "damageDealt": 15641,
+      "visionScore": 19,
+      "items": [
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3009.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3742.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3067.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/1031.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/1028.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3084.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3340.png"
+      ],
+      "team": {
+        "kills": 33,
+        "gold": 47654,
+        "objectives": {
+          "dragon": {
+            "kills": 3,
+            "first": true
+          },
+          "baron": {
+            "kills": 0,
+            "first": false
+          },
+          "riftHerald": {
+            "kills": 1,
+            "first": true
+          },
+          "tower": {
+            "kills": 7,
+            "first": true
+          },
+          "inhibitor": {
+            "kills": 0,
+            "first": false
+          },
+          "firstBlood": true
+        }
+      },
+      "enemyTeam": {
+        "kills": 7,
+        "gold": 31651,
+        "objectives": {
+          "dragon": {
+            "kills": 0,
+            "first": false
+          },
+          "baron": {
+            "kills": 0,
+            "first": false
+          },
+          "riftHerald": {
+            "kills": 0,
+            "first": false
+          },
+          "tower": {
+            "kills": 0,
+            "first": false
+          },
+          "inhibitor": {
+            "kills": 0,
+            "first": false
+          },
+          "firstBlood": false
+        }
+      }
+    },
+    {
+      "matchId": "EUW1_8075715733",
+      "champion": "Nocturne",
+      "championImage": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Nocturne.png",
+      "championSplash": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Nocturne_0.jpg",
+      "role": "Jungle",
+      "win": false,
+      "queueId": 420,
+      "queueName": "Ranked Solo/Duo",
+      "gameDurationSeconds": 2486,
+      "gameCreation": 1797190937900,
+      "kills": 8,
+      "deaths": 12,
+      "assists": 18,
+      "cs": 260,
+      "csPerMin": 6.3,
+      "killParticipation": 53,
+      "goldEarned": 18671,
+      "damageDealt": 29672,
+      "visionScore": 52,
+      "items": [
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3047.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6631.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6333.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3073.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3026.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6699.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3364.png"
+      ],
+      "team": {
+        "kills": 49,
+        "gold": 93770,
+        "objectives": {
+          "dragon": {
+            "kills": 3,
+            "first": true
+          },
+          "baron": {
+            "kills": 1,
+            "first": false
+          },
+          "riftHerald": {
+            "kills": 0,
+            "first": false
+          },
+          "tower": {
+            "kills": 8,
+            "first": false
+          },
+          "inhibitor": {
+            "kills": 1,
+            "first": true
+          },
+          "firstBlood": false
+        }
+      },
+      "enemyTeam": {
+        "kills": 72,
+        "gold": 96157,
+        "objectives": {
+          "dragon": {
+            "kills": 4,
+            "first": false
+          },
+          "baron": {
+            "kills": 1,
+            "first": true
+          },
+          "riftHerald": {
+            "kills": 0,
+            "first": false
+          },
+          "tower": {
+            "kills": 9,
+            "first": true
+          },
+          "inhibitor": {
+            "kills": 1,
+            "first": false
+          },
+          "firstBlood": true
+        }
+      }
+    },
+    {
+      "matchId": "EUW1_8075660133",
+      "champion": "Nocturne",
+      "championImage": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Nocturne.png",
+      "championSplash": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Nocturne_0.jpg",
+      "role": "Jungle",
+      "win": false,
+      "queueId": 420,
+      "queueName": "Ranked Solo/Duo",
+      "gameDurationSeconds": 1710,
+      "gameCreation": 1797189016999,
+      "kills": 4,
+      "deaths": 9,
+      "assists": 8,
+      "cs": 170,
+      "csPerMin": 6.0,
+      "killParticipation": 48,
+      "goldEarned": 10771,
+      "damageDealt": 18578,
+      "visionScore": 43,
+      "items": [
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3044.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6631.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/2055.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3073.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/1037.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3047.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3364.png"
+      ],
+      "team": {
+        "kills": 25,
+        "gold": 56788,
+        "objectives": {
+          "dragon": {
+            "kills": 1,
+            "first": false
+          },
+          "baron": {
+            "kills": 1,
+            "first": true
+          },
+          "riftHerald": {
+            "kills": 0,
+            "first": false
+          },
+          "tower": {
+            "kills": 2,
+            "first": false
+          },
+          "inhibitor": {
+            "kills": 0,
+            "first": false
+          },
+          "firstBlood": true
+        }
+      },
+      "enemyTeam": {
+        "kills": 45,
+        "gold": 64668,
+        "objectives": {
+          "dragon": {
+            "kills": 3,
+            "first": true
+          },
+          "baron": {
+            "kills": 0,
+            "first": false
+          },
+          "riftHerald": {
+            "kills": 1,
+            "first": true
+          },
+          "tower": {
+            "kills": 8,
+            "first": true
+          },
+          "inhibitor": {
+            "kills": 1,
+            "first": true
+          },
+          "firstBlood": false
+        }
+      }
+    },
     {
       "matchId": "EUW1_8075560985",
       "champion": "Nocturne",
@@ -177,257 +429,6 @@
           "firstBlood": false
         }
       }
-    },
-    {
-      "matchId": "EUW1_8075366664",
-      "champion": "Nocturne",
-      "championImage": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Nocturne.png",
-      "championSplash": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Nocturne_0.jpg",
-      "role": "Jungle",
-      "win": true,
-      "queueId": 420,
-      "queueName": "Ranked Solo/Duo",
-      "gameDurationSeconds": 2221,
-      "gameCreation": 1797175842090,
-      "kills": 5,
-      "deaths": 7,
-      "assists": 25,
-      "cs": 250,
-      "csPerMin": 6.8,
-      "killParticipation": 65,
-      "goldEarned": 16802,
-      "damageDealt": 25764,
-      "visionScore": 45,
-      "items": [
-        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6631.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6333.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3047.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3073.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3026.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3364.png"
-      ],
-      "team": {
-        "kills": 46,
-        "gold": 81477,
-        "objectives": {
-          "dragon": {
-            "kills": 4,
-            "first": true
-          },
-          "baron": {
-            "kills": 2,
-            "first": true
-          },
-          "riftHerald": {
-            "kills": 0,
-            "first": false
-          },
-          "tower": {
-            "kills": 11,
-            "first": false
-          },
-          "inhibitor": {
-            "kills": 4,
-            "first": true
-          },
-          "firstBlood": false
-        }
-      },
-      "enemyTeam": {
-        "kills": 31,
-        "gold": 72139,
-        "objectives": {
-          "dragon": {
-            "kills": 2,
-            "first": false
-          },
-          "baron": {
-            "kills": 0,
-            "first": false
-          },
-          "riftHerald": {
-            "kills": 1,
-            "first": true
-          },
-          "tower": {
-            "kills": 5,
-            "first": true
-          },
-          "inhibitor": {
-            "kills": 0,
-            "first": false
-          },
-          "firstBlood": true
-        }
-      }
-    },
-    {
-      "matchId": "EUW1_8075190004",
-      "champion": "Nocturne",
-      "championImage": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Nocturne.png",
-      "championSplash": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Nocturne_0.jpg",
-      "role": "Jungle",
-      "win": true,
-      "queueId": 420,
-      "queueName": "Ranked Solo/Duo",
-      "gameDurationSeconds": 1682,
-      "gameCreation": 1797166851204,
-      "kills": 5,
-      "deaths": 6,
-      "assists": 17,
-      "cs": 166,
-      "csPerMin": 5.9,
-      "killParticipation": 55,
-      "goldEarned": 12319,
-      "damageDealt": 12962,
-      "visionScore": 30,
-      "items": [
-        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/2031.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6631.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/2055.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3026.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3073.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3111.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3363.png"
-      ],
-      "team": {
-        "kills": 40,
-        "gold": 69556,
-        "objectives": {
-          "dragon": {
-            "kills": 4,
-            "first": true
-          },
-          "baron": {
-            "kills": 1,
-            "first": true
-          },
-          "riftHerald": {
-            "kills": 1,
-            "first": true
-          },
-          "tower": {
-            "kills": 11,
-            "first": true
-          },
-          "inhibitor": {
-            "kills": 3,
-            "first": true
-          },
-          "firstBlood": true
-        }
-      },
-      "enemyTeam": {
-        "kills": 24,
-        "gold": 52767,
-        "objectives": {
-          "dragon": {
-            "kills": 0,
-            "first": false
-          },
-          "baron": {
-            "kills": 0,
-            "first": false
-          },
-          "riftHerald": {
-            "kills": 0,
-            "first": false
-          },
-          "tower": {
-            "kills": 0,
-            "first": false
-          },
-          "inhibitor": {
-            "kills": 0,
-            "first": false
-          },
-          "firstBlood": false
-        }
-      }
-    },
-    {
-      "matchId": "EUW1_8075163588",
-      "champion": "Nocturne",
-      "championImage": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Nocturne.png",
-      "championSplash": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Nocturne_0.jpg",
-      "role": "Jungle",
-      "win": true,
-      "queueId": 420,
-      "queueName": "Ranked Solo/Duo",
-      "gameDurationSeconds": 1544,
-      "gameCreation": 1797164690743,
-      "kills": 1,
-      "deaths": 4,
-      "assists": 7,
-      "cs": 165,
-      "csPerMin": 6.4,
-      "killParticipation": 24,
-      "goldEarned": 9106,
-      "damageDealt": 10140,
-      "visionScore": 32,
-      "items": [
-        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3008.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6631.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/1036.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3073.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/1029.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/2055.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3364.png"
-      ],
-      "team": {
-        "kills": 34,
-        "gold": 56390,
-        "objectives": {
-          "dragon": {
-            "kills": 4,
-            "first": true
-          },
-          "baron": {
-            "kills": 1,
-            "first": true
-          },
-          "riftHerald": {
-            "kills": 0,
-            "first": false
-          },
-          "tower": {
-            "kills": 8,
-            "first": true
-          },
-          "inhibitor": {
-            "kills": 1,
-            "first": true
-          },
-          "firstBlood": false
-        }
-      },
-      "enemyTeam": {
-        "kills": 19,
-        "gold": 47116,
-        "objectives": {
-          "dragon": {
-            "kills": 0,
-            "first": false
-          },
-          "baron": {
-            "kills": 0,
-            "first": false
-          },
-          "riftHerald": {
-            "kills": 1,
-            "first": true
-          },
-          "tower": {
-            "kills": 2,
-            "first": false
-          },
-          "inhibitor": {
-            "kills": 0,
-            "first": false
-          },
-          "firstBlood": true
-        }
-      }
     }
   ],
   "topChampions": [
@@ -455,25 +456,25 @@
   },
   "challenges": {
     "totalLevel": "Diamond",
-    "totalPoints": 17760,
+    "totalPoints": 17800,
     "percentile": "Top 4%",
     "highlights": [
       {
         "name": "Gets The Wurm",
         "level": "Challenger",
-        "value": 318.0
+        "value": 319.0
       },
       {
         "name": "Level 1 Fiesta",
         "level": "Challenger",
-        "value": 493.0
+        "value": 494.0
       },
       {
         "name": "Global Defense System",
         "level": "Challenger",
-        "value": 825.0
+        "value": 826.0
       }
     ]
   },
-  "lastUpdate": "2026-12-13 19:09 UTC"
+  "lastUpdate": "2026-12-14 01:14 UTC"
 }
