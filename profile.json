@@ -461,21 +461,21 @@
     "percentile": "Top 4%",
     "highlights": [
       {
-        "name": "Level 1 Fiesta",
-        "level": "Challenger",
-        "value": 496.0
-      },
-      {
-        "name": "Global Defense System",
-        "level": "Challenger",
-        "value": 827.0
-      },
-      {
         "name": "Gets The Wurm",
         "level": "Challenger",
         "value": 320.0
+      },
+      {
+        "name": "Get Paid, and Get Out",
+        "level": "Challenger",
+        "value": 27384320.0
+      },
+      {
+        "name": "Level 1 Fiesta",
+        "level": "Challenger",
+        "value": 496.0
       }
     ]
   },
-  "lastUpdate": "2026-12-14 16:08 UTC"
+  "lastUpdate": "2026-12-15 12:55 UTC"
 }
