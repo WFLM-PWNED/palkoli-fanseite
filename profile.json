@@ -463,16 +463,16 @@
         "value": 320.0
       },
       {
-        "name": "Get Paid, and Get Out",
-        "level": "Challenger",
-        "value": 27419863.0
-      },
-      {
         "name": "Level 1 Fiesta",
         "level": "Challenger",
         "value": 497.0
+      },
+      {
+        "name": "Global Defense System",
+        "level": "Challenger",
+        "value": 828.0
       }
     ]
   },
-  "lastUpdate": "2026-12-16 23:31 UTC"
+  "lastUpdate": "2026-12-17 11:28 UTC"
 }
