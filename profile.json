@@ -1,17 +1,185 @@
 {
   "tier": "Emerald",
   "rank": "4",
-  "leaguePoints": 12,
-  "wins": 256,
-  "losses": 272,
+  "leaguePoints": 31,
+  "wins": 257,
+  "losses": 273,
   "recentForm": [
     "L",
+    "L",
+    "L",
     "W",
-    "L",
-    "L",
     "L"
   ],
   "matches": [
+    {
+      "matchId": "EUW1_8079228949",
+      "champion": "Sion",
+      "championImage": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Sion.png",
+      "championSplash": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Sion_0.jpg",
+      "role": "Jungle",
+      "win": false,
+      "queueId": 420,
+      "queueName": "Ranked Solo/Duo",
+      "gameDurationSeconds": 2101,
+      "gameCreation": 1797512977882,
+      "kills": 5,
+      "deaths": 4,
+      "assists": 17,
+      "cs": 259,
+      "csPerMin": 7.4,
+      "killParticipation": 67,
+      "goldEarned": 15891,
+      "damageDealt": 29334,
+      "visionScore": 42,
+      "items": [
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3068.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3748.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/2021.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3075.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6653.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3047.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3364.png"
+      ],
+      "team": {
+        "kills": 33,
+        "gold": 70990,
+        "objectives": {
+          "dragon": {
+            "kills": 2,
+            "first": true
+          },
+          "baron": {
+            "kills": 0,
+            "first": false
+          },
+          "riftHerald": {
+            "kills": 1,
+            "first": true
+          },
+          "tower": {
+            "kills": 5,
+            "first": false
+          },
+          "inhibitor": {
+            "kills": 1,
+            "first": true
+          },
+          "firstBlood": false
+        }
+      },
+      "enemyTeam": {
+        "kills": 50,
+        "gold": 78979,
+        "objectives": {
+          "dragon": {
+            "kills": 3,
+            "first": false
+          },
+          "baron": {
+            "kills": 2,
+            "first": true
+          },
+          "riftHerald": {
+            "kills": 0,
+            "first": false
+          },
+          "tower": {
+            "kills": 10,
+            "first": true
+          },
+          "inhibitor": {
+            "kills": 1,
+            "first": false
+          },
+          "firstBlood": true
+        }
+      }
+    },
+    {
+      "matchId": "EUW1_8079185839",
+      "champion": "Zilean",
+      "championImage": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Zilean.png",
+      "championSplash": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Zilean_0.jpg",
+      "role": "Support",
+      "win": true,
+      "queueId": 420,
+      "queueName": "Ranked Solo/Duo",
+      "gameDurationSeconds": 2452,
+      "gameCreation": 1797508651959,
+      "kills": 2,
+      "deaths": 4,
+      "assists": 44,
+      "cs": 72,
+      "csPerMin": 1.8,
+      "killParticipation": 70,
+      "goldEarned": 14263,
+      "damageDealt": 18915,
+      "visionScore": 114,
+      "items": [
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3107.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/2065.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3876.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3158.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3165.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3109.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3364.png"
+      ],
+      "team": {
+        "kills": 66,
+        "gold": 94040,
+        "objectives": {
+          "dragon": {
+            "kills": 2,
+            "first": false
+          },
+          "baron": {
+            "kills": 2,
+            "first": false
+          },
+          "riftHerald": {
+            "kills": 1,
+            "first": true
+          },
+          "tower": {
+            "kills": 10,
+            "first": true
+          },
+          "inhibitor": {
+            "kills": 2,
+            "first": false
+          },
+          "firstBlood": false
+        }
+      },
+      "enemyTeam": {
+        "kills": 46,
+        "gold": 90644,
+        "objectives": {
+          "dragon": {
+            "kills": 4,
+            "first": true
+          },
+          "baron": {
+            "kills": 1,
+            "first": true
+          },
+          "riftHerald": {
+            "kills": 0,
+            "first": false
+          },
+          "tower": {
+            "kills": 9,
+            "first": false
+          },
+          "inhibitor": {
+            "kills": 3,
+            "first": true
+          },
+          "firstBlood": true
+        }
+      }
+    },
     {
       "matchId": "EUW1_8078595021",
       "champion": "Sion",
@@ -260,173 +428,6 @@
           "firstBlood": true
         }
       }
-    },
-    {
-      "matchId": "EUW1_8076356489",
-      "champion": "Ashe",
-      "championImage": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Ashe.png",
-      "championSplash": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Ashe_0.jpg",
-      "role": "ADC",
-      "win": true,
-      "queueId": 420,
-      "queueName": "Ranked Solo/Duo",
-      "gameDurationSeconds": 1828,
-      "gameCreation": 1797258235184,
-      "kills": 6,
-      "deaths": 6,
-      "assists": 17,
-      "cs": 181,
-      "csPerMin": 5.9,
-      "killParticipation": 59,
-      "goldEarned": 14238,
-      "damageDealt": 33918,
-      "visionScore": 45,
-      "items": [
-        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/1086.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3031.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/1053.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3046.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/2523.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3363.png"
-      ],
-      "team": {
-        "kills": 39,
-        "gold": 66475,
-        "objectives": {
-          "dragon": {
-            "kills": 2,
-            "first": false
-          },
-          "baron": {
-            "kills": 1,
-            "first": true
-          },
-          "riftHerald": {
-            "kills": 1,
-            "first": true
-          },
-          "tower": {
-            "kills": 9,
-            "first": false
-          },
-          "inhibitor": {
-            "kills": 1,
-            "first": true
-          },
-          "firstBlood": true
-        }
-      },
-      "enemyTeam": {
-        "kills": 22,
-        "gold": 55848,
-        "objectives": {
-          "dragon": {
-            "kills": 1,
-            "first": true
-          },
-          "baron": {
-            "kills": 0,
-            "first": false
-          },
-          "riftHerald": {
-            "kills": 0,
-            "first": false
-          },
-          "tower": {
-            "kills": 2,
-            "first": true
-          },
-          "inhibitor": {
-            "kills": 0,
-            "first": false
-          },
-          "firstBlood": false
-        }
-      }
-    },
-    {
-      "matchId": "EUW1_8076333667",
-      "champion": "Cho'Gath",
-      "championImage": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Chogath.png",
-      "championSplash": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Chogath_0.jpg",
-      "role": "Jungle",
-      "win": false,
-      "queueId": 420,
-      "queueName": "Ranked Solo/Duo",
-      "gameDurationSeconds": 1468,
-      "gameCreation": 1797256473640,
-      "kills": 4,
-      "deaths": 8,
-      "assists": 11,
-      "cs": 133,
-      "csPerMin": 5.4,
-      "killParticipation": 62,
-      "goldEarned": 9509,
-      "damageDealt": 16993,
-      "visionScore": 36,
-      "items": [
-        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3075.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/2055.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/1031.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3084.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3047.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3066.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3364.png"
-      ],
-      "team": {
-        "kills": 24,
-        "gold": 47012,
-        "objectives": {
-          "dragon": {
-            "kills": 2,
-            "first": true
-          },
-          "baron": {
-            "kills": 0,
-            "first": false
-          },
-          "riftHerald": {
-            "kills": 0,
-            "first": false
-          },
-          "tower": {
-            "kills": 2,
-            "first": false
-          },
-          "inhibitor": {
-            "kills": 0,
-            "first": false
-          },
-          "firstBlood": false
-        }
-      },
-      "enemyTeam": {
-        "kills": 44,
-        "gold": 63501,
-        "objectives": {
-          "dragon": {
-            "kills": 1,
-            "first": false
-          },
-          "baron": {
-            "kills": 1,
-            "first": true
-          },
-          "riftHerald": {
-            "kills": 1,
-            "first": true
-          },
-          "tower": {
-            "kills": 9,
-            "first": true
-          },
-          "inhibitor": {
-            "kills": 1,
-            "first": true
-          },
-          "firstBlood": true
-        }
-      }
     }
   ],
   "topChampions": [
@@ -470,9 +471,9 @@
       {
         "name": "Global Defense System",
         "level": "Challenger",
-        "value": 828.0
+        "value": 829.0
       }
     ]
   },
-  "lastUpdate": "2026-12-17 11:28 UTC"
+  "lastUpdate": "2026-12-17 17:18 UTC"
 }
