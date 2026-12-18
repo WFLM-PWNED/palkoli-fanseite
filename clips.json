@@ -1,6 +1,20 @@
 {
   "clips": [
     {
+      "title": "Cho'Gath ist viel zu gigantisch im Teamfight",
+      "url": "https://www.youtube.com/watch?v=pJwMd7ACuwg",
+      "thumbnail": "https://img.youtube.com/vi/pJwMd7ACuwg/maxresdefault.jpg",
+      "source": "YouTube",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Cho'Gath rasiert im Drachenkampf komplett",
+      "url": "https://www.youtube.com/watch?v=9hSqLBPbE5s",
+      "thumbnail": "https://img.youtube.com/vi/9hSqLBPbE5s/maxresdefault.jpg",
+      "source": "YouTube",
+      "date": "2026-12-17"
+    },
+    {
       "title": "Cho'Gath zerlegt Carrys im Midlane Fight",
       "url": "https://www.youtube.com/watch?v=ibiCQAFCKIQ",
       "thumbnail": "https://img.youtube.com/vi/ibiCQAFCKIQ/maxresdefault.jpg",
@@ -125,20 +139,6 @@
       "thumbnail": "https://img.youtube.com/vi/Twc-FCvZ9bs/maxresdefault.jpg",
       "source": "YouTube",
       "date": "2026-12-01"
-    },
-    {
-      "title": "Erster Gank, erster Snack! 🦖 Cho'Gath Jungle #Shorts",
-      "url": "https://www.youtube.com/watch?v=ld3btQbFbJI",
-      "thumbnail": "https://img.youtube.com/vi/ld3btQbFbJI/maxresdefault.jpg",
-      "source": "YouTube",
-      "date": "2026-11-29"
-    },
-    {
-      "title": "Gank zu Hextech-Drache in Sekunden! 🐉 #Shorts",
-      "url": "https://www.youtube.com/watch?v=rpOteI7_1iU",
-      "thumbnail": "https://img.youtube.com/vi/rpOteI7_1iU/maxresdefault.jpg",
-      "source": "YouTube",
-      "date": "2026-11-29"
     }
   ]
 }
