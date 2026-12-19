@@ -611,6 +611,7 @@
         let creatorInfo = null;
 
         function setStatus(el, type, text) {
+            el.style.display = "";
             el.className = "status-msg " + type;
             el.textContent = text;
         }
@@ -822,7 +823,8 @@
                         "Video duration (" + selectedVideoDurationSec + "s) exceeds your TikTok limit (" + creatorInfo.max_video_post_duration_sec + "s)."
                     );
                 } else {
-                    els.publishStatus.style.display = "none";
+                    els.publishStatus.className = "status-msg";
+                    els.publishStatus.textContent = "";
                 }
                 validateFormState();
             };
