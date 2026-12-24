@@ -1,17 +1,101 @@
 {
   "tier": "Emerald",
   "rank": "4",
-  "leaguePoints": 8,
+  "leaguePoints": 0,
   "wins": 258,
-  "losses": 275,
+  "losses": 276,
   "recentForm": [
-    "L",
     "W",
     "L",
     "W",
+    "L",
     "L"
   ],
   "matches": [
+    {
+      "matchId": "EUW1_8086356974",
+      "champion": "Braum",
+      "championImage": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Braum.png",
+      "championSplash": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Braum_0.jpg",
+      "role": "Support",
+      "win": false,
+      "queueId": 420,
+      "queueName": "Ranked Solo/Duo",
+      "gameDurationSeconds": 1509,
+      "gameCreation": 1798115212345,
+      "kills": 1,
+      "deaths": 8,
+      "assists": 10,
+      "cs": 21,
+      "csPerMin": 0.8,
+      "killParticipation": 55,
+      "goldEarned": 7008,
+      "damageDealt": 10032,
+      "visionScore": 70,
+      "items": [
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6665.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3876.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3111.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3076.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/1028.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/1031.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3364.png"
+      ],
+      "team": {
+        "kills": 20,
+        "gold": 45268,
+        "objectives": {
+          "dragon": {
+            "kills": 0,
+            "first": false
+          },
+          "baron": {
+            "kills": 0,
+            "first": false
+          },
+          "riftHerald": {
+            "kills": 1,
+            "first": true
+          },
+          "tower": {
+            "kills": 1,
+            "first": false
+          },
+          "inhibitor": {
+            "kills": 0,
+            "first": false
+          },
+          "firstBlood": true
+        }
+      },
+      "enemyTeam": {
+        "kills": 39,
+        "gold": 58025,
+        "objectives": {
+          "dragon": {
+            "kills": 3,
+            "first": true
+          },
+          "baron": {
+            "kills": 0,
+            "first": false
+          },
+          "riftHerald": {
+            "kills": 0,
+            "first": false
+          },
+          "tower": {
+            "kills": 11,
+            "first": true
+          },
+          "inhibitor": {
+            "kills": 2,
+            "first": true
+          },
+          "firstBlood": false
+        }
+      }
+    },
     {
       "matchId": "EUW1_8080393829",
       "champion": "Thresh",
@@ -341,90 +425,6 @@
           "firstBlood": false
         }
       }
-    },
-    {
-      "matchId": "EUW1_8079228949",
-      "champion": "Sion",
-      "championImage": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Sion.png",
-      "championSplash": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Sion_0.jpg",
-      "role": "Jungle",
-      "win": false,
-      "queueId": 420,
-      "queueName": "Ranked Solo/Duo",
-      "gameDurationSeconds": 2101,
-      "gameCreation": 1797512977882,
-      "kills": 5,
-      "deaths": 4,
-      "assists": 17,
-      "cs": 259,
-      "csPerMin": 7.4,
-      "killParticipation": 67,
-      "goldEarned": 15891,
-      "damageDealt": 29334,
-      "visionScore": 42,
-      "items": [
-        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3068.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3748.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/2021.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3075.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6653.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3047.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3364.png"
-      ],
-      "team": {
-        "kills": 33,
-        "gold": 70990,
-        "objectives": {
-          "dragon": {
-            "kills": 2,
-            "first": true
-          },
-          "baron": {
-            "kills": 0,
-            "first": false
-          },
-          "riftHerald": {
-            "kills": 1,
-            "first": true
-          },
-          "tower": {
-            "kills": 5,
-            "first": false
-          },
-          "inhibitor": {
-            "kills": 1,
-            "first": true
-          },
-          "firstBlood": false
-        }
-      },
-      "enemyTeam": {
-        "kills": 50,
-        "gold": 78979,
-        "objectives": {
-          "dragon": {
-            "kills": 3,
-            "first": false
-          },
-          "baron": {
-            "kills": 2,
-            "first": true
-          },
-          "riftHerald": {
-            "kills": 0,
-            "first": false
-          },
-          "tower": {
-            "kills": 10,
-            "first": true
-          },
-          "inhibitor": {
-            "kills": 1,
-            "first": false
-          },
-          "firstBlood": true
-        }
-      }
     }
   ],
   "topChampions": [
@@ -463,7 +463,7 @@
       {
         "name": "Level 1 Fiesta",
         "level": "Challenger",
-        "value": 498.0
+        "value": 499.0
       },
       {
         "name": "Global Defense System",
@@ -472,5 +472,5 @@
       }
     ]
   },
-  "lastUpdate": "2026-12-24 08:23 UTC"
+  "lastUpdate": "2026-12-24 15:50 UTC"
 }
