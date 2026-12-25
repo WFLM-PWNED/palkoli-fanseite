@@ -3,15 +3,99 @@
   "rank": "4",
   "leaguePoints": 0,
   "wins": 258,
-  "losses": 276,
+  "losses": 277,
   "recentForm": [
-    "W",
     "L",
     "W",
+    "L",
     "L",
     "L"
   ],
   "matches": [
+    {
+      "matchId": "EUW1_8087387140",
+      "champion": "Ashe",
+      "championImage": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Ashe.png",
+      "championSplash": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Ashe_0.jpg",
+      "role": "ADC",
+      "win": false,
+      "queueId": 420,
+      "queueName": "Ranked Solo/Duo",
+      "gameDurationSeconds": 1878,
+      "gameCreation": 1798221917957,
+      "kills": 7,
+      "deaths": 7,
+      "assists": 6,
+      "cs": 253,
+      "csPerMin": 8.1,
+      "killParticipation": 50,
+      "goldEarned": 16213,
+      "damageDealt": 24560,
+      "visionScore": 42,
+      "items": [
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3072.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3031.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/2523.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3046.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3123.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/1036.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3363.png"
+      ],
+      "team": {
+        "kills": 26,
+        "gold": 63166,
+        "objectives": {
+          "dragon": {
+            "kills": 3,
+            "first": true
+          },
+          "baron": {
+            "kills": 0,
+            "first": false
+          },
+          "riftHerald": {
+            "kills": 0,
+            "first": false
+          },
+          "tower": {
+            "kills": 1,
+            "first": false
+          },
+          "inhibitor": {
+            "kills": 0,
+            "first": false
+          },
+          "firstBlood": true
+        }
+      },
+      "enemyTeam": {
+        "kills": 37,
+        "gold": 70524,
+        "objectives": {
+          "dragon": {
+            "kills": 1,
+            "first": false
+          },
+          "baron": {
+            "kills": 1,
+            "first": true
+          },
+          "riftHerald": {
+            "kills": 0,
+            "first": false
+          },
+          "tower": {
+            "kills": 10,
+            "first": true
+          },
+          "inhibitor": {
+            "kills": 3,
+            "first": true
+          },
+          "firstBlood": false
+        }
+      }
+    },
     {
       "matchId": "EUW1_8086356974",
       "champion": "Braum",
@@ -341,90 +425,6 @@
           "firstBlood": true
         }
       }
-    },
-    {
-      "matchId": "EUW1_8079446178",
-      "champion": "Jinx",
-      "championImage": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Jinx.png",
-      "championSplash": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Jinx_0.jpg",
-      "role": "ADC",
-      "win": true,
-      "queueId": 420,
-      "queueName": "Ranked Solo/Duo",
-      "gameDurationSeconds": 1909,
-      "gameCreation": 1797528275779,
-      "kills": 12,
-      "deaths": 8,
-      "assists": 13,
-      "cs": 218,
-      "csPerMin": 6.9,
-      "killParticipation": 52,
-      "goldEarned": 16009,
-      "damageDealt": 27687,
-      "visionScore": 37,
-      "items": [
-        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/1055.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3033.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3031.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/1053.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3032.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3085.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3363.png"
-      ],
-      "team": {
-        "kills": 48,
-        "gold": 70055,
-        "objectives": {
-          "dragon": {
-            "kills": 4,
-            "first": true
-          },
-          "baron": {
-            "kills": 2,
-            "first": true
-          },
-          "riftHerald": {
-            "kills": 0,
-            "first": false
-          },
-          "tower": {
-            "kills": 5,
-            "first": true
-          },
-          "inhibitor": {
-            "kills": 0,
-            "first": false
-          },
-          "firstBlood": true
-        }
-      },
-      "enemyTeam": {
-        "kills": 26,
-        "gold": 63820,
-        "objectives": {
-          "dragon": {
-            "kills": 0,
-            "first": false
-          },
-          "baron": {
-            "kills": 0,
-            "first": false
-          },
-          "riftHerald": {
-            "kills": 1,
-            "first": true
-          },
-          "tower": {
-            "kills": 4,
-            "first": false
-          },
-          "inhibitor": {
-            "kills": 0,
-            "first": false
-          },
-          "firstBlood": false
-        }
-      }
     }
   ],
   "topChampions": [
@@ -437,8 +437,8 @@
     {
       "name": "Ashe",
       "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Ashe.png",
-      "level": 53,
-      "points": 559153
+      "level": 54,
+      "points": 559938
     },
     {
       "name": "Thresh",
@@ -463,7 +463,7 @@
       {
         "name": "Level 1 Fiesta",
         "level": "Challenger",
-        "value": 499.0
+        "value": 500.0
       },
       {
         "name": "Global Defense System",
@@ -472,5 +472,5 @@
       }
     ]
   },
-  "lastUpdate": "2026-12-24 15:50 UTC"
+  "lastUpdate": "2026-12-25 21:27 UTC"
 }
