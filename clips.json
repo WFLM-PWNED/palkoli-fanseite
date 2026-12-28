@@ -1,6 +1,13 @@
 {
   "clips": [
     {
+      "title": "Warwick rasiert im Botlane-Teamfight | Jungle Diff #14",
+      "url": "https://www.youtube.com/watch?v=_ccBGq1y3YA",
+      "thumbnail": "https://img.youtube.com/vi/_ccBGq1y3YA/maxresdefault.jpg",
+      "source": "YouTube",
+      "date": "2026-12-28"
+    },
+    {
       "title": "Cho'Gath Jungle: Drake Fight eskaliert | Jungle Diff #12",
       "url": "https://www.youtube.com/watch?v=iLtYKIiGlkU",
       "thumbnail": "https://img.youtube.com/vi/iLtYKIiGlkU/maxresdefault.jpg",
@@ -11,6 +18,13 @@
       "title": "Cho'Gath Jungle: Drake Fight eskaliert | Jungle Diff #12",
       "url": "https://www.youtube.com/watch?v=9wVyLUluJEw",
       "thumbnail": "https://img.youtube.com/vi/9wVyLUluJEw/maxresdefault.jpg",
+      "source": "YouTube",
+      "date": "2026-12-27"
+    },
+    {
+      "title": "Warwick W-Passive regelt komplett! | Jungle Diff #13",
+      "url": "https://www.youtube.com/watch?v=vaQFB6LWBAg",
+      "thumbnail": "https://img.youtube.com/vi/vaQFB6LWBAg/maxresdefault.jpg",
       "source": "YouTube",
       "date": "2026-12-27"
     },
@@ -125,20 +139,6 @@
       "thumbnail": "https://img.youtube.com/vi/ibiCQAFCKIQ/maxresdefault.jpg",
       "source": "YouTube",
       "date": "2026-12-16"
-    },
-    {
-      "title": "Cho'Gath sichert Baron mit riesigem Biss",
-      "url": "https://www.youtube.com/watch?v=rDbvDU46jpw",
-      "thumbnail": "https://img.youtube.com/vi/rDbvDU46jpw/maxresdefault.jpg",
-      "source": "YouTube",
-      "date": "2026-12-15"
-    },
-    {
-      "title": "Cho'Gath frisst den Drachen im Teamfight",
-      "url": "https://www.youtube.com/watch?v=APPZWeZ6kfI",
-      "thumbnail": "https://img.youtube.com/vi/APPZWeZ6kfI/maxresdefault.jpg",
-      "source": "YouTube",
-      "date": "2026-12-14"
     }
   ]
 }
