@@ -1,6 +1,13 @@
 {
   "clips": [
     {
+      "title": "Warwick taucht tief in Gegner-Base! | Jungle Diff #15",
+      "url": "https://www.youtube.com/watch?v=MYyVBXqB8v4",
+      "thumbnail": "https://img.youtube.com/vi/MYyVBXqB8v4/maxresdefault.jpg",
+      "source": "YouTube",
+      "date": "2026-12-29"
+    },
+    {
       "title": "Warwick rasiert im Botlane-Teamfight | Jungle Diff #14",
       "url": "https://www.youtube.com/watch?v=_ccBGq1y3YA",
       "thumbnail": "https://img.youtube.com/vi/_ccBGq1y3YA/maxresdefault.jpg",
@@ -132,13 +139,6 @@
       "thumbnail": "https://img.youtube.com/vi/9hSqLBPbE5s/maxresdefault.jpg",
       "source": "YouTube",
       "date": "2026-12-17"
-    },
-    {
-      "title": "Cho'Gath zerlegt Carrys im Midlane Fight",
-      "url": "https://www.youtube.com/watch?v=ibiCQAFCKIQ",
-      "thumbnail": "https://img.youtube.com/vi/ibiCQAFCKIQ/maxresdefault.jpg",
-      "source": "YouTube",
-      "date": "2026-12-16"
     }
   ]
 }
