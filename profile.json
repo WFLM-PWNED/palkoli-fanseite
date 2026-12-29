@@ -444,7 +444,7 @@
       "name": "Thresh",
       "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Thresh.png",
       "level": 28,
-      "points": 282413
+      "points": 283645
     }
   ],
   "liveGame": {
@@ -456,9 +456,9 @@
     "percentile": "Top 4%",
     "highlights": [
       {
-        "name": "Gets The Wurm",
+        "name": "Level 1 Fiesta",
         "level": "Challenger",
-        "value": 321.0
+        "value": 500.0
       },
       {
         "name": "Get Paid, and Get Out",
@@ -466,11 +466,11 @@
         "value": 27502682.0
       },
       {
-        "name": "Level 1 Fiesta",
+        "name": "Global Defense System",
         "level": "Challenger",
-        "value": 500.0
+        "value": 830.0
       }
     ]
   },
-  "lastUpdate": "2026-12-28 19:49 UTC"
+  "lastUpdate": "2026-12-29 18:33 UTC"
 }
