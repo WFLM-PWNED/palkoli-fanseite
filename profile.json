@@ -1,17 +1,184 @@
 {
   "tier": "Emerald",
   "rank": "4",
-  "leaguePoints": 0,
-  "wins": 258,
+  "leaguePoints": 36,
+  "wins": 260,
   "losses": 277,
   "recentForm": [
     "L",
+    "L",
+    "L",
     "W",
-    "L",
-    "L",
-    "L"
+    "W"
   ],
   "matches": [
+    {
+      "matchId": "EUW1_8092710315",
+      "champion": "Tristana",
+      "championImage": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Tristana.png",
+      "championSplash": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Tristana_0.jpg",
+      "role": "ADC",
+      "win": true,
+      "queueId": 420,
+      "queueName": "Ranked Solo/Duo",
+      "gameDurationSeconds": 1893,
+      "gameCreation": 1798661316256,
+      "kills": 4,
+      "deaths": 4,
+      "assists": 5,
+      "cs": 216,
+      "csPerMin": 6.8,
+      "killParticipation": 27,
+      "goldEarned": 14641,
+      "damageDealt": 15656,
+      "visionScore": 24,
+      "items": [
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/1086.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3031.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6676.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3036.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6670.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3363.png"
+      ],
+      "team": {
+        "kills": 33,
+        "gold": 68857,
+        "objectives": {
+          "dragon": {
+            "kills": 3,
+            "first": false
+          },
+          "baron": {
+            "kills": 1,
+            "first": false
+          },
+          "riftHerald": {
+            "kills": 0,
+            "first": false
+          },
+          "tower": {
+            "kills": 10,
+            "first": false
+          },
+          "inhibitor": {
+            "kills": 1,
+            "first": true
+          },
+          "firstBlood": false
+        }
+      },
+      "enemyTeam": {
+        "kills": 18,
+        "gold": 59560,
+        "objectives": {
+          "dragon": {
+            "kills": 2,
+            "first": true
+          },
+          "baron": {
+            "kills": 1,
+            "first": true
+          },
+          "riftHerald": {
+            "kills": 1,
+            "first": true
+          },
+          "tower": {
+            "kills": 8,
+            "first": true
+          },
+          "inhibitor": {
+            "kills": 0,
+            "first": false
+          },
+          "firstBlood": true
+        }
+      }
+    },
+    {
+      "matchId": "EUW1_8092559433",
+      "champion": "Ashe",
+      "championImage": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Ashe.png",
+      "championSplash": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Ashe_0.jpg",
+      "role": "ADC",
+      "win": true,
+      "queueId": 420,
+      "queueName": "Ranked Solo/Duo",
+      "gameDurationSeconds": 2724,
+      "gameCreation": 1798653905013,
+      "kills": 16,
+      "deaths": 11,
+      "assists": 17,
+      "cs": 305,
+      "csPerMin": 6.7,
+      "killParticipation": 60,
+      "goldEarned": 26675,
+      "damageDealt": 71266,
+      "visionScore": 73,
+      "items": [
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3031.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3153.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/2523.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3036.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3026.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3085.png",
+        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3363.png"
+      ],
+      "team": {
+        "kills": 55,
+        "gold": 101545,
+        "objectives": {
+          "dragon": {
+            "kills": 4,
+            "first": false
+          },
+          "baron": {
+            "kills": 2,
+            "first": true
+          },
+          "riftHerald": {
+            "kills": 0,
+            "first": false
+          },
+          "tower": {
+            "kills": 9,
+            "first": false
+          },
+          "inhibitor": {
+            "kills": 3,
+            "first": false
+          },
+          "firstBlood": false
+        }
+      },
+      "enemyTeam": {
+        "kills": 45,
+        "gold": 92521,
+        "objectives": {
+          "dragon": {
+            "kills": 3,
+            "first": true
+          },
+          "baron": {
+            "kills": 0,
+            "first": false
+          },
+          "riftHerald": {
+            "kills": 0,
+            "first": false
+          },
+          "tower": {
+            "kills": 8,
+            "first": true
+          },
+          "inhibitor": {
+            "kills": 3,
+            "first": true
+          },
+          "firstBlood": true
+        }
+      }
+    },
     {
       "matchId": "EUW1_8087387140",
       "champion": "Ashe",
@@ -261,170 +428,6 @@
           "firstBlood": false
         }
       }
-    },
-    {
-      "matchId": "EUW1_8080385867",
-      "champion": "Smolder",
-      "championImage": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Smolder.png",
-      "championSplash": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Smolder_0.jpg",
-      "role": "ADC",
-      "win": true,
-      "queueId": 420,
-      "queueName": "Ranked Solo/Duo",
-      "gameDurationSeconds": 65,
-      "gameCreation": 1797611321839,
-      "kills": 0,
-      "deaths": 0,
-      "assists": 0,
-      "cs": 0,
-      "csPerMin": 0.0,
-      "killParticipation": 0,
-      "goldEarned": 501,
-      "damageDealt": 141,
-      "visionScore": 0,
-      "items": [
-        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/1055.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/2003.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3340.png"
-      ],
-      "team": {
-        "kills": 0,
-        "gold": 2545,
-        "objectives": {
-          "dragon": {
-            "kills": 0,
-            "first": false
-          },
-          "baron": {
-            "kills": 0,
-            "first": false
-          },
-          "riftHerald": {
-            "kills": 0,
-            "first": false
-          },
-          "tower": {
-            "kills": 0,
-            "first": false
-          },
-          "inhibitor": {
-            "kills": 0,
-            "first": false
-          },
-          "firstBlood": false
-        }
-      },
-      "enemyTeam": {
-        "kills": 0,
-        "gold": 2505,
-        "objectives": {
-          "dragon": {
-            "kills": 0,
-            "first": false
-          },
-          "baron": {
-            "kills": 0,
-            "first": false
-          },
-          "riftHerald": {
-            "kills": 0,
-            "first": false
-          },
-          "tower": {
-            "kills": 0,
-            "first": false
-          },
-          "inhibitor": {
-            "kills": 0,
-            "first": false
-          },
-          "firstBlood": false
-        }
-      }
-    },
-    {
-      "matchId": "EUW1_8079553436",
-      "champion": "Blitzcrank",
-      "championImage": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Blitzcrank.png",
-      "championSplash": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Blitzcrank_0.jpg",
-      "role": "Support",
-      "win": false,
-      "queueId": 420,
-      "queueName": "Ranked Solo/Duo",
-      "gameDurationSeconds": 1617,
-      "gameCreation": 1797534077970,
-      "kills": 2,
-      "deaths": 8,
-      "assists": 11,
-      "cs": 50,
-      "csPerMin": 1.9,
-      "killParticipation": 57,
-      "goldEarned": 7879,
-      "damageDealt": 8902,
-      "visionScore": 86,
-      "items": [
-        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6665.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3869.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3111.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3066.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/1028.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/1031.png",
-        "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3364.png"
-      ],
-      "team": {
-        "kills": 23,
-        "gold": 51990,
-        "objectives": {
-          "dragon": {
-            "kills": 1,
-            "first": true
-          },
-          "baron": {
-            "kills": 0,
-            "first": false
-          },
-          "riftHerald": {
-            "kills": 1,
-            "first": true
-          },
-          "tower": {
-            "kills": 1,
-            "first": false
-          },
-          "inhibitor": {
-            "kills": 0,
-            "first": false
-          },
-          "firstBlood": false
-        }
-      },
-      "enemyTeam": {
-        "kills": 45,
-        "gold": 65418,
-        "objectives": {
-          "dragon": {
-            "kills": 3,
-            "first": false
-          },
-          "baron": {
-            "kills": 1,
-            "first": true
-          },
-          "riftHerald": {
-            "kills": 0,
-            "first": false
-          },
-          "tower": {
-            "kills": 10,
-            "first": true
-          },
-          "inhibitor": {
-            "kills": 1,
-            "first": true
-          },
-          "firstBlood": true
-        }
-      }
     }
   ],
   "topChampions": [
@@ -438,7 +441,7 @@
       "name": "Ashe",
       "image": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Ashe.png",
       "level": 54,
-      "points": 559938
+      "points": 562285
     },
     {
       "name": "Thresh",
@@ -448,7 +451,11 @@
     }
   ],
   "liveGame": {
-    "inGame": false
+    "inGame": true,
+    "gameMode": "KIWI",
+    "gameLengthMinutes": 10,
+    "championName": "Veigar",
+    "championSplash": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Veigar_0.jpg"
   },
   "challenges": {
     "totalLevel": "Diamond",
@@ -463,7 +470,7 @@
       {
         "name": "Get Paid, and Get Out",
         "level": "Challenger",
-        "value": 27502682.0
+        "value": 27543998.0
       },
       {
         "name": "Level 1 Fiesta",
@@ -472,5 +479,5 @@
       }
     ]
   },
-  "lastUpdate": "2026-12-30 06:59 UTC"
+  "lastUpdate": "2026-12-30 21:18 UTC"
 }
