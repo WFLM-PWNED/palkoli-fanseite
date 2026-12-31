@@ -451,11 +451,7 @@
     }
   ],
   "liveGame": {
-    "inGame": true,
-    "gameMode": "KIWI",
-    "gameLengthMinutes": 10,
-    "championName": "Veigar",
-    "championSplash": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Veigar_0.jpg"
+    "inGame": false
   },
   "challenges": {
     "totalLevel": "Diamond",
@@ -479,5 +475,5 @@
       }
     ]
   },
-  "lastUpdate": "2026-12-30 21:18 UTC"
+  "lastUpdate": "2026-12-31 01:50 UTC"
 }
