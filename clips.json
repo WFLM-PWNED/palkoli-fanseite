@@ -1,6 +1,20 @@
 {
   "clips": [
     {
+      "title": "3 Clips. 1 Jahr. Jungle Diff. | Jahresrückblick 2026",
+      "url": "https://www.youtube.com/watch?v=S-tklJcYuD8",
+      "thumbnail": "https://img.youtube.com/vi/S-tklJcYuD8/maxresdefault.jpg",
+      "source": "YouTube",
+      "date": "2026-12-31"
+    },
+    {
+      "title": "Warwick rasiert im Botlane-Teamfight | Jungle Diff #14",
+      "url": "https://www.youtube.com/watch?v=p9QBz-dgqks",
+      "thumbnail": "https://img.youtube.com/vi/p9QBz-dgqks/maxresdefault.jpg",
+      "source": "YouTube",
+      "date": "2026-12-31"
+    },
+    {
       "title": "Warwick taucht tief in Gegner-Base! | Jungle Diff #15",
       "url": "https://www.youtube.com/watch?v=MYyVBXqB8v4",
       "thumbnail": "https://img.youtube.com/vi/MYyVBXqB8v4/maxresdefault.jpg",
@@ -125,20 +139,6 @@
       "thumbnail": "https://img.youtube.com/vi/pJwMd7ACuwg/maxresdefault.jpg",
       "source": "YouTube",
       "date": "2026-12-18"
-    },
-    {
-      "title": "Cho'Gath Feast beendet das Game spektakulär",
-      "url": "https://www.youtube.com/watch?v=3Lgbcgfk42U",
-      "thumbnail": "https://img.youtube.com/vi/3Lgbcgfk42U/maxresdefault.jpg",
-      "source": "YouTube",
-      "date": "2026-12-18"
-    },
-    {
-      "title": "Cho'Gath rasiert im Drachenkampf komplett",
-      "url": "https://www.youtube.com/watch?v=9hSqLBPbE5s",
-      "thumbnail": "https://img.youtube.com/vi/9hSqLBPbE5s/maxresdefault.jpg",
-      "source": "YouTube",
-      "date": "2026-12-17"
     }
   ]
 }
