@@ -1,6 +1,13 @@
 {
   "clips": [
     {
+      "title": "Warwick stirbt im Teamfight niemals! | Jungle Diff #16",
+      "url": "https://www.youtube.com/watch?v=4wV4xGEfgI0",
+      "thumbnail": "https://img.youtube.com/vi/4wV4xGEfgI0/maxresdefault.jpg",
+      "source": "YouTube",
+      "date": "2027-01-01"
+    },
+    {
       "title": "3 Clips. 1 Jahr. Jungle Diff. | Jahresrückblick 2026",
       "url": "https://www.youtube.com/watch?v=S-tklJcYuD8",
       "thumbnail": "https://img.youtube.com/vi/S-tklJcYuD8/maxresdefault.jpg",
@@ -132,13 +139,6 @@
       "thumbnail": "https://img.youtube.com/vi/5GsGRWlNAC4/maxresdefault.jpg",
       "source": "YouTube",
       "date": "2026-12-19"
-    },
-    {
-      "title": "Cho'Gath ist viel zu gigantisch im Teamfight",
-      "url": "https://www.youtube.com/watch?v=pJwMd7ACuwg",
-      "thumbnail": "https://img.youtube.com/vi/pJwMd7ACuwg/maxresdefault.jpg",
-      "source": "YouTube",
-      "date": "2026-12-18"
     }
   ]
 }
